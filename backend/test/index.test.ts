@@ -2,7 +2,14 @@ import { env, exports } from "cloudflare:workers";
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import sample from "../../shared/sample-stories.json";
 import { DAILY_LIMITS } from "../src/budget.ts";
-import { checkScript, parseStories, pickDraft, planScript, rankStories } from "../src/bulletin.ts";
+import {
+	checkScript,
+	mostlyIndian,
+	parseStories,
+	pickDraft,
+	planScript,
+	rankStories,
+} from "../src/bulletin.ts";
 import type { ScriptLine } from "../src/bulletin.ts";
 import { usesOwnScript } from "../src/languages.ts";
 import { signLine, verifyLine } from "../src/signature.ts";
@@ -98,6 +105,21 @@ describe("alphabet check", () => {
 	});
 });
 
+describe("translation", () => {
+	it("is only for messages mostly in an Indian script", () => {
+		expect(mostlyIndian("घरी येताना दूध घेऊन ये. OK?")).toBe(true);
+		expect(mostlyIndian("Meeting on Sunday at the clubhouse. लिफ्ट बंद रहेगी।")).toBe(false);
+		expect(mostlyIndian("👍")).toBe(false);
+	});
+});
+
+describe("Hinglish", () => {
+	it("needs some Hindi", () => {
+		expect(usesOwnScript("this is what you shared", "hinglish")).toBe(false);
+		expect(usesOwnScript("Review अब 4:30 बजे है, meeting link वही है।", "hinglish")).toBe(true);
+	});
+});
+
 describe("signatures", () => {
 	it("accepts its own line and rejects a changed one", async () => {
 		const signed = await signLine("secret", "नमस्ते", "hindi");
@@ -135,9 +157,9 @@ const sendAudio = (path: string, type = "audio/webm;codecs=opus", size = 2000): 
 /** Answers Sarvam's endpoints from a table, and records what was sent. */
 const fakeSarvam = (replies: Record<string, object>): Array<{ path: string; model: string }> => {
 	const calls: Array<{ path: string; model: string }> = [];
-	vi.stubGlobal("fetch", (url: string, init: { body: string | FormData }) => {
+	vi.stubGlobal("fetch", (url: string, init: { body?: string | FormData }) => {
 		const path = new URL(url).pathname;
-		const model = typeof init.body === "string" ? "" : String(init.body.get("model"));
+		const model = typeof init.body === "object" ? String(init.body.get("model")) : "";
 		calls.push({ path, model });
 		return Promise.resolve(Response.json(replies[path]));
 	});
@@ -204,5 +226,35 @@ describe("voice", () => {
 		expect((await rankStories("key", stories, "family")).map(({ id }) => id)).toEqual(["s1", "s2"]);
 		fakeSarvam({ ...keep([]) });
 		await expect(rankStories("key", stories, "cricket")).rejects.toThrow("No news like that");
+	});
+
+	it("reads a photo in reading order, without table markup", async () => {
+		const blocks = [
+			{ text: "<table><tr><td>Sunday</td><td>11 AM</td></tr></table>", reading_order: 2 },
+			{ text: "Society meeting", reading_order: 1 },
+		];
+		fakeSarvam({
+			"/doc-ai/v1/job/parse": { job_id: "j1" },
+			"/doc-ai/v1/job/j1/status": { status: "completed" },
+			"/doc-ai/v1/job/j1/results": { documents: [{ pages: [{ blocks }] }] },
+		});
+		const { text } = await (await sendAudio("/read", "image/jpeg")).json<{ text: string }>();
+		expect(text.replaceAll(/\s+/g, " ")).toBe("Society meeting Sunday 11 AM");
+	});
+
+	it("says so when a photo cannot be read", async () => {
+		fakeSarvam({
+			"/doc-ai/v1/job/parse": { job_id: "j1" },
+			"/doc-ai/v1/job/j1/status": { status: "failed" },
+		});
+		expect((await sendAudio("/read", "image/png")).status).toBe(422);
+		expect((await sendAudio("/read", "image/gif")).status).toBe(415);
+	});
+
+	it("plans a brief as one summary of one story", async () => {
+		const stories = parseStories(sample);
+		expect(planScript(stories.slice(0, 1), [], true).map(({ key }) => key)).toEqual(["summary"]);
+		const response = await post("/bulletin", { language: "hindi", stories: sample, brief: true });
+		expect(response.status).toBe(400);
 	});
 });

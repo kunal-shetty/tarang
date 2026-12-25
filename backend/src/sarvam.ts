@@ -15,8 +15,9 @@ async function send(
 	body: BodyInit,
 	timeoutMs: number,
 	json: boolean,
+	extra: Record<string, string> = {},
 ): Promise<Response> {
-	const headers: Record<string, string> = { "api-subscription-key": key };
+	const headers: Record<string, string> = { "api-subscription-key": key, ...extra };
 	if (json) {
 		headers["content-type"] = "application/json";
 	}
@@ -38,12 +39,13 @@ async function post(
 	body: BodyInit,
 	timeoutMs: number,
 	json: boolean,
+	extra: Record<string, string> = {},
 ): Promise<Response> {
-	let response = await send(key, path, body, timeoutMs, json);
+	let response = await send(key, path, body, timeoutMs, json, extra);
 	if (RETRYABLE.has(response.status)) {
 		await response.body?.cancel();
 		await scheduler.wait(600);
-		response = await send(key, path, body, timeoutMs, json);
+		response = await send(key, path, body, timeoutMs, json, extra);
 	}
 	if (response.ok) {
 		return response;
@@ -198,6 +200,68 @@ export async function dictate(key: string, audio: File): Promise<string> {
 	const response = await post(key, "/v2/dictate", form, 20_000, false);
 	const data: { text: string } = await response.json();
 	return data.text.trim();
+}
+
+async function getJson<T>(key: string, path: string): Promise<T> {
+	let response: Response;
+	try {
+		response = await fetch(env.SARVAM_URL + path, {
+			headers: { "api-subscription-key": key },
+			signal: AbortSignal.timeout(10_000),
+		});
+	} catch {
+		throw new ApiError(504, "sarvam_timeout", "Sarvam took too long to answer.");
+	}
+	if (!response.ok) {
+		console.error(JSON.stringify({ event: "sarvam_error", path: "job", status: response.status }));
+		await response.body?.cancel();
+		throw new ApiError(502, "sarvam_error", "Sarvam could not complete the request.");
+	}
+	return response.json();
+}
+
+interface ParsedDocument {
+	documents: Array<{
+		pages?: Array<{ blocks?: Array<{ text?: string; reading_order?: number }> }>;
+	}>;
+}
+
+const POLL_MS = 1500;
+/** Keeps one photo well under the 50 outgoing requests a Worker may make. */
+const MAX_POLLS = 26;
+
+/** Document AI: the words in a photo, in reading order. Empty if there are none. */
+export async function readDocument(key: string, photo: File): Promise<string> {
+	const form = new FormData();
+	form.set("file", photo);
+	form.set("output_format", "md");
+	form.set("content_type", "mixed");
+	form.set("auto_orient", "true");
+	// A retry with the same key does not start, or charge for, a second job.
+	const extra = { "idempotency-key": crypto.randomUUID() };
+	const started = await post(key, "/doc-ai/v1/job/parse", form, 20_000, false, extra);
+	const { job_id: id }: { job_id: string } = await started.json();
+	const job = `/doc-ai/v1/job/${encodeURIComponent(id)}`;
+	for (let poll = 0; poll < MAX_POLLS; poll++) {
+		const { status } = await getJson<{ status: string }>(key, `${job}/status`);
+		if (status === "completed" || status === "partially_completed") {
+			const { documents } = await getJson<ParsedDocument>(key, `${job}/results`);
+			return documents
+				.flatMap((document) => document.pages ?? [])
+				.flatMap((page) =>
+					(page.blocks ?? []).toSorted((a, b) => (a.reading_order ?? 0) - (b.reading_order ?? 0)),
+				)
+				.map((block) => (block.text ?? "").replaceAll(/<[^>]*>/g, " ")) // Tables arrive as HTML.
+				.join("\n")
+				.replaceAll(/[ \t]+/g, " ")
+				.trim();
+		}
+		if (status === "failed" || status === "rejected") {
+			throw new ApiError(422, "unreadable", "Tara could not read that photo.");
+		}
+		await scheduler.wait(POLL_MS);
+	}
+	throw new ApiError(504, "sarvam_timeout", "Reading that photo took too long. Try again.");
 }
 
 export async function detectLanguage(key: string, text: string): Promise<string | null> {

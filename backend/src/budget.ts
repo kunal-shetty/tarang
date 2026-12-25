@@ -6,6 +6,7 @@ export const DAILY_LIMITS = {
 	characters: 14_000,
 	requests: 10,
 	recordings: 20,
+	photos: 10,
 } as const;
 export type Spend = keyof typeof DAILY_LIMITS;
 

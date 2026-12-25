@@ -1,10 +1,11 @@
 import { env } from "cloudflare:workers";
-import { addMeanings, parseStories, rankStories, writeScript } from "./bulletin.ts";
+import { addMeanings, MAX_TEXT_CHARS, parseStories, rankStories, writeScript } from "./bulletin.ts";
 import type { Spend } from "./budget.ts";
 import { ApiError } from "./errors.ts";
 import { isRecord } from "./guards.ts";
 import { isLanguage, LANGUAGES } from "./languages.ts";
-import { dictate, romanise, speak, transcribe, translate } from "./sarvam.ts";
+import { readPhoto } from "./photo.ts";
+import { dictate, readDocument, romanise, speak, transcribe, translate } from "./sarvam.ts";
 import { signLine, verifyLine } from "./signature.ts";
 import { readRecording, understandRequest } from "./voice.ts";
 
@@ -49,6 +50,11 @@ async function bulletin(request: Request, ctx: ExecutionContext): Promise<Respon
 		throw new ApiError(400, "bad_language", "Unknown language.");
 	}
 	const stories = parseStories(body["stories"]);
+	// A brief sums up one shared item, without the greeting and goodbye of a full bulletin.
+	const brief = body["brief"] === true;
+	if (brief && stories.length !== 1) {
+		throw new ApiError(400, "bad_stories", "A brief covers exactly one story.");
+	}
 	const wish = typeof body["request"] === "string" ? body["request"].trim().slice(0, 300) : "";
 	await charge(ctx, "bulletins", 1);
 
@@ -58,7 +64,7 @@ async function bulletin(request: Request, ctx: ExecutionContext): Promise<Respon
 		addMeanings(env.SARVAM_API_KEY, stories),
 	]);
 	const rankedAt = Date.now();
-	const script = await writeScript(env.SARVAM_API_KEY, ranked, meanings, language);
+	const script = await writeScript(env.SARVAM_API_KEY, ranked, meanings, language, brief);
 	const lines = await Promise.all(
 		script.map(async (line) => ({
 			kind: line.kind,
@@ -119,12 +125,26 @@ async function tell(request: Request, ctx: ExecutionContext): Promise<Response> 
 	return Response.json({ text });
 }
 
+/** "Show Tara": Document AI finds the words in a photo of a notice. */
+async function read(request: Request, ctx: ExecutionContext): Promise<Response> {
+	const photo = await readPhoto(request);
+	await charge(ctx, "photos", 1);
+	const start = Date.now();
+	const text = await readDocument(env.SARVAM_API_KEY, photo);
+	console.log(JSON.stringify({ event: "photo", readMs: Date.now() - start }));
+	if (!text) {
+		throw new ApiError(422, "unreadable", "Tara could not find any words in that photo.");
+	}
+	return Response.json({ text: text.slice(0, MAX_TEXT_CHARS) });
+}
+
 const ROUTES: Record<string, (request: Request, ctx: ExecutionContext) => Promise<Response>> = {
 	"/bulletin": bulletin,
 	"/speech": speech,
 	"/caption": caption,
 	"/ask": ask,
 	"/tell": tell,
+	"/read": read,
 };
 
 export default {

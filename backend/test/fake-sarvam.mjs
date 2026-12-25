@@ -61,6 +61,17 @@ const replies = {
 	"/transliterate": ({ input }) => ({ transliterated_text: input }),
 	"/text-lid": () => ({ language_code: null }),
 	"/speech-to-text": () => ({ transcript: "सिर्फ family की खबर सुनाओ" }),
+	"/doc-ai/v1/job/parse": () => ({ job_id: "fake", status: "pending" }),
+	"/doc-ai/v1/job/fake/status": () => ({ status: "completed" }),
+	"/doc-ai/v1/job/fake/results": () => ({
+		documents: [
+			{
+				pages: [
+					{ blocks: [{ text: "Society meeting, Sunday 11 AM, clubhouse.", reading_order: 1 }] },
+				],
+			},
+		],
+	}),
 	"/v2/dictate": () => ({ text: "शाम को बिजली का bill भरना है।", language_code: "hi-IN" }),
 };
 
