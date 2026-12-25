@@ -8,10 +8,11 @@ Built for the Sarvam Year-End Hackathon, December 2026. In progress: today the a
 
 1. The app sends the stories to a small backend. Nothing is sent until you tap play.
 2. **Sarvam Prism** scores how much each story matters.
-3. **Sarvam 105B** writes the script. Every headline must name its source notification, or the line is dropped. If 105B is unavailable, `gemma4` on **Token Factory** writes it.
-4. **Sarvam language detection** checks that the script is in the chosen language.
-5. **Bulbul v4 Flash** voices one line at a time, so the first plays while the rest are being made.
-6. On the website, **Sarvam Translate** and transliteration show any line in English and in Roman letters.
+3. **Sarvam Translate** gives the writer the meaning of messages in Indian scripts.
+4. **Sarvam 105B** writes three drafts at once. Every news line is tied to its source notifications. If 105B is unavailable, `gemma4` on **Token Factory** writes one.
+5. **Sarvam language detection** rejects drafts in the wrong language, and **Prism** compares every news line with its sources. The most faithful draft wins, and lines that still look wrong are dropped.
+6. **Bulbul v4 Flash** voices one line at a time, so the first plays while the rest are being made.
+7. On the website, **Sarvam Translate** and transliteration show any line in English and in Roman letters.
 
 ## Run it
 

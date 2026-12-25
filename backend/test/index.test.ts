@@ -2,7 +2,9 @@ import { env, exports } from "cloudflare:workers";
 import { describe, expect, it } from "vite-plus/test";
 import sample from "../../shared/sample-stories.json";
 import { DAILY_LIMITS } from "../src/budget.ts";
-import { checkScript, parseStories } from "../src/bulletin.ts";
+import { checkScript, parseStories, pickDraft, planScript } from "../src/bulletin.ts";
+import type { ScriptLine } from "../src/bulletin.ts";
+import { usesOwnScript } from "../src/languages.ts";
 import { signLine, verifyLine } from "../src/signature.ts";
 
 const post = (path: string, body: unknown): Promise<Response> => {
@@ -28,34 +30,71 @@ describe("stories", () => {
 	});
 });
 
-const line = (kind: string, ids: Array<string>): object => ({ kind, text: "x", source_ids: ids });
-
 describe("script check", () => {
-	it("drops lines with invented or missing sources", () => {
-		const lines = checkScript(
-			{
-				lines: [
-					line("opening", []),
-					line("headline", ["s1"]),
-					line("headline", ["nope"]),
-					line("roundup", []),
-				],
-			},
-			["s1"],
-			["s2"],
-		);
-		expect(lines.map((item) => item.kind)).toEqual(["opening", "headline"]);
+	const stories = parseStories(sample);
+	const slots = planScript(stories.slice(0, 3), stories.slice(3));
+	const full = Object.fromEntries(slots.map((slot) => [slot.key, "x"]));
+	it("ties every headline to one story and the roundup to the rest", () => {
+		const lines = checkScript(full, slots);
+		expect(lines.map((item) => item.kind)).toEqual([
+			"opening",
+			"headline",
+			"headline",
+			"headline",
+			"roundup",
+			"signoff",
+		]);
+		expect(lines.flatMap((item) => item.sourceIds)).toEqual(stories.map((story) => story.id));
 	});
-	it("keeps at most three headlines", () => {
-		const lines = checkScript(
-			{ lines: Array.from({ length: 5 }, () => line("headline", ["s1"])) },
-			["s1"],
-			[],
-		);
-		expect(lines).toHaveLength(3);
+	it("leaves out the roundup when there is nothing to round up", () => {
+		expect(planScript(stories.slice(0, 1), []).map((slot) => slot.key)).toEqual([
+			"opening",
+			"headline_1",
+			"signoff",
+		]);
 	});
-	it("rejects a script with no headline", () => {
-		expect(() => checkScript({ lines: [line("opening", [])] }, ["s1"], [])).toThrow();
+	it("rejects missing, empty and overlong lines", () => {
+		expect(() => checkScript({ ...full, headline_2: undefined }, slots)).toThrow();
+		expect(() => checkScript({ ...full, opening: "  " }, slots)).toThrow();
+		expect(() => checkScript({ ...full, signoff: "x".repeat(601) }, slots)).toThrow();
+		expect(() => checkScript({ lines: [] }, slots)).toThrow();
+	});
+});
+
+const draft = (name: string): Array<ScriptLine> => [
+	{ kind: "opening", text: name, sourceIds: [] },
+	{ kind: "headline", text: name, sourceIds: ["s1"] },
+	{ kind: "roundup", text: name, sourceIds: ["s2"] },
+];
+
+describe("choosing a draft", () => {
+	it("prefers the draft with the strongest weakest line", () => {
+		const chosen = pickDraft(
+			[draft("a"), draft("b")],
+			[
+				[1, 0.99, 0.4],
+				[1, 0.8, 0.8],
+			],
+		);
+		expect(chosen.map((item) => item.text)).toEqual(["b", "b", "b"]);
+	});
+	it("drops a line that Prism says is wrong", () => {
+		const chosen = pickDraft([draft("a")], [[1, 0.05, 0.9]]);
+		expect(chosen.map((item) => item.kind)).toEqual(["opening", "roundup"]);
+	});
+	it("refuses a script with no true news in it", () => {
+		expect(() => pickDraft([draft("a")], [[1, 0.1, 0.1]])).toThrow();
+	});
+});
+
+describe("alphabet check", () => {
+	it("accepts the right script with a few Latin names", () => {
+		expect(usesOwnScript("Rahul ಅವರು ಸಂಜೆ ಆರು ಗಂಟೆಗೆ ಮ್ಯಾಚ್ ಇದೆ ಎಂದು ಹೇಳಿದ್ದಾರೆ", "kannada")).toBe(true);
+		expect(usesOwnScript("Rahul पूछ रहे हैं कि match कब है", "hinglish")).toBe(true);
+	});
+	it("rejects a message quoted in its original language", () => {
+		expect(usesOwnScript("Aai ಅವರು: घरी येताना दूध आणि कोथिंबीर घेऊन ये", "kannada")).toBe(false);
+		expect(usesOwnScript("Namaskara, naanu ತಾರಾ. neevu ಕೇಳುತ್ತಿದ್ದೀರಿ", "kannada")).toBe(false);
 	});
 });
 

@@ -95,14 +95,15 @@ export async function decide(
 	return data.answers;
 }
 
-async function complete(
-	key: string,
-	model: string,
-	name: string,
-	schema: object,
-	system: string,
-	user: string,
-): Promise<unknown> {
+export interface Prompt {
+	name: string;
+	schema: object;
+	system: string;
+	user: string;
+}
+
+async function complete(key: string, model: string, prompt: Prompt): Promise<unknown> {
+	const { name, schema, system, user } = prompt;
 	const response = await postJson(
 		key,
 		"/v2/chat/completions",
@@ -132,27 +133,32 @@ async function complete(
 	}
 }
 
-/** Sarvam 105B writes; a Token Factory model steps in if it cannot. */
-export async function writeJson(
+/** Several 105B drafts at once. A Token Factory model writes one if none of them is usable. */
+export async function writeDrafts<T>(
 	key: string,
-	name: string,
-	schema: object,
-	system: string,
-	user: string,
-): Promise<unknown> {
-	try {
-		return await complete(key, SCRIPT_MODEL, name, schema, system, user);
-	} catch (error) {
+	prompt: Prompt,
+	count: number,
+	check: (value: unknown) => T,
+): Promise<Array<T>> {
+	const results = await Promise.allSettled(
+		Array.from({ length: count }, async () => check(await complete(key, SCRIPT_MODEL, prompt))),
+	);
+	const drafts = results.flatMap((result) => (result.status === "fulfilled" ? [result.value] : []));
+	if (drafts.length > 0) {
+		return drafts;
+	}
+	for (const result of results) {
 		// Another model cannot fix an empty balance or a bad key.
 		if (
-			error instanceof ApiError &&
-			(error.code === "credits_exhausted" || error.code === "bad_api_key")
+			result.status === "rejected" &&
+			result.reason instanceof ApiError &&
+			(result.reason.code === "credits_exhausted" || result.reason.code === "bad_api_key")
 		) {
-			throw error;
+			throw result.reason;
 		}
-		console.warn(JSON.stringify({ event: "backup_writer", model: BACKUP_SCRIPT_MODEL }));
-		return complete(key, BACKUP_SCRIPT_MODEL, name, schema, system, user);
 	}
+	console.warn(JSON.stringify({ event: "backup_writer", model: BACKUP_SCRIPT_MODEL }));
+	return [check(await complete(key, BACKUP_SCRIPT_MODEL, prompt))];
 }
 
 /** Bulbul over HTTP streaming, so playback can start before the clip is finished. */
@@ -196,7 +202,7 @@ export async function translate(
 		input: text,
 		source_language_code: source,
 		target_language_code: target,
-		model: "sarvam-translate:v1",
+		model: "mayura:v1",
 	});
 	const data: { translated_text: string } = await response.json();
 	return data.translated_text;

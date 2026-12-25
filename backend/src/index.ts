@@ -1,4 +1,4 @@
-import { parseStories, rankStories, writeScript } from "./bulletin.ts";
+import { addMeanings, parseStories, rankStories, writeScript } from "./bulletin.ts";
 import type { Spend } from "./budget.ts";
 import { ApiError } from "./errors.ts";
 import { isRecord } from "./guards.ts";
@@ -47,9 +47,12 @@ async function bulletin(request: Request, env: Env, ctx: ExecutionContext): Prom
 	await charge(ctx, "bulletins", 1);
 
 	const start = Date.now();
-	const ranked = await rankStories(env.SARVAM_API_KEY, stories);
+	const [ranked, meanings] = await Promise.all([
+		rankStories(env.SARVAM_API_KEY, stories),
+		addMeanings(env.SARVAM_API_KEY, stories),
+	]);
 	const rankedAt = Date.now();
-	const script = await writeScript(env.SARVAM_API_KEY, ranked, language);
+	const script = await writeScript(env.SARVAM_API_KEY, ranked, meanings, language);
 	const lines = await Promise.all(
 		script.map(async (line) => ({
 			kind: line.kind,
