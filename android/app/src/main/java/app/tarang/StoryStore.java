@@ -73,12 +73,10 @@ final class StoryStore {
         if (stories.values().removeIf(test)) changed();
     }
 
-    /** Newest first, none older than a day. */
+    /** Newest first. Anything older than a day is deleted, from the file as well. */
     List<Story> recent(long now) {
-        List<Story> recent = new ArrayList<>();
-        for (Story story : stories.values()) {
-            if (now - story.time() < KEEP_MS) recent.add(story);
-        }
+        if (stories.values().removeIf(story -> now - story.time() >= KEEP_MS)) save();
+        List<Story> recent = new ArrayList<>(stories.values());
         recent.sort(Comparator.comparingLong(Story::time).reversed());
         return recent.size() > MAX_STORIES ? new ArrayList<>(recent.subList(0, MAX_STORIES)) : recent;
     }

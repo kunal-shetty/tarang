@@ -30,7 +30,7 @@ In the app, tap **Choose apps Tara may read**, turn on the apps you want, and al
 
 - Every app starts off. Banking, payment and password apps cannot be turned on.
 - The phone drops anything that looks like a one-time code, password, card, balance or payment before saving it. It also removes links, email addresses and phone numbers. When unsure, it drops the message. No filter is perfect, so leave sensitive apps off.
-- Many messages in one chat become one story. Stories are deleted after a day, or as soon as you turn their app off.
+- Many messages in one chat become one story. Stories more than a day old are deleted the next time Tarang runs, and an app's stories go as soon as you turn it off.
 
 ## Run it
 

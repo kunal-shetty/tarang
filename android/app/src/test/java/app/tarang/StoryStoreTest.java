@@ -64,6 +64,13 @@ public class StoryStoreTest {
     }
 
     @Test
+    public void deletesDayOldStoriesFromTheFile() throws Exception {
+        store.put(story("a", "app", "old plan", NOW), NOW);
+        store.recent(NOW + StoryStore.KEEP_MS);
+        assertFalse(new String(Files.readAllBytes(file.toPath())).contains("old plan"));
+    }
+
+    @Test
     public void sendsNeitherTheAppNorTheExactTime() throws Exception {
         JSONObject sent = story("0|com.example|1", "com.example", "text", NOW - 125_000).toSend("n0", NOW);
         assertFalse(sent.toString().contains("com.example"));
