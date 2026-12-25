@@ -52,4 +52,7 @@
     <string name="wake_text">Listening on this phone only, until you turn it off.</string>
     <string name="wake_stop">Turn off</string>
     <string name="wake_failed">Tara could not listen for her name.</string>
+    <string name="stop">Stop</string>
+    <string name="playing_channel">Bulletin on air</string>
+    <string name="widget_description">See how much news is waiting and hear it with one tap.</string>
 </resources>

@@ -43,11 +43,24 @@ android {
         applicationId = 'app.tarang'
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = '0.1'
+        versionCode = 2
+        versionName = '1.0'
         // The speech library is large, and phones need only these two.
         ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
         buildConfigField 'String', 'BACKEND', "\"${providers.gradleProperty('tarang.backend').get()}\""
+    }
+    // The release key stays out of the repo, in the builder's own Gradle settings.
+    def keystore = providers.gradleProperty('tarang.keystore')
+    if (keystore.present) {
+        signingConfigs {
+            release {
+                storeFile = file(keystore.get())
+                storePassword = providers.gradleProperty('tarang.keystore.password').get()
+                keyAlias = providers.gradleProperty('tarang.keystore.alias').get()
+                keyPassword = storePassword
+            }
+        }
+        buildTypes { release { signingConfig = signingConfigs.release } }
     }
     // The libraries arrive stripped, so the build does not need the NDK.
     packaging { jniLibs { keepDebugSymbols += "**/*.so" } }

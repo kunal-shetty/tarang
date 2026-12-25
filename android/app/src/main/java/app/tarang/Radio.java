@@ -138,16 +138,38 @@ final class Radio {
         return state;
     }
 
-    String problem() {
-        return problem;
-    }
-
     List<String> lines() {
         return lines;
     }
 
-    int storyCount() {
-        return news().length();
+    /** What she is doing, in words, for the screen, the widget and the notification. */
+    String status() {
+        return switch (state) {
+            case WAITING -> waiting();
+            case LISTENING -> context.getString(R.string.listening);
+            case TUNING -> context.getString(R.string.tuning);
+            case ON_AIR -> context.getString(R.string.on_air);
+            case PAUSED -> context.getString(R.string.paused);
+            case FINISHED -> context.getString(R.string.finished);
+            case PROBLEM -> problem;
+        };
+    }
+
+    /** What press() would do now. */
+    int button() {
+        return switch (state) {
+            case WAITING, FINISHED, PROBLEM -> R.string.play;
+            case LISTENING, TUNING -> R.string.cancel;
+            case ON_AIR -> R.string.pause;
+            case PAUSED -> R.string.resume;
+        };
+    }
+
+    private String waiting() {
+        int count = news().length();
+        if (count == 0) return context.getString(R.string.no_news);
+        return context.getResources().getQuantityString(
+                isSample() ? R.plurals.waiting_sample : R.plurals.waiting, count, count);
     }
 
     /** True while she reads the made-up sample, before the listener has chosen any apps. */
@@ -457,6 +479,7 @@ final class Radio {
 
     private void changed() {
         for (Runnable listener : listeners) listener.run();
+        TaraWidget.update(context, this);
     }
 
     private JSONArray loadSample() {

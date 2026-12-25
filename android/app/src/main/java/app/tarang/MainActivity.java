@@ -82,7 +82,11 @@ public final class MainActivity extends AppCompatActivity {
             @Override
             public void onNothingSelected(AdapterView<?> parent) {}
         });
-        play.setOnClickListener(view -> radio.press());
+        play.setOnClickListener(view -> {
+            // The service keeps a bulletin going after the screen is off.
+            if (radio.isIdle()) PlaybackService.play(this);
+            else radio.press();
+        });
         ask.setOnClickListener(view -> withMicrophone(() -> radio.listen(false)));
         tell.setOnClickListener(view -> withMicrophone(() -> radio.listen(true)));
         showPhoto.setOnClickListener(view -> pickPhoto.launch(new PickVisualMediaRequest.Builder()
@@ -176,21 +180,8 @@ public final class MainActivity extends AppCompatActivity {
         ask.setText(listening && !telling ? R.string.done : R.string.ask);
         tell.setText(listening && telling ? R.string.done : R.string.tell);
         wake.setChecked(WakeWordService.isRunning());
-        status.setText(switch (state) {
-            case WAITING -> waiting();
-            case LISTENING -> getString(R.string.listening);
-            case TUNING -> getString(R.string.tuning);
-            case ON_AIR -> getString(R.string.on_air);
-            case PAUSED -> getString(R.string.paused);
-            case FINISHED -> getString(R.string.finished);
-            case PROBLEM -> radio.problem();
-        });
-        play.setText(switch (state) {
-            case WAITING, FINISHED, PROBLEM -> R.string.play;
-            case LISTENING, TUNING -> R.string.cancel;
-            case ON_AIR -> R.string.pause;
-            case PAUSED -> R.string.resume;
-        });
+        status.setText(radio.status());
+        play.setText(radio.button());
         script.removeAllViews();
         for (String line : radio.lines()) {
             TextView view = new TextView(this);
@@ -202,18 +193,11 @@ public final class MainActivity extends AppCompatActivity {
         }
     }
 
-    private String waiting() {
-        int count = radio.storyCount();
-        if (count == 0) return getString(R.string.no_news);
-        return getResources().getQuantityString(
-                radio.isSample() ? R.plurals.waiting_sample : R.plurals.waiting, count, count);
-    }
-
     @Override
     protected void onResume() {
         super.onResume();
         // The chosen apps, or the permission to read them, may have changed on another screen.
-        render();
+        radio.refresh();
     }
 
     @Override
@@ -226,7 +210,8 @@ public final class MainActivity extends AppCompatActivity {
     @Override
     protected void onDestroy() {
         radio.removeListener(onRadioChanged);
-        if (isFinishing() && !WakeWordService.isRunning()) radio.cancel();
+        // A bulletin goes on without the screen, like any radio. Its notification can stop it.
+        if (isFinishing() && !WakeWordService.isRunning() && !PlaybackService.isRunning()) radio.cancel();
         super.onDestroy();
     }
 }

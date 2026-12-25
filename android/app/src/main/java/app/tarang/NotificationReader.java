@@ -35,6 +35,8 @@ public final class NotificationReader extends NotificationListenerService {
     @Override
     public void onListenerConnected() {
         connected = this;
+        // Keeps the widget's count right while the app itself is closed.
+        Radio.get(this);
         readAll();
     }
 
