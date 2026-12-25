@@ -5,9 +5,18 @@ import { ApiError } from "./errors.ts";
 import { isRecord } from "./guards.ts";
 import { isLanguage, LANGUAGES } from "./languages.ts";
 import { readPhoto } from "./photo.ts";
-import { dictate, readDocument, romanise, speak, transcribe, translate } from "./sarvam.ts";
+import {
+	dictate,
+	readDocument,
+	romanise,
+	speak,
+	speakAs,
+	transcribe,
+	translate,
+} from "./sarvam.ts";
 import { signLine, verifyLine } from "./signature.ts";
-import { readRecording, understandRequest } from "./voice.ts";
+import { openTalk, talkSettings } from "./talk.ts";
+import { readRecording, readVoiceLine, understandRequest } from "./voice.ts";
 
 export { DailyBudget } from "./budget.ts";
 
@@ -88,6 +97,27 @@ async function speech(request: Request, ctx: ExecutionContext): Promise<Response
 	});
 }
 
+/** Streams one signed line in the listener's own voice. The recording is passed on, never kept. */
+async function ownVoice(request: Request, ctx: ExecutionContext): Promise<Response> {
+	const { line: unchecked, voice } = await readVoiceLine(request);
+	const line = await verifyLine(env.SARVAM_API_KEY, unchecked);
+	await charge(ctx, "clonedCharacters", line.text.length);
+	const { code } = LANGUAGES[line.language];
+	const audio = await speakAs(env.SARVAM_API_KEY, voice, line.text, code);
+	return new Response(audio.body, {
+		headers: { "content-type": "audio/mpeg", "cache-control": "no-store" },
+	});
+}
+
+/** "Talk to Tara": opens one live conversation with her voice agent. */
+async function talk(_request: Request, ctx: ExecutionContext): Promise<Response> {
+	if (!env.AGENT_APP) {
+		throw new ApiError(404, "not_found", "Tara is not taking calls yet.");
+	}
+	await charge(ctx, "talks", 1);
+	return openTalk();
+}
+
 /** English meaning and Roman spelling of one signed line, only when the listener asks. */
 async function caption(request: Request, ctx: ExecutionContext): Promise<Response> {
 	const line = await verifyLine(env.SARVAM_API_KEY, await readJson(request));
@@ -141,11 +171,15 @@ async function read(request: Request, ctx: ExecutionContext): Promise<Response> 
 const ROUTES: Record<string, (request: Request, ctx: ExecutionContext) => Promise<Response>> = {
 	"/bulletin": bulletin,
 	"/speech": speech,
+	"/voice": ownVoice,
 	"/caption": caption,
 	"/ask": ask,
 	"/tell": tell,
 	"/read": read,
 };
+
+/** The path the voice agent SDK asks for. */
+const TALK_PATH = /^\/talk\/orgs\/[^/]+\/workspaces\/[^/]+\/apps\/[^/]+\/url$/;
 
 export default {
 	async fetch(request, _env, ctx): Promise<Response> {
@@ -153,12 +187,17 @@ export default {
 		if (pathname === "/health") {
 			return Response.json({ ok: true });
 		}
-		const route = Object.hasOwn(ROUTES, pathname) ? ROUTES[pathname] : undefined;
+		if (pathname === "/talk") {
+			return talkSettings();
+		}
+		const isTalk = TALK_PATH.test(pathname);
+		const posted = Object.hasOwn(ROUTES, pathname) ? ROUTES[pathname] : undefined;
+		const route = isTalk ? talk : posted;
 		try {
 			if (!route) {
 				throw new ApiError(404, "not_found", "Nothing on this frequency.");
 			}
-			if (request.method !== "POST") {
+			if (!isTalk && request.method !== "POST") {
 				throw new ApiError(405, "use_post", "Use POST.");
 			}
 			const key = request.headers.get("cf-connecting-ip") ?? "local";

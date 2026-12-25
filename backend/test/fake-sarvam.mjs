@@ -72,6 +72,11 @@ const replies = {
 			},
 		],
 	}),
+	// Nothing answers this link, so a pretend call ends with "Tara cannot take calls".
+	"/orgs/fake/workspaces/fake/apps/fake/url?interaction_type=call": () => ({
+		url: "ws://127.0.0.1:8799/talk",
+		reference_id: "fake",
+	}),
 	"/v2/dictate": () => ({ text: "शाम को बिजली का bill भरना है।", language_code: "hi-IN" }),
 };
 
@@ -82,7 +87,7 @@ async function respond(request, response) {
 	}
 	const body = Buffer.concat(chunks);
 	process.stdout.write(`[fake sarvam] ${request.url} ${body.length} bytes\n`);
-	if (request.url === "/text-to-speech/stream") {
+	if (request.url === "/text-to-speech/stream" || request.url === "/voices/clone/stream") {
 		response.end(tone());
 		return;
 	}

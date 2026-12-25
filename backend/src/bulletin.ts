@@ -219,7 +219,6 @@ export async function addMeanings(
 	return meanings;
 }
 
-const DRAFTS = 3;
 /** Below this, Prism is confident that a line misreports its source. */
 const MIN_FAITHFUL = 0.3;
 
@@ -328,7 +327,7 @@ export async function writeScript(
 		}),
 	};
 	const attempt = async (): Promise<Array<ScriptLine>> => {
-		const drafts = await writeDrafts(key, prompt, DRAFTS, (value) => {
+		const drafts = await writeDrafts(key, prompt, (value) => {
 			const lines = checkScript(value, slots);
 			return lines.every((line) => usesOwnScript(line.text, language)) ? lines : badScript();
 		});

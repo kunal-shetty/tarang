@@ -28,6 +28,35 @@ export async function readRecording(request: Request): Promise<File> {
 	return new File([await request.arrayBuffer()], `recording.${extension}`, { type });
 }
 
+/** Fifteen seconds of 16 kHz mono WAV, the most Sarvam accepts, plus the line to read. */
+const MAX_VOICE_BYTES = 520 * 1024;
+
+/** Reads a line and the listener's own voice, sent together so the voice is never stored. */
+export async function readVoiceLine(request: Request): Promise<{ line: unknown; voice: File }> {
+	const bytes = Number(request.headers.get("content-length") ?? Number.NaN);
+	if (!Number.isFinite(bytes)) {
+		throw new ApiError(411, "length_required", "Missing length.");
+	}
+	if (bytes > MAX_VOICE_BYTES) {
+		throw new ApiError(413, "bad_length", "Keep it under fifteen seconds.");
+	}
+	try {
+		const form = await request.formData();
+		const line = form.get("line");
+		const voice = form.get("voice");
+		if (typeof line === "string" && typeof voice === "object" && voice !== null) {
+			const header = new TextDecoder().decode(await voice.slice(0, 4).arrayBuffer());
+			if (header === "RIFF") {
+				const file = new File([voice], "voice.wav", { type: "audio/wav" });
+				return { line: JSON.parse(line), voice: file };
+			}
+		}
+	} catch {
+		// Falls through to the error below.
+	}
+	throw new ApiError(400, "bad_audio", "Tara cannot use this recording.");
+}
+
 /** Prism decides whether this is a request Tara can act on, and which language it asks for. */
 export async function understandRequest(
 	key: string,

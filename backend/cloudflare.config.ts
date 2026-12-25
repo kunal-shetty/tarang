@@ -1,6 +1,12 @@
 import { bindings, defineConfig, exports } from "cf/config";
 import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
 
+/**
+ * Tara's voice agent, made in Sarvam's dashboard (see docs/voice-agent.md). These ids are not
+ * secret. While `app` is empty, the website hides "Talk to Tara".
+ */
+const AGENT = { org: "", workspace: "", app: "" };
+
 export default defineConfig(({ mode }) => ({
 	worker: {
 		name: "tarang",
@@ -18,6 +24,14 @@ export default defineConfig(({ mode }) => ({
 			SARVAM_URL: bindings.text(
 				mode === "fake" ? "http://127.0.0.1:8799" : "https://api.sarvam.ai",
 			),
+			AGENT_ORG: bindings.text(mode === "fake" ? "fake" : AGENT.org),
+			AGENT_WORKSPACE: bindings.text(mode === "fake" ? "fake" : AGENT.workspace),
+			AGENT_APP: bindings.text(mode === "fake" ? "fake" : AGENT.app),
+			AGENT_URL: bindings.text(
+				mode === "fake" ? "http://127.0.0.1:8799" : "https://apps.sarvam.ai/api/app-runtime",
+			),
+			// Voice agents have a key of their own. It is only needed once there is an agent.
+			SARVAM_AGENT_KEY: AGENT.app && mode !== "fake" ? bindings.secret() : bindings.text("not-set"),
 			REQUEST_LIMIT: bindings.rateLimit({
 				namespace: "7301",
 				simple: { limit: 40, period: 60 },

@@ -70,9 +70,32 @@
 							<button id="ask" type="button">Ask Tara</button
 							><button id="tell" type="button">Tell Tara</button>
 						</div>
+						<button id="talk" type="button" hidden>Talk to Tara live</button>
+						<button id="voice" type="button">Hear it in my voice</button>
 						<button id="show" type="button">Show Tara a photo</button
 						><input id="photo" type="file" accept="image/*" hidden />
 					</section>
+					<dialog id="voice-box" aria-labelledby="voice-title">
+						<h2 id="voice-title">The news, in your voice</h2>
+						<p>Read this aloud, in your normal voice:</p>
+						<blockquote>
+							नमस्ते, आप सुन रहे हैं तरंग। Today I want to spend less time on my phone, और अपने लोगों के साथ
+							थोड़ा ज़्यादा time बिताना है।
+						</blockquote>
+						<label
+							><input id="voice-consent" type="checkbox" /> This is my own voice, and I agree to
+							Sarvam copying it to read my bulletin.</label
+						>
+						<p class="hint">
+							Your recording stays in this tab. It is sent to Sarvam with each line, and Tarang does
+							not keep it.
+						</p>
+						<output id="voice-status" aria-live="polite"></output>
+						<div class="mic">
+							<button id="voice-record" type="button">Record</button
+							><button id="voice-close" type="button">Close</button>
+						</div>
+					</dialog>
 					<p class="hint">
 						Try “sirf family ki khabar sunao” with Ask, a reminder with Tell, or a photo of a notice
 						with Show. Recordings and photos go to Sarvam to be turned into text, and Tarang does
@@ -122,9 +145,17 @@
 						<p>
 							Choose which apps she may read, and she gathers their notifications through the day.
 						</p>
-						<small>Coming next</small>
+						<small>Android app</small>
 					</li>
 				</ul>
+			</section>
+			<section aria-labelledby="less-title">
+				<h2 id="less-title">A New Year resolution you can keep</h2>
+				<p>
+					“Spend less time on my phone” usually fails at the first notification: you pick it up to
+					check one message and look up twenty minutes later. Tarang lets you leave it on the table.
+					One minute of listening tells you what needs you today, and the rest can wait.
+				</p>
 			</section>
 			<section class="call" aria-labelledby="call-title">
 				<h2 id="call-title">Say “Tara”. She answers.</h2>
@@ -156,22 +187,22 @@
 					<li>
 						<h3>Write the script</h3>
 						<p>
-							<b>Sarvam 105B</b> writes three drafts. <b>Mayura</b> helps with messages in other
-							languages, and a <b>Token Factory</b> model is the stand-in writer.
+							<b>Sarvam 105B</b> writes two drafts and Gemma, on <b>Token Factory</b>, writes a
+							third. <b>Mayura</b> helps with messages in other languages.
 						</p>
 					</li>
 					<li>
 						<h3>Check the facts</h3>
 						<p>
-							<b>Prism</b> compares each line with the message behind it. Lines that look wrong are
-							dropped.
+							<b>Prism</b> compares each line with the message behind it. The truest draft wins, and
+							lines that still look wrong are dropped.
 						</p>
 					</li>
 					<li>
 						<h3>Go on air</h3>
 						<p>
-							<b>Bulbul</b> gives Tara her voice. The first line plays while the rest are being
-							made.
+							<b>Bulbul</b> gives Tara her voice, or <b>voice cloning</b> reads the news in yours.
+							The first line plays while the rest are being made.
 						</p>
 					</li>
 				</ol>
@@ -190,11 +221,17 @@
 			<section class="end" aria-labelledby="get-title">
 				<h2 id="get-title">Put her on your phone</h2>
 				<p>
-					The Android app is being built in the open this week. For now, you can build it from the
-					source.
+					Download the app on an Android phone, open the file and allow the install. Then add the
+					Tarang widget to your home screen: one tap and she is on air, even with the screen off.
 				</p>
 				<p class="cta">
-					<a class="button" href="https://github.com/kunal-shetty/tarang#run-it">Get the source</a>
+					<a
+						class="button"
+						href="https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk"
+						>Download for Android</a
+					><a class="button" href="https://github.com/kunal-shetty/tarang#run-it"
+						>Build it yourself</a
+					>
 				</p>
 			</section>
 		</main>

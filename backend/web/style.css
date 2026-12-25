@@ -339,6 +339,8 @@ small {
 	gap: 10px;
 }
 .mic button,
+#talk,
+#voice,
 #show {
 	min-height: 52px;
 	border-width: 2px;
@@ -352,4 +354,34 @@ small {
 button:disabled {
 	opacity: 0.55;
 	cursor: default;
+}
+dialog {
+	max-width: min(92vw, 460px);
+	padding: 24px;
+	border: 3px solid var(--ink);
+	border-radius: 18px;
+	background: var(--paper);
+	color: var(--ink);
+}
+dialog::backdrop {
+	background: rgb(43 29 20 / 60%);
+}
+dialog h2 {
+	margin-top: 0;
+}
+dialog blockquote {
+	margin: 0 0 16px;
+	padding: 12px 16px;
+	border-left: 4px solid var(--body);
+	background: var(--cream);
+	font-size: 1.1rem;
+}
+dialog output {
+	display: block;
+	min-height: 1.6em;
+	margin: 8px 0;
+	font-weight: 700;
+}
+[hidden] {
+	display: none !important;
 }

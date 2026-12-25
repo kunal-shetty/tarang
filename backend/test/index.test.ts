@@ -12,6 +12,7 @@ import {
 } from "../src/bulletin.ts";
 import type { ScriptLine } from "../src/bulletin.ts";
 import { usesOwnScript } from "../src/languages.ts";
+import { writeDrafts } from "../src/sarvam.ts";
 import { signLine, verifyLine } from "../src/signature.ts";
 
 const post = (path: string, body: unknown): Promise<Response> => {
@@ -168,6 +169,80 @@ const fakeSarvam = (replies: Record<string, object>): Array<{ path: string; mode
 	});
 	return calls;
 };
+
+const prompt = { name: "x", schema: {}, system: "", user: "" };
+const answer = (refused: string): void => {
+	vi.stubGlobal("fetch", (_url: string, init: { body: string }) => {
+		const { model }: { model: string } = JSON.parse(init.body);
+		return Promise.resolve(
+			model === refused
+				? Response.json({}, { status: 400 })
+				: Response.json({ choices: [{ message: { content: JSON.stringify(model) } }] }),
+		);
+	});
+};
+
+describe("writers", () => {
+	afterEach(() => {
+		vi.unstubAllGlobals();
+	});
+
+	it("has 105B and a Token Factory model both write every script", async () => {
+		answer("none");
+		expect(await writeDrafts("key", prompt, String)).toEqual([
+			"sarvam-105b",
+			"sarvam-105b",
+			"gemma4",
+		]);
+	});
+	it("goes on air when either of them fails", async () => {
+		answer("gemma4");
+		expect(await writeDrafts("key", prompt, String)).toEqual(["sarvam-105b", "sarvam-105b"]);
+		answer("sarvam-105b");
+		expect(await writeDrafts("key", prompt, String)).toEqual(["gemma4"]);
+	});
+});
+
+const sendVoice = async (line: unknown, header = "RIFF"): Promise<Response> => {
+	const form = new FormData();
+	form.set("line", JSON.stringify(line));
+	form.set("voice", new File([header, new Uint8Array(2000)], "voice.wav"));
+	const packed = new Response(form);
+	const type = packed.headers.get("content-type") ?? "";
+	const body = await packed.arrayBuffer();
+	return exports.default.fetch("https://example.com/voice", {
+		method: "POST",
+		body,
+		headers: { "content-type": type, "content-length": String(body.byteLength) },
+	});
+};
+
+describe("own voice", () => {
+	afterEach(() => {
+		vi.unstubAllGlobals();
+	});
+	it("reads only lines this server wrote, and only from a WAV", async () => {
+		const calls = fakeSarvam({ "/voices/clone/stream": {} });
+		const line = await signLine(env.SARVAM_API_KEY, "नमस्ते", "hindi");
+		expect((await sendVoice(line)).status).toBe(200);
+		expect((await sendVoice({ ...line, text: "anything I like" })).status).toBe(403);
+		expect((await sendVoice(line, "OggS")).status).toBe(400);
+		expect(calls.map(({ path }) => path)).toEqual(["/voices/clone/stream"]);
+	});
+});
+
+describe("live talk", () => {
+	it("is off until there is an agent, and only opens through the SDK's path", async () => {
+		const settings = await exports.default.fetch("https://example.com/talk");
+		const { ready } = await settings.json<{ ready: boolean }>();
+		expect(ready).toBe(env.AGENT_APP !== "");
+		const path = "https://example.com/talk/orgs/a/workspaces/b/apps/c";
+		expect((await exports.default.fetch(`${path}/other`)).status).toBe(404);
+		if (!ready) {
+			expect((await exports.default.fetch(`${path}/url`)).status).toBe(404);
+		}
+	});
+});
 
 describe("voice", () => {
 	afterEach(() => {

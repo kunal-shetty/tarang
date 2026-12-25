@@ -2,8 +2,8 @@ import { env } from "cloudflare:workers";
 import { ApiError } from "./errors.ts";
 
 const SCRIPT_MODEL = "sarvam-105b";
-/** Token Factory model that writes the script when 105B is busy or down. */
-const BACKUP_SCRIPT_MODEL = "gemma4";
+/** Token Factory model that writes a draft of every script, beside 105B's. */
+const GUEST_MODEL = "gemma4";
 export const VOICE_MODEL = "bulbul:v4-flash";
 export const TARA_VOICE = "simran_enhi_companion";
 
@@ -139,32 +139,43 @@ async function complete(key: string, model: string, prompt: Prompt): Promise<unk
 	}
 }
 
-/** Several 105B drafts at once. A Token Factory model writes one if none of them is usable. */
+/** 105B writes this many drafts, and the Token Factory model writes one more. */
+const OWN_DRAFTS = 2;
+/** How long a finished 105B draft waits for the other writer. */
+const GUEST_GRACE_MS = 2500;
+const GUEST_LIMIT_MS = 32_000;
+
+/** Drafts from two different models at once, so one model's blind spot cannot sink the bulletin. */
 export async function writeDrafts<T>(
 	key: string,
 	prompt: Prompt,
-	count: number,
 	check: (value: unknown) => T,
 ): Promise<Array<T>> {
-	const results = await Promise.allSettled(
-		Array.from({ length: count }, async () => check(await complete(key, SCRIPT_MODEL, prompt))),
+	const write = async (model: string): Promise<T> => check(await complete(key, model, prompt));
+	const guest = write(GUEST_MODEL).then(
+		(draft) => [draft],
+		() => [],
 	);
-	const drafts = results.flatMap((result) => (result.status === "fulfilled" ? [result.value] : []));
-	if (drafts.length > 0) {
-		return drafts;
+	const own = await Promise.allSettled(
+		Array.from({ length: OWN_DRAFTS }, () => write(SCRIPT_MODEL)),
+	);
+	const drafts = own.flatMap((result) => (result.status === "fulfilled" ? [result.value] : []));
+	const failures = own.flatMap((result) =>
+		result.status === "rejected" && result.reason instanceof ApiError ? [result.reason] : [],
+	);
+	// Another model cannot fix an empty balance or a bad key.
+	const fatal = failures.find(({ code }) => code === "credits_exhausted" || code === "bad_api_key");
+	if (fatal && drafts.length === 0) {
+		throw fatal;
 	}
-	for (const result of results) {
-		// Another model cannot fix an empty balance or a bad key.
-		if (
-			result.status === "rejected" &&
-			result.reason instanceof ApiError &&
-			(result.reason.code === "credits_exhausted" || result.reason.code === "bad_api_key")
-		) {
-			throw result.reason;
-		}
+	const patience = drafts.length > 0 ? GUEST_GRACE_MS : GUEST_LIMIT_MS;
+	const extra = await Promise.race([guest, scheduler.wait(patience).then(() => [])]);
+	console.log(JSON.stringify({ event: "drafts", own: drafts.length, guest: extra.length }));
+	const all = [...drafts, ...extra];
+	if (all.length === 0) {
+		throw failures[0] ?? new ApiError(502, "bad_script", "Tara lost her script. Try again.");
 	}
-	console.warn(JSON.stringify({ event: "backup_writer", model: BACKUP_SCRIPT_MODEL }));
-	return [check(await complete(key, BACKUP_SCRIPT_MODEL, prompt))];
+	return all;
 }
 
 /** Bulbul over HTTP streaming, so playback can start before the clip is finished. */
@@ -178,6 +189,22 @@ export async function speak(key: string, text: string, languageCode: string): Pr
 		output_audio_codec: "mp3",
 		enable_preprocessing: true,
 	});
+}
+
+/** Instant voice cloning: one line in the voice of the recording sent with it. */
+export async function speakAs(
+	key: string,
+	voice: File,
+	text: string,
+	languageCode: string,
+): Promise<Response> {
+	const form = new FormData();
+	form.set("ref_audio", voice);
+	form.set("text", text);
+	form.set("language_code", languageCode);
+	form.set("output_audio_codec", "mp3");
+	form.set("speech_sample_rate", "24000");
+	return post(key, "/voices/clone/stream", form, 30_000, false);
 }
 
 /** Saaras: speech to text for voice requests. */
