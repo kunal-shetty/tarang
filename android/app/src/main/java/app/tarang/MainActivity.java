@@ -88,6 +88,8 @@ public final class MainActivity extends AppCompatActivity {
         showPhoto.setOnClickListener(view -> pickPhoto.launch(new PickVisualMediaRequest.Builder()
                 .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
                 .build()));
+        findViewById(R.id.choose_apps).setOnClickListener(
+                view -> startActivity(new Intent(this, AppsActivity.class)));
         wake.setOnClickListener(view -> onWakeTapped());
         radio.addListener(onRadioChanged);
         render();
@@ -175,7 +177,7 @@ public final class MainActivity extends AppCompatActivity {
         tell.setText(listening && telling ? R.string.done : R.string.tell);
         wake.setChecked(WakeWordService.isRunning());
         status.setText(switch (state) {
-            case WAITING -> getString(R.string.waiting, radio.storyCount());
+            case WAITING -> waiting();
             case LISTENING -> getString(R.string.listening);
             case TUNING -> getString(R.string.tuning);
             case ON_AIR -> getString(R.string.on_air);
@@ -198,6 +200,20 @@ public final class MainActivity extends AppCompatActivity {
             view.setPadding(0, 16, 0, 16);
             script.addView(view);
         }
+    }
+
+    private String waiting() {
+        int count = radio.storyCount();
+        if (count == 0) return getString(R.string.no_news);
+        return getResources().getQuantityString(
+                radio.isSample() ? R.plurals.waiting_sample : R.plurals.waiting, count, count);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // The chosen apps, or the permission to read them, may have changed on another screen.
+        render();
     }
 
     @Override

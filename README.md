@@ -4,7 +4,7 @@
 
 **Listen now: https://tarang.kunalshetty567.workers.dev** (press play; nothing to install)
 
-Built for the Sarvam Year-End Hackathon, December 2026. In progress: the website and the app play live bulletins from fictional notifications, and from anything you give Tara yourself. Reading real notifications and the home-screen widget come next.
+Built for the Sarvam Year-End Hackathon, December 2026. In progress: the website plays live bulletins from fictional notifications. The app does the same until you choose which apps Tara may read, then she reads your real ones. The home-screen widget comes next.
 
 ## How a bulletin is made
 
@@ -23,6 +23,14 @@ Built for the Sarvam Year-End Hackathon, December 2026. In progress: the website
 - **Share to Tara:** in any Android app, tap Share and pick Tara. She sums up the text or photo aloud, and it joins the next bulletin.
 - **Show Tara:** give her a photo of a notice. **Document AI** reads the words in it.
 - **Say “Tara”:** turn this on in the app and she answers to her name. [Vosk](https://alphacephei.com/vosk/) listens for it on the phone, offline, and nothing is sent until she has answered.
+
+## Reading real notifications
+
+In the app, tap **Choose apps Tara may read**, turn on the apps you want, and allow notification access in Android's settings. If Android says the setting is restricted, open the app's info page, tap the three dots and choose **Allow restricted settings**.
+
+- Every app starts off. Banking, payment and password apps cannot be turned on.
+- The phone drops anything that looks like a one-time code, password, card, balance or payment before saving it. It also removes links, email addresses and phone numbers. When unsure, it drops the message. No filter is perfect, so leave sensitive apps off.
+- Many messages in one chat become one story. Stories are deleted after a day, or as soon as you turn their app off.
 
 ## Run it
 
@@ -53,7 +61,7 @@ adb reverse tcp:5173 tcp:5173
 
 To try everything without a key or credits, run `npm run dev:fake` in `backend`. It uses a pretend Sarvam with canned replies and a tone for a voice.
 
-Backend checks: `npm run check` and `npm test`.
+Backend checks: `npm run check` and `npm test`. App checks: `./gradlew testDebugUnitTest lintDebug`.
 
 ## Privacy
 

@@ -42,9 +42,6 @@ final class Radio {
     };
 
     private static final String TAG = "Tarang";
-    /** The backend accepts this many stories, each up to this long. */
-    private static final int MAX_STORIES = 30;
-    private static final int MAX_TEXT = 2000;
 
     private static final int LEVEL_CHECK_MS = 150;
     /** Quieter than this, out of 32767, counts as silence. */
@@ -74,7 +71,9 @@ final class Radio {
     private final ExoPlayer player;
     /** Short bundled clips, such as "Ji, boliye". */
     private MediaPlayer reply;
-    private JSONArray stories;
+    private final JSONArray sample;
+    private final StoryStore store;
+    private final ChosenApps apps;
     private State state = State.WAITING;
     private String problem = "";
     private long tappedAt;
@@ -90,7 +89,10 @@ final class Radio {
         this.context = context;
         settings = context.getSharedPreferences("radio", Context.MODE_PRIVATE);
         recorder = new VoiceRecorder(context);
-        stories = loadSample();
+        sample = loadSample();
+        store = StoryStore.get(context);
+        store.setListener(this::changed);
+        apps = new ChosenApps(context);
         player = new ExoPlayer.Builder(context).build();
         player.setAudioAttributes(
                 new AudioAttributes.Builder()
@@ -145,7 +147,12 @@ final class Radio {
     }
 
     int storyCount() {
-        return stories.length();
+        return news().length();
+    }
+
+    /** True while she reads the made-up sample, before the listener has chosen any apps. */
+    boolean isSample() {
+        return !apps.isReading();
     }
 
     boolean isTelling() {
@@ -178,7 +185,7 @@ final class Radio {
             default -> {
                 stop();
                 lines.clear();
-                start("", stories, false);
+                play("");
             }
         }
     }
@@ -233,7 +240,12 @@ final class Radio {
     }
 
     private void sumUp(String category, String sender, String text) {
-        start("", new JSONArray().put(addStory(category, sender, text)), true);
+        Story story = addStory(category, sender, text);
+        try {
+            start("", new JSONArray().put(story.toSend("n0", story.time())), true);
+        } catch (JSONException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     private void record() {
@@ -296,27 +308,36 @@ final class Radio {
         int wanted = Arrays.asList(LANGUAGES).indexOf(answer.optString("language"));
         if (wanted >= 0) setLanguage(wanted);
         lines.add(context.getString(R.string.you_asked, heard));
-        start(heard, stories, false);
+        play(heard);
     }
 
-    /** Builds a new list, because the network thread may still be reading the old one. */
-    private JSONObject addStory(String category, String sender, String text) {
+    private Story addStory(String category, String sender, String text) {
+        long now = System.currentTimeMillis();
+        Story story = new Story(category + "-" + now, "", category, sender, text, now);
+        store.put(story, now);
+        return story;
+    }
+
+    /** A new list each time, because the network thread may still be reading the last one. */
+    private JSONArray news() {
         try {
-            JSONArray next = new JSONArray();
-            for (int i = Math.max(0, stories.length() - MAX_STORIES + 1); i < stories.length(); i++) {
-                next.put(stories.get(i));
+            JSONArray news = new JSONArray();
+            long now = System.currentTimeMillis();
+            // Real ids hold app names, so the backend gets plain numbers instead.
+            for (Story story : store.recent(now)) news.put(story.toSend("n" + news.length(), now));
+            for (int i = 0; isSample() && i < sample.length() && news.length() < StoryStore.MAX_STORIES; i++) {
+                news.put(sample.get(i));
             }
-            JSONObject story = new JSONObject()
-                    .put("id", category + "-" + SystemClock.elapsedRealtime())
-                    .put("category", category)
-                    .put("sender", sender)
-                    .put("text", text.substring(0, Math.min(text.length(), MAX_TEXT)))
-                    .put("minutesAgo", 0);
-            stories = next.put(story);
-            return story;
+            return news;
         } catch (JSONException e) {
             throw new IllegalStateException(e);
         }
+    }
+
+    private void play(String request) {
+        JSONArray news = news();
+        if (news.length() == 0) fail(context.getString(R.string.no_news));
+        else start(request, news, false);
     }
 
     /** Plays the news, or sums up one shared item if `brief`. */

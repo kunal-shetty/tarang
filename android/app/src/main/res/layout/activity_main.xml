@@ -84,6 +84,13 @@
             android:layout_height="wrap_content"
             android:minHeight="56dp"
             android:text="@string/show_photo" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/choose_apps"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:text="@string/choose_apps" />
         <com.google.android.material.materialswitch.MaterialSwitch
             android:id="@+id/wake"
             android:layout_width="match_parent"

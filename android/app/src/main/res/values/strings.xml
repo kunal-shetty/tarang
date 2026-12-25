@@ -3,7 +3,24 @@
     <string name="tagline">Your day, on air.</string>
     <string name="tara">Tara, the radio</string>
     <string name="language">Language</string>
-    <string name="waiting">%1$d stories waiting</string>
+    <plurals name="waiting">
+        <item quantity="one">%1$d story waiting</item>
+        <item quantity="other">%1$d stories waiting</item>
+    </plurals>
+    <plurals name="waiting_sample">
+        <item quantity="one">%1$d sample story waiting</item>
+        <item quantity="other">%1$d sample stories waiting</item>
+    </plurals>
+    <string name="no_news">All quiet. No news yet.</string>
+    <string name="choose_apps">Choose apps Tara may read</string>
+    <string name="apps_title">What may Tara read?</string>
+    <string name="apps_privacy">Every app is off until you turn it on. Notifications stay on this phone until you ask for a bulletin, then Sarvam gets the text to write and voice it.\n\nMessages that look like a one-time code, password, card, balance or payment are dropped on the phone and never sent. No filter is perfect, so leave off any app you would not want read aloud.</string>
+    <string name="access_on">Tara can read notifications from the apps you turn on.</string>
+    <string name="access_off">Android has not let Tara read notifications yet.</string>
+    <string name="access_allow">Allow in Android settings</string>
+    <string name="access_change">Change in Android settings</string>
+    <string name="app_blocked">%1$s (always off)</string>
+    <string name="reader_name">Tara</string>
     <string name="tuning">Tuning in</string>
     <string name="on_air">On air</string>
     <string name="paused">Paused</string>
