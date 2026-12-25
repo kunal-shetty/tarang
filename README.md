@@ -25,7 +25,7 @@ Built for the Sarvam Year-End Hackathon, December 2026. The website plays live b
 | Dictate | Tidies "Tell Tara" reminders | [`index.ts`](backend/src/index.ts) |
 | Document AI | Reads photos of notices | [`photo.ts`](backend/src/photo.ts) |
 | Content Studio voice cloning | Reads the bulletin in your own voice | [`voice.ts`](backend/src/voice.ts) |
-| Voice Agents | "Talk to Tara live". The code is ready; the button appears once [the agent is set up](docs/voice-agent.md) | [`talk.ts`](backend/src/talk.ts) |
+| Voice Agents | "Talk to Tara live", a spoken conversation about your news ([how the agent is set up](docs/voice-agent.md)) | [`talk.ts`](backend/src/talk.ts) |
 
 ## How a bulletin is made
 

@@ -5,7 +5,11 @@ import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
  * Tara's voice agent, made in Sarvam's dashboard (see docs/voice-agent.md). These ids are not
  * secret. While `app` is empty, the website hides "Talk to Tara".
  */
-const AGENT = { org: "", workspace: "", app: "" };
+const AGENT = {
+	org: "019fc858-7424-724b-b547-e7dfa4123be6",
+	workspace: "019fc858-742c-7d9f-b54c-e6c3a108794e",
+	app: "Tara-Agent-c699495f-260b",
+};
 
 export default defineConfig(({ mode }) => ({
 	worker: {
