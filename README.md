@@ -2,6 +2,8 @@
 
 **Your day, on air.** Tara, a vintage transistor radio with a face, turns your phone's notifications into a one-minute spoken bulletin in Hinglish and 11 languages: Hindi, Marathi, English, Gujarati, Bengali, Tamil, Telugu, Kannada, Malayalam, Punjabi and Odia.
 
+**Listen now: https://tarang.kunalshetty567.workers.dev** (press play; nothing to install)
+
 Built for the Sarvam Year-End Hackathon, December 2026. In progress: today the app and the website play a live sample bulletin made from fictional notifications. Reading real notifications, the home-screen widget and voice requests come next.
 
 ## How a bulletin is made
@@ -25,12 +27,18 @@ cp .env.example .env   # then paste your key into .env
 npm run dev            # http://localhost:5173
 ```
 
-For the app, connect a phone with USB debugging on:
+For the app, connect a phone with USB debugging on. It uses the live backend:
+
+```sh
+cd android
+./gradlew installDebug
+```
+
+To use the backend on your own PC instead:
 
 ```sh
 adb reverse tcp:5173 tcp:5173
-cd android
-./gradlew installDebug
+./gradlew installDebug -Ptarang.backend=http://localhost:5173
 ```
 
 Backend checks: `npm run check` and `npm test`.
