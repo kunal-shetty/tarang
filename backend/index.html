@@ -42,27 +42,36 @@
 				</div>
 				<div>
 					<section class="radio" id="radio" data-state="waiting" aria-label="Tara, the radio">
-						<div class="handle"></div>
-						<div class="dial">
-							<span class="needle"></span
-							><output id="status" aria-live="polite">7 stories waiting</output>
-						</div>
-						<div class="face" aria-hidden="true">
-							<span class="eye"></span><span class="eye"></span><span class="mouth"></span>
-						</div>
-						<div class="controls">
-							<label
-								>Language
-								<select id="language"></select
-							></label>
-							<button id="play" type="button">Play</button>
-						</div>
-						<div class="controls mic">
+						<!-- The same drawing as ic_tara.xml in the app. -->
+						<svg class="tara" viewBox="12 13 84 80" stroke="#2b1d14" aria-hidden="true">
+							<path fill="none" stroke-width="5" d="M36 30V18H72V30" />
+							<rect x="14" y="30" width="80" height="60" rx="8" fill="#c8452d" stroke-width="3" />
+							<rect x="22" y="37" width="64" height="11" fill="#ffd27a" stroke-width="2" />
+							<rect
+								class="needle"
+								x="42"
+								y="38"
+								width="2"
+								height="9"
+								fill="#c8452d"
+								stroke="none"
+							/>
+							<rect x="22" y="53" width="64" height="30" fill="#fff7e6" stroke-width="2" />
+							<g fill="#2b1d14" stroke="none">
+								<circle class="eye" cx="39" cy="63" r="5" />
+								<circle class="eye" cx="69" cy="63" r="5" />
+							</g>
+							<path class="mouth" fill="#8f2c1b" stroke="none" d="M45 72H63A9 8 0 0 1 45 72Z" />
+						</svg>
+						<output id="status" aria-live="polite">7 stories waiting</output>
+						<select id="language" aria-label="Language"></select>
+						<button id="play" type="button">Play</button>
+						<div class="mic">
 							<button id="ask" type="button">Ask Tara</button
-							><button id="tell" type="button">Tell Tara</button
-							><button id="show" type="button">Show Tara</button
-							><input id="photo" type="file" accept="image/*" hidden />
+							><button id="tell" type="button">Tell Tara</button>
 						</div>
+						<button id="show" type="button">Show Tara a photo</button
+						><input id="photo" type="file" accept="image/*" hidden />
 					</section>
 					<p class="hint">
 						Try “sirf family ki khabar sunao” with Ask, a reminder with Tell, or a photo of a notice
