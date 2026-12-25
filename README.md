@@ -4,6 +4,8 @@
 
 **Listen now: https://tarang.kunalshetty567.workers.dev** (press play; nothing to install)
 
+**Watch the one-minute demo:** https://youtu.be/U06SkYJedbI
+
 **Get the Android app:** [download the APK](https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk), open it and allow the install. It needs Android 8 or newer.
 
 **A New Year resolution you can keep.** "Spend less time on my phone" usually fails at the first notification: you pick it up to check one message and look up twenty minutes later. With Tarang you leave the phone on the table. One minute of listening tells you what needs you today, and the rest can wait.
