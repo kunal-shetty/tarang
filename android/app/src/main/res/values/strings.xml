@@ -3,7 +3,7 @@
     <string name="tagline">Your day, on air.</string>
     <string name="tara">Tara, the radio</string>
     <string name="language">Language</string>
-    <string name="waiting">%1$d sample stories waiting</string>
+    <string name="waiting">%1$d stories waiting</string>
     <string name="tuning">Tuning in</string>
     <string name="on_air">On air</string>
     <string name="paused">Paused</string>
@@ -14,5 +14,15 @@
     <string name="cancel">Cancel</string>
     <string name="pause">Pause</string>
     <string name="resume">Resume</string>
+    <string name="ask">Ask Tara</string>
+    <string name="tell">Tell Tara</string>
+    <string name="done">Done</string>
+    <string name="listening">Listening</string>
+    <string name="too_short">That was too short. Tap, speak, then tap Done.</string>
+    <string name="needs_mic">Tara needs the microphone for this.</string>
+    <string name="you">You</string>
+    <string name="you_asked">You asked: %1$s</string>
+    <string name="noted">Got it: %1$s</string>
+    <string name="voice_hint">Ask: “sirf family ki khabar sunao”. Tell: a reminder, and it joins the news. Recordings go to Sarvam to be turned into text and are not kept by Tarang.</string>
     <string name="retry">Retry</string>
 </resources>

@@ -4,6 +4,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "cf dev",
+		"dev:fake": "node test/fake-sarvam.mjs",
 		"build": "cf build",
 		"deploy": "cf deploy",
 		"check": "cf workers types && vp check",

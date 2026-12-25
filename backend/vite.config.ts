@@ -21,7 +21,7 @@ export default defineConfig({
 			},
 			{
 				// Workers Logs captures console output from the Worker.
-				files: ["src/**"],
+				files: ["src/**", "test/**"],
 				rules: {
 					"no-console": ["error", { allow: ["log", "warn", "error"] }],
 					// Request bodies and model output stay unknown until bulletin.ts validates them.

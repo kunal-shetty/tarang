@@ -1,6 +1,6 @@
+import { env } from "cloudflare:workers";
 import { ApiError } from "./errors.ts";
 
-const BASE = "https://api.sarvam.ai";
 const SCRIPT_MODEL = "sarvam-105b";
 /** Token Factory model that writes the script when 105B is busy or down. */
 const BACKUP_SCRIPT_MODEL = "gemma4";
@@ -21,7 +21,7 @@ async function send(
 		headers["content-type"] = "application/json";
 	}
 	try {
-		return await fetch(BASE + path, {
+		return await fetch(env.SARVAM_URL + path, {
 			method: "POST",
 			headers,
 			body,
@@ -76,9 +76,13 @@ function postJson(key: string, path: string, body: unknown, timeoutMs = 20_000):
 
 export type Question =
 	| { type: "noul"; instructions: string }
-	| { type: "score"; instructions: string; criteria: Array<string> };
+	| { type: "score"; instructions: string; criteria: Array<string> }
+	| { type: "choice"; instructions: string; criteria: Record<string, string> };
 
-export type Answer = { type: "noul"; noul: number } | { type: "score"; score: number };
+export type Answer =
+	| { type: "noul"; noul: number }
+	| { type: "score"; score: number }
+	| { type: "choice"; choice: string };
 
 /** Sarvam Prism: calibrated answers instead of generated text. */
 export async function decide(
@@ -184,6 +188,16 @@ export async function transcribe(key: string, audio: File): Promise<string> {
 	const response = await post(key, "/speech-to-text", form, 20_000, false);
 	const data: { transcript: string } = await response.json();
 	return data.transcript.trim();
+}
+
+/** Dictate: a spoken note becomes clean text, with no fillers or false starts. */
+export async function dictate(key: string, audio: File): Promise<string> {
+	const form = new FormData();
+	form.set("file", audio);
+	form.set("mode", "codemix");
+	const response = await post(key, "/v2/dictate", form, 20_000, false);
+	const data: { text: string } = await response.json();
+	return data.text.trim();
 }
 
 export async function detectLanguage(key: string, text: string): Promise<string | null> {

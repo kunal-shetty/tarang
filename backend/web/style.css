@@ -190,3 +190,19 @@ small {
 	display: block;
 	color: #6b5136;
 }
+.mic {
+	margin-top: 14px;
+}
+.mic button {
+	flex: 1;
+	background: var(--cream);
+	padding: 6px 8px;
+}
+.hint {
+	font-size: 0.92rem;
+	margin: 28px 0 0;
+}
+button:disabled {
+	opacity: 0.55;
+	cursor: default;
+}

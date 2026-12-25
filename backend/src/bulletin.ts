@@ -67,8 +67,12 @@ export function parseStories(value: unknown): Array<Story> {
 }
 
 /** Prism scores every story in one request; the most important come first. */
-export async function rankStories(key: string, stories: Array<Story>): Promise<Array<Story>> {
-	if (stories.length === 1) {
+export async function rankStories(
+	key: string,
+	stories: Array<Story>,
+	request = "",
+): Promise<Array<Story>> {
+	if (stories.length === 1 && !request) {
 		return stories;
 	}
 	const questions: Record<string, Question> = {};
@@ -85,12 +89,27 @@ export async function rankStories(key: string, stories: Array<Story>): Promise<A
 			],
 		};
 	}
+	if (request) {
+		for (const story of stories) {
+			questions[`keep_${story.id}`] = {
+				type: "noul",
+				instructions: `The listener asked the radio: ${JSON.stringify(request)}. Should story ${story.id} be in the bulletin? If they only asked for a language, or for all the news, answer yes.`,
+			};
+		}
+	}
 	const answers = await decide(key, { stories }, questions);
+	const kept = stories.filter((story) => {
+		const answer = answers[`keep_${story.id}`];
+		return answer?.type !== "noul" || answer.noul >= 0.5;
+	});
+	if (kept.length === 0) {
+		throw new ApiError(422, "no_match", "No news like that right now.");
+	}
 	const score = (story: Story): number => {
 		const answer = answers[story.id];
 		return answer?.type === "score" ? answer.score : 0;
 	};
-	return stories.toSorted((a, b) => score(b) - score(a) || a.minutesAgo - b.minutesAgo);
+	return kept.toSorted((a, b) => score(b) - score(a) || a.minutesAgo - b.minutesAgo);
 }
 
 function systemPrompt(language: Language): string {
@@ -108,6 +127,7 @@ Fill in every field, in this order:
 Rules:
 - Speak to the listener with the respectful form of "you". In a message, "I" is the sender and "you" is the listener. If the sender asks a question, say that they are asking it; do not answer it.
 - When a time has changed, say it as "it was at 3, now it is at 4:30", never as "from 3 to 4:30".
+- A story from "You" is a reminder the listener recorded. Say it back to them as their own reminder.
 - Say only what the stories say. Never invent or change a name, amount, date or time. Do not guess feelings or motives, and do not add advice.
 - One light joke about timing or the number of messages is welcome. Never mock people. Read stories about health, money, death, conflict or work trouble plainly, with no jokes.
 - Short spoken sentences, like a radio host talking to a friend. 100 to 140 words in total. No emojis, markup or sound effects.

@@ -1,7 +1,12 @@
 import { DurableObject } from "cloudflare:workers";
 
 /** A full day at these limits costs roughly ₹40 in Sarvam credits. */
-export const DAILY_LIMITS = { bulletins: 20, characters: 14_000, requests: 10 } as const;
+export const DAILY_LIMITS = {
+	bulletins: 20,
+	characters: 14_000,
+	requests: 10,
+	recordings: 20,
+} as const;
 export type Spend = keyof typeof DAILY_LIMITS;
 
 /** One counter for the whole service, so the credits cannot be drained in a day. */

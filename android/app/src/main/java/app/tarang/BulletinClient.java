@@ -27,14 +27,20 @@ final class BulletinClient {
     }
 
     private static final MediaType JSON = MediaType.get("application/json");
+    private static final MediaType AUDIO = MediaType.get("audio/mp4");
 
     private final OkHttpClient http = new OkHttpClient.Builder()
             .connectTimeout(10, TimeUnit.SECONDS)
             .readTimeout(70, TimeUnit.SECONDS)
             .build();
 
-    List<ScriptLine> write(String language, JSONArray stories) throws IOException, JSONException {
-        JSONObject body = new JSONObject().put("language", language).put("stories", stories);
+    /** `request` is what the listener asked for, or empty for all the news. */
+    List<ScriptLine> write(String language, JSONArray stories, String request)
+            throws IOException, JSONException {
+        JSONObject body = new JSONObject()
+                .put("language", language)
+                .put("stories", stories)
+                .put("request", request);
         try (Response response = post("/bulletin", body)) {
             JSONArray lines = new JSONObject(response.body().string()).getJSONArray("lines");
             List<ScriptLine> result = new ArrayList<>();
@@ -51,14 +57,25 @@ final class BulletinClient {
         }
     }
 
+    /** Sends a recording to /ask or /tell. */
+    JSONObject listen(String path, File recording) throws IOException, JSONException {
+        try (Response response = post(path, RequestBody.create(recording, AUDIO))) {
+            return new JSONObject(response.body().string());
+        }
+    }
+
     void cancelAll() {
         http.dispatcher().cancelAll();
     }
 
     private Response post(String path, JSONObject body) throws IOException {
+        return post(path, RequestBody.create(body.toString(), JSON));
+    }
+
+    private Response post(String path, RequestBody body) throws IOException {
         Request request = new Request.Builder()
                 .url(BuildConfig.BACKEND + path)
-                .post(RequestBody.create(body.toString(), JSON))
+                .post(body)
                 .build();
         Response response = http.newCall(request).execute();
         if (response.isSuccessful()) return response;

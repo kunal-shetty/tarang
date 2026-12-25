@@ -1,5 +1,7 @@
 package app.tarang;
 
+import android.Manifest;
+import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.SystemClock;
@@ -9,6 +11,8 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -22,17 +26,19 @@ import androidx.media3.exoplayer.ExoPlayer;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import org.json.JSONArray;
 import org.json.JSONException;
+import org.json.JSONObject;
 
 /** Plays the sample bulletin: fictional notifications through the full live pipeline. */
 public final class MainActivity extends AppCompatActivity {
 
-    private enum State { WAITING, TUNING, ON_AIR, PAUSED, FINISHED, PROBLEM }
+    private enum State { WAITING, LISTENING, TUNING, ON_AIR, PAUSED, FINISHED, PROBLEM }
 
     private static final String TAG = "Tarang";
     private static final String[] LANGUAGES = {
@@ -46,9 +52,17 @@ public final class MainActivity extends AppCompatActivity {
 
     private final ExecutorService network = Executors.newSingleThreadExecutor();
     private final BulletinClient client = new BulletinClient();
+    private final ActivityResultLauncher<String> askForMicrophone = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(), granted -> {
+                if (granted) record();
+                else fail(getString(R.string.needs_mic));
+            });
+    private VoiceRecorder recorder;
     private ExoPlayer player;
     private TextView status;
     private Button play;
+    private Button ask;
+    private Button tell;
     private Spinner language;
     private LinearLayout script;
     private JSONArray stories;
@@ -57,6 +71,8 @@ public final class MainActivity extends AppCompatActivity {
     /** Goes up with every tap on play, so late results from an old bulletin are ignored. */
     private volatile int run;
     private boolean allLinesReady;
+    /** True while recording a reminder, false while recording a request. */
+    private boolean telling;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -64,7 +80,10 @@ public final class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         status = findViewById(R.id.status);
         play = findViewById(R.id.play);
+        ask = findViewById(R.id.ask);
+        tell = findViewById(R.id.tell);
         language = findViewById(R.id.language);
+        recorder = new VoiceRecorder(this);
         script = findViewById(R.id.script);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root), (view, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -107,36 +126,123 @@ public final class MainActivity extends AppCompatActivity {
             }
         });
         play.setOnClickListener(view -> onPlayTapped());
+        ask.setOnClickListener(view -> onMicTapped(false));
+        tell.setOnClickListener(view -> onMicTapped(true));
         show(State.WAITING);
     }
 
     private void onPlayTapped() {
         switch (state) {
-            case TUNING -> {
+            case LISTENING, TUNING -> {
                 stop();
                 show(State.WAITING);
             }
             case ON_AIR -> player.pause();
             case PAUSED -> player.play();
-            default -> start();
+            default -> start(LANGUAGES[language.getSelectedItemPosition()], "");
         }
     }
 
-    private void start() {
+    private void onMicTapped(boolean tellingNow) {
+        if (state == State.LISTENING) {
+            finishRecording();
+            return;
+        }
+        telling = tellingNow;
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            record();
+        } else {
+            askForMicrophone.launch(Manifest.permission.RECORD_AUDIO);
+        }
+    }
+
+    private void record() {
+        stop();
+        script.removeAllViews();
+        try {
+            recorder.start(this::finishRecording);
+            show(State.LISTENING);
+        } catch (IOException | RuntimeException e) {
+            Log.w(TAG, "could not record", e);
+            fail(getString(R.string.needs_mic));
+        }
+    }
+
+    private void finishRecording() {
+        if (state != State.LISTENING) return;
+        File clip = recorder.finish();
+        if (clip == null) {
+            fail(getString(R.string.too_short));
+            return;
+        }
+        show(State.TUNING);
+        int current = run;
+        String path = telling ? "/tell" : "/ask";
+        network.execute(() -> {
+            try {
+                JSONObject answer = client.listen(path, clip);
+                runOnUiThread(() -> onHeard(current, path, answer));
+            } catch (BulletinClient.ServerException e) {
+                runOnUiThread(() -> failIfCurrent(current, e.getMessage()));
+            } catch (IOException e) {
+                Log.w(TAG, "request failed", e);
+                runOnUiThread(() -> failIfCurrent(current, getString(R.string.offline)));
+            } catch (JSONException e) {
+                runOnUiThread(() -> failIfCurrent(current, getString(R.string.lost)));
+            } finally {
+                recorder.discard();
+            }
+        });
+    }
+
+    private void onHeard(int current, String path, JSONObject answer) {
+        if (current != run || isDestroyed()) return;
+        if (path.equals("/tell")) {
+            String note = answer.optString("text");
+            addReminder(note);
+            show(State.WAITING);
+            addScriptLine(getString(R.string.noted, note));
+            return;
+        }
+        String heard = answer.optString("heard");
+        // optString would turn a JSON null into the word "null", which matches no language.
+        int wanted = Arrays.asList(LANGUAGES).indexOf(answer.optString("language"));
+        if (wanted >= 0) language.setSelection(wanted);
+        start(LANGUAGES[wanted >= 0 ? wanted : language.getSelectedItemPosition()], heard);
+        addScriptLine(getString(R.string.you_asked, heard));
+    }
+
+    /** Builds a new list, because the network thread may still be reading the old one. */
+    private void addReminder(String text) {
+        try {
+            JSONArray next = new JSONArray(stories.toString());
+            next.put(new JSONObject()
+                    .put("id", "note-" + next.length())
+                    .put("category", "note")
+                    .put("sender", getString(R.string.you))
+                    .put("text", text)
+                    .put("minutesAgo", 0));
+            stories = next;
+        } catch (JSONException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    private void start(String chosen, String request) {
         stop();
         int current = run;
-        String chosen = LANGUAGES[language.getSelectedItemPosition()];
+        JSONArray news = stories;
         tappedAt = SystemClock.elapsedRealtime();
         allLinesReady = false;
         script.removeAllViews();
         show(State.TUNING);
-        network.execute(() -> prepare(current, chosen));
+        network.execute(() -> prepare(current, chosen, news, request));
     }
 
     /** Voices the lines one by one; the first plays while the rest are still being made. */
-    private void prepare(int current, String chosen) {
+    private void prepare(int current, String chosen, JSONArray news, String request) {
         try {
-            List<ScriptLine> lines = client.write(chosen, stories);
+            List<ScriptLine> lines = client.write(chosen, news, request);
             for (int i = 0; i < lines.size() && current == run; i++) {
                 ScriptLine line = lines.get(i);
                 File clip = new File(getCacheDir(), "line-" + current + "-" + i + ".mp3");
@@ -147,6 +253,7 @@ public final class MainActivity extends AppCompatActivity {
         } catch (BulletinClient.ServerException e) {
             runOnUiThread(() -> failIfCurrent(current, e.getMessage()));
         } catch (IOException e) {
+            Log.w(TAG, "request failed", e);
             runOnUiThread(() -> failIfCurrent(current, getString(R.string.offline)));
         } catch (JSONException e) {
             runOnUiThread(() -> failIfCurrent(current, getString(R.string.lost)));
@@ -155,12 +262,7 @@ public final class MainActivity extends AppCompatActivity {
 
     private void queue(int current, ScriptLine line, File clip, boolean last) {
         if (current != run || isDestroyed()) return;
-        TextView view = new TextView(this);
-        view.setText(line.text());
-        view.setTextSize(18);
-        view.setTextColor(getColor(R.color.ink));
-        view.setPadding(0, 16, 0, 16);
-        script.addView(view);
+        addScriptLine(line.text());
 
         allLinesReady = last;
         boolean ranDry = player.getPlaybackState() == Player.STATE_ENDED;
@@ -171,6 +273,15 @@ public final class MainActivity extends AppCompatActivity {
         } else if (ranDry) {
             player.seekTo(player.getMediaItemCount() - 1, 0);
         }
+    }
+
+    private void addScriptLine(String text) {
+        TextView view = new TextView(this);
+        view.setText(text);
+        view.setTextSize(18);
+        view.setTextColor(getColor(R.color.ink));
+        view.setPadding(0, 16, 0, 16);
+        script.addView(view);
     }
 
     private void failIfCurrent(int current, String message) {
@@ -186,6 +297,7 @@ public final class MainActivity extends AppCompatActivity {
     private void stop() {
         run++;
         client.cancelAll();
+        recorder.cancel();
         player.stop();
         player.clearMediaItems();
         File[] clips = getCacheDir().listFiles((dir, name) -> name.startsWith("line-"));
@@ -194,9 +306,16 @@ public final class MainActivity extends AppCompatActivity {
 
     private void show(State next) {
         state = next;
-        language.setEnabled(next != State.TUNING && next != State.ON_AIR && next != State.PAUSED);
+        boolean busy = next == State.TUNING || next == State.ON_AIR || next == State.PAUSED;
+        boolean listening = next == State.LISTENING;
+        language.setEnabled(!busy && !listening);
+        ask.setEnabled(!busy && !(listening && telling));
+        tell.setEnabled(!busy && !(listening && !telling));
+        ask.setText(listening && !telling ? R.string.done : R.string.ask);
+        tell.setText(listening && telling ? R.string.done : R.string.tell);
         status.setText(switch (next) {
             case WAITING -> getString(R.string.waiting, stories.length());
+            case LISTENING -> getString(R.string.listening);
             case TUNING -> getString(R.string.tuning);
             case ON_AIR -> getString(R.string.on_air);
             case PAUSED -> getString(R.string.paused);
@@ -205,7 +324,7 @@ public final class MainActivity extends AppCompatActivity {
         });
         play.setText(switch (next) {
             case WAITING, FINISHED -> R.string.play;
-            case TUNING -> R.string.cancel;
+            case LISTENING, TUNING -> R.string.cancel;
             case ON_AIR -> R.string.pause;
             case PAUSED -> R.string.resume;
             case PROBLEM -> R.string.retry;
@@ -218,6 +337,16 @@ public final class MainActivity extends AppCompatActivity {
             return new JSONArray(scanner.next());
         } catch (IOException | JSONException e) {
             throw new IllegalStateException("The bundled sample is broken", e);
+        }
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        // Never keep listening once Tara is off the screen.
+        if (state == State.LISTENING) {
+            stop();
+            show(State.WAITING);
         }
     }
 

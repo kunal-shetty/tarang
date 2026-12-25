@@ -1,10 +1,12 @@
+import { env } from "cloudflare:workers";
 import { addMeanings, parseStories, rankStories, writeScript } from "./bulletin.ts";
 import type { Spend } from "./budget.ts";
 import { ApiError } from "./errors.ts";
 import { isRecord } from "./guards.ts";
 import { isLanguage, LANGUAGES } from "./languages.ts";
-import { romanise, speak, translate } from "./sarvam.ts";
+import { dictate, romanise, speak, transcribe, translate } from "./sarvam.ts";
 import { signLine, verifyLine } from "./signature.ts";
+import { readRecording, understandRequest } from "./voice.ts";
 
 export { DailyBudget } from "./budget.ts";
 
@@ -30,6 +32,9 @@ async function readJson(request: Request): Promise<Record<string, unknown>> {
 }
 
 async function charge(ctx: ExecutionContext, kind: Spend, amount: number): Promise<void> {
+	if (env.SARVAM_URL.startsWith("http://127.0.0.1")) {
+		return; // The pretend Sarvam costs nothing.
+	}
 	const allowed = await ctx.exports.DailyBudget.getByName("global").spend(kind, amount);
 	if (!allowed) {
 		throw new ApiError(503, "daily_limit", "Tara has finished for today. Tune in again tomorrow.");
@@ -37,18 +42,19 @@ async function charge(ctx: ExecutionContext, kind: Spend, amount: number): Promi
 }
 
 /** Ranks the stories, writes the script and signs each line. */
-async function bulletin(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+async function bulletin(request: Request, ctx: ExecutionContext): Promise<Response> {
 	const body = await readJson(request);
 	const { language } = body;
 	if (!isLanguage(language)) {
 		throw new ApiError(400, "bad_language", "Unknown language.");
 	}
 	const stories = parseStories(body["stories"]);
+	const wish = typeof body["request"] === "string" ? body["request"].trim().slice(0, 300) : "";
 	await charge(ctx, "bulletins", 1);
 
 	const start = Date.now();
 	const [ranked, meanings] = await Promise.all([
-		rankStories(env.SARVAM_API_KEY, stories),
+		rankStories(env.SARVAM_API_KEY, stories, wish),
 		addMeanings(env.SARVAM_API_KEY, stories),
 	]);
 	const rankedAt = Date.now();
@@ -67,7 +73,7 @@ async function bulletin(request: Request, env: Env, ctx: ExecutionContext): Prom
 }
 
 /** Streams one signed line as MP3. */
-async function speech(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+async function speech(request: Request, ctx: ExecutionContext): Promise<Response> {
 	const line = await verifyLine(env.SARVAM_API_KEY, await readJson(request));
 	await charge(ctx, "characters", line.text.length);
 	const audio = await speak(env.SARVAM_API_KEY, line.text, LANGUAGES[line.language].code);
@@ -77,7 +83,7 @@ async function speech(request: Request, env: Env, ctx: ExecutionContext): Promis
 }
 
 /** English meaning and Roman spelling of one signed line, only when the listener asks. */
-async function caption(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+async function caption(request: Request, ctx: ExecutionContext): Promise<Response> {
 	const line = await verifyLine(env.SARVAM_API_KEY, await readJson(request));
 	if (line.language === "english") {
 		return Response.json({ english: line.text, roman: line.text });
@@ -91,13 +97,38 @@ async function caption(request: Request, env: Env, ctx: ExecutionContext): Promi
 	return Response.json({ english, roman });
 }
 
-const ROUTES: Record<
-	string,
-	(request: Request, env: Env, ctx: ExecutionContext) => Promise<Response>
-> = { "/bulletin": bulletin, "/speech": speech, "/caption": caption };
+/** "Ask Tara": Saaras hears a spoken request and Prism works out what it means. */
+async function ask(request: Request, ctx: ExecutionContext): Promise<Response> {
+	const recording = await readRecording(request);
+	await charge(ctx, "recordings", 1);
+	const heard = await transcribe(env.SARVAM_API_KEY, recording);
+	if (!heard) {
+		throw new ApiError(422, "not_understood", "Tara did not catch that. Try asking again.");
+	}
+	return Response.json({ heard, ...(await understandRequest(env.SARVAM_API_KEY, heard)) });
+}
+
+/** "Tell Tara": Dictate turns a spoken reminder into a story for the next bulletin. */
+async function tell(request: Request, ctx: ExecutionContext): Promise<Response> {
+	const recording = await readRecording(request);
+	await charge(ctx, "recordings", 1);
+	const text = await dictate(env.SARVAM_API_KEY, recording);
+	if (!text) {
+		throw new ApiError(422, "not_understood", "Tara did not catch that. Try again.");
+	}
+	return Response.json({ text });
+}
+
+const ROUTES: Record<string, (request: Request, ctx: ExecutionContext) => Promise<Response>> = {
+	"/bulletin": bulletin,
+	"/speech": speech,
+	"/caption": caption,
+	"/ask": ask,
+	"/tell": tell,
+};
 
 export default {
-	async fetch(request, env, ctx): Promise<Response> {
+	async fetch(request, _env, ctx): Promise<Response> {
 		const { pathname } = new URL(request.url);
 		if (pathname === "/health") {
 			return Response.json({ ok: true });
@@ -115,7 +146,7 @@ export default {
 			if (!success) {
 				throw new ApiError(429, "slow_down", "Too many requests. Wait a minute.");
 			}
-			return await route(request, env, ctx);
+			return await route(request, ctx);
 		} catch (error) {
 			if (error instanceof ApiError) {
 				return Response.json(

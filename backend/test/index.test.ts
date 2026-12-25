@@ -1,8 +1,8 @@
 import { env, exports } from "cloudflare:workers";
-import { describe, expect, it } from "vite-plus/test";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import sample from "../../shared/sample-stories.json";
 import { DAILY_LIMITS } from "../src/budget.ts";
-import { checkScript, parseStories, pickDraft, planScript } from "../src/bulletin.ts";
+import { checkScript, parseStories, pickDraft, planScript, rankStories } from "../src/bulletin.ts";
 import type { ScriptLine } from "../src/bulletin.ts";
 import { usesOwnScript } from "../src/languages.ts";
 import { signLine, verifyLine } from "../src/signature.ts";
@@ -122,5 +122,87 @@ describe("routes", () => {
 		const budget = exports.DailyBudget.getByName("test");
 		expect(await budget.spend("bulletins", DAILY_LIMITS.bulletins)).toBe(true);
 		expect(await budget.spend("bulletins", 1)).toBe(false);
+	});
+});
+
+const sendAudio = (path: string, type = "audio/webm;codecs=opus", size = 2000): Promise<Response> =>
+	exports.default.fetch(`https://example.com${path}`, {
+		method: "POST",
+		body: new Uint8Array(size),
+		headers: { "content-type": type, "content-length": String(size) },
+	});
+
+/** Answers Sarvam's endpoints from a table, and records what was sent. */
+const fakeSarvam = (replies: Record<string, object>): Array<{ path: string; model: string }> => {
+	const calls: Array<{ path: string; model: string }> = [];
+	vi.stubGlobal("fetch", (url: string, init: { body: string | FormData }) => {
+		const path = new URL(url).pathname;
+		const model = typeof init.body === "string" ? "" : String(init.body.get("model"));
+		calls.push({ path, model });
+		return Promise.resolve(Response.json(replies[path]));
+	});
+	return calls;
+};
+
+describe("voice", () => {
+	afterEach(() => {
+		vi.unstubAllGlobals();
+	});
+
+	it("hears a request and the language it asks for", async () => {
+		const calls = fakeSarvam({
+			"/speech-to-text": { transcript: "Marathi mein batao" },
+			"/v2/systemone": {
+				answers: {
+					understood: { type: "noul", noul: 0.95 },
+					language: { type: "choice", choice: "marathi" },
+				},
+			},
+		});
+		const response = await sendAudio("/ask");
+		expect(await response.json()).toEqual({ heard: "Marathi mein batao", language: "marathi" });
+		expect(calls[0]?.model).toBe("saaras:v4");
+	});
+
+	it("says so when it does not understand", async () => {
+		fakeSarvam({
+			"/speech-to-text": { transcript: "umm" },
+			"/v2/systemone": { answers: { understood: { type: "noul", noul: 0.1 } } },
+		});
+		expect((await sendAudio("/ask")).status).toBe(422);
+		fakeSarvam({ "/speech-to-text": { transcript: "  " } });
+		expect((await sendAudio("/ask")).status).toBe(422);
+	});
+
+	it("turns a spoken reminder into text", async () => {
+		fakeSarvam({ "/v2/dictate": { text: " Bijli ka bill bharna hai. " } });
+		expect(await (await sendAudio("/tell", "audio/mp4")).json()).toEqual({
+			text: "Bijli ka bill bharna hai.",
+		});
+	});
+
+	it("refuses other files and long recordings before calling Sarvam", async () => {
+		const calls = fakeSarvam({});
+		expect((await sendAudio("/tell", "video/mp4")).status).toBe(415);
+		expect((await sendAudio("/ask", "audio/webm", 600 * 1024)).status).toBe(413);
+		expect(calls).toHaveLength(0);
+	});
+
+	it("keeps only the stories that were asked for", async () => {
+		const stories = parseStories(sample);
+		const keep = (ids: Array<string>): object => ({
+			"/v2/systemone": {
+				answers: Object.fromEntries(
+					stories.map(({ id }) => [
+						`keep_${id}`,
+						{ type: "noul", noul: ids.includes(id) ? 0.9 : 0.1 },
+					]),
+				),
+			},
+		});
+		fakeSarvam({ ...keep(["s1", "s2"]) });
+		expect((await rankStories("key", stories, "family")).map(({ id }) => id)).toEqual(["s1", "s2"]);
+		fakeSarvam({ ...keep([]) });
+		await expect(rankStories("key", stories, "cricket")).rejects.toThrow("No news like that");
 	});
 });

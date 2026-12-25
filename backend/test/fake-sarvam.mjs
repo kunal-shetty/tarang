@@ -1,0 +1,93 @@
+/* Runs the backend against a pretend Sarvam, so the app and website can be tried without
+   spending credits: npm run dev:fake. Replies are canned; they say nothing about quality. */
+import { spawn } from "node:child_process";
+import { createServer } from "node:http";
+
+const PORT = 8799;
+
+/** A short, quiet tone in place of Tara's voice. */
+function tone() {
+	const rate = 8000;
+	const samples = rate * 0.8;
+	const wav = Buffer.alloc(44 + samples * 2);
+	wav.write("RIFF", 0);
+	wav.writeUInt32LE(36 + samples * 2, 4);
+	wav.write("WAVEfmt ", 8);
+	wav.writeUInt32LE(16, 16);
+	wav.writeUInt16LE(1, 20);
+	wav.writeUInt16LE(1, 22);
+	wav.writeUInt32LE(rate, 24);
+	wav.writeUInt32LE(rate * 2, 28);
+	wav.writeUInt16LE(2, 32);
+	wav.writeUInt16LE(16, 34);
+	wav.write("data", 36);
+	wav.writeUInt32LE(samples * 2, 40);
+	for (let i = 0; i < samples; i++) {
+		wav.writeInt16LE(Math.round(2500 * Math.sin((i * 2 * Math.PI * 440) / rate)), 44 + i * 2);
+	}
+	return wav;
+}
+
+function answer(id, question, state) {
+	if (question.type === "score") {
+		return { type: "score", score: 2 };
+	}
+	if (question.type === "choice") {
+		return { type: "choice", choice: "none" };
+	}
+	const story = state.stories?.find((item) => `keep_${item.id}` === id);
+	return { type: "noul", noul: story && story.category !== "chat" ? 0.1 : 0.9 };
+}
+
+const replies = {
+	"/v2/systemone": ({ state, questions }) => ({
+		answers: Object.fromEntries(
+			Object.entries(questions).map(([id, question]) => [id, answer(id, question, state)]),
+		),
+	}),
+	"/v2/chat/completions": ({ messages, response_format: format }) => {
+		const input = JSON.parse(messages[1].content);
+		const line = (key) => {
+			const news = key === "roundup" ? input.others : [input[key]];
+			return news[0]
+				? news.map((story) => `नकली खबर ${story.sender} से: ${story.text}`).join(" ")
+				: "नमस्ते, यह नकली बुलेटिन है।";
+		};
+		const keys = format.json_schema.schema.required;
+		const script = Object.fromEntries(keys.map((key) => [key, line(key)]));
+		return { choices: [{ message: { content: JSON.stringify(script) } }] };
+	},
+	"/translate": ({ input }) => ({ translated_text: input }),
+	"/transliterate": ({ input }) => ({ transliterated_text: input }),
+	"/text-lid": () => ({ language_code: null }),
+	"/speech-to-text": () => ({ transcript: "सिर्फ family की खबर सुनाओ" }),
+	"/v2/dictate": () => ({ text: "शाम को बिजली का bill भरना है।", language_code: "hi-IN" }),
+};
+
+async function respond(request, response) {
+	const chunks = [];
+	for await (const chunk of request) {
+		chunks.push(chunk);
+	}
+	const body = Buffer.concat(chunks);
+	process.stdout.write(`[fake sarvam] ${request.url} ${body.length} bytes\n`);
+	if (request.url === "/text-to-speech/stream") {
+		response.end(tone());
+		return;
+	}
+	const reply = replies[request.url];
+	if (!reply) {
+		response.writeHead(404).end("{}");
+		return;
+	}
+	const isJson = request.headers["content-type"]?.startsWith("application/json");
+	response.setHeader("content-type", "application/json");
+	response.end(JSON.stringify(reply(isJson ? JSON.parse(body.toString()) : {})));
+}
+
+createServer((request, response) => {
+	void respond(request, response);
+}).listen(PORT, "127.0.0.1", () => {
+	const dev = spawn("npm run dev -- --mode fake", { shell: true, stdio: "inherit" });
+	dev.on("exit", (code) => process.exit(code ?? 0));
+});
