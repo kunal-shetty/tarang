@@ -37,6 +37,11 @@ final class VoiceRecorder {
         recorder.start();
     }
 
+    /** The loudest sound since the last call, from 0 to 32767. */
+    int loudness() {
+        return recorder == null ? 0 : recorder.getMaxAmplitude();
+    }
+
     /** Returns the clip, or null if nothing usable was recorded. */
     File finish() {
         if (recorder == null) return null;

@@ -1,4 +1,40 @@
+import java.security.MessageDigest
+import javax.inject.Inject
+
 plugins { id 'com.android.application' }
+
+/** Fetches the offline speech model that listens for "Tara". It is too large to keep in the repo. */
+abstract class FetchWakeModel extends DefaultTask {
+    @Input abstract Property<String> getUrl()
+    @Input abstract Property<String> getSha256()
+    @OutputDirectory abstract DirectoryProperty getOutput()
+    @Inject abstract FileSystemOperations getFileSystem()
+    @Inject abstract ArchiveOperations getArchives()
+
+    @TaskAction
+    void fetch() {
+        def zip = new File(temporaryDir, 'model.zip')
+        new URI(url.get()).toURL().withInputStream { input -> zip.withOutputStream { it << input } }
+        def found = MessageDigest.getInstance('SHA-256').digest(zip.bytes).encodeHex().toString()
+        if (found != sha256.get()) throw new GradleException("Unexpected speech model: $found")
+        fileSystem.sync {
+            from(archives.zipTree(zip))
+            into(output)
+            includeEmptyDirs = false
+            eachFile { it.path = it.path.replaceFirst('^[^/]+', 'wake-model') }
+        }
+        // Vosk copies the model out of the app again whenever this changes.
+        new File(output.get().asFile, 'wake-model/uuid').text = found
+    }
+}
+
+def fetchWakeModel = tasks.register('fetchWakeModel', FetchWakeModel) {
+    url = 'https://alphacephei.com/vosk/models/vosk-model-small-en-in-0.4.zip'
+    sha256 = '20663dcac4d5cb783a579c54d98339344a688e4ec6e1b4a4b059fd1235454cc7'
+}
+androidComponents.onVariants(androidComponents.selector().all()) { variant ->
+    variant.sources.assets.addGeneratedSourceDirectory(fetchWakeModel) { it.output }
+}
 
 android {
     namespace = 'app.tarang'
@@ -9,8 +45,12 @@ android {
         targetSdk = 36
         versionCode = 1
         versionName = '0.1'
+        // The speech library is large, and phones need only these two.
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
         buildConfigField 'String', 'BACKEND', "\"${providers.gradleProperty('tarang.backend').get()}\""
     }
+    // The libraries arrive stripped, so the build does not need the NDK.
+    packaging { jniLibs { keepDebugSymbols += "**/*.so" } }
     buildFeatures { buildConfig = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -25,4 +65,5 @@ dependencies {
     implementation 'com.google.android.material:material:1.14.0'
     implementation 'androidx.media3:media3-exoplayer:1.11.2'
     implementation 'com.squareup.okhttp3:okhttp:5.5.1'
+    implementation 'com.alphacephei:vosk-android:0.3.75'
 }

@@ -1,0 +1,449 @@
+package app.tarang;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.media.MediaPlayer;
+import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.util.Log;
+import androidx.media3.common.AudioAttributes;
+import androidx.media3.common.C;
+import androidx.media3.common.MediaItem;
+import androidx.media3.common.PlaybackException;
+import androidx.media3.common.Player;
+import androidx.media3.exoplayer.ExoPlayer;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Scanner;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/**
+ * Tara herself: her stories, her voice and what she is doing now. There is one per process, shared
+ * by the screen and the wake word service. Use it only on the main thread.
+ */
+final class Radio {
+
+    enum State { WAITING, LISTENING, TUNING, ON_AIR, PAUSED, FINISHED, PROBLEM }
+
+    static final String[] LANGUAGES = {
+        "hinglish", "hindi", "marathi", "english", "gujarati", "bengali",
+        "tamil", "telugu", "kannada", "malayalam", "punjabi", "odia"
+    };
+
+    private static final String TAG = "Tarang";
+    /** The backend accepts this many stories, each up to this long. */
+    private static final int MAX_STORIES = 30;
+    private static final int MAX_TEXT = 2000;
+
+    private static final int LEVEL_CHECK_MS = 150;
+    /** Quieter than this, out of 32767, counts as silence. */
+    private static final int QUIET = 1200;
+    private static final int NO_SPEECH_MS = 5000;
+    private static final int END_OF_SPEECH_MS = 1300;
+
+    private static Radio instance;
+
+    static Radio get(Context context) {
+        if (instance == null) instance = new Radio(context.getApplicationContext());
+        return instance;
+    }
+
+    private interface Work {
+        Runnable run() throws IOException, JSONException;
+    }
+
+    private final Context context;
+    private final SharedPreferences settings;
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final ExecutorService network = Executors.newSingleThreadExecutor();
+    private final BulletinClient client = new BulletinClient();
+    private final List<Runnable> listeners = new CopyOnWriteArrayList<>();
+    private final List<String> lines = new ArrayList<>();
+    private final VoiceRecorder recorder;
+    private final ExoPlayer player;
+    /** Short bundled clips, such as "Ji, boliye". */
+    private MediaPlayer reply;
+    private JSONArray stories;
+    private State state = State.WAITING;
+    private String problem = "";
+    private long tappedAt;
+    /** Goes up with every new action, so late results from an old one are ignored. */
+    private volatile int run;
+    private boolean allLinesReady;
+    /** True while recording a reminder, false while recording a request. */
+    private boolean telling;
+    /** True from the wake word until the answer, when nobody is looking at the screen. */
+    private boolean handsFree;
+
+    private Radio(Context context) {
+        this.context = context;
+        settings = context.getSharedPreferences("radio", Context.MODE_PRIVATE);
+        recorder = new VoiceRecorder(context);
+        stories = loadSample();
+        player = new ExoPlayer.Builder(context).build();
+        player.setAudioAttributes(
+                new AudioAttributes.Builder()
+                        .setUsage(C.USAGE_MEDIA)
+                        .setContentType(C.AUDIO_CONTENT_TYPE_SPEECH)
+                        .build(),
+                true);
+        player.setHandleAudioBecomingNoisy(true);
+        player.addListener(new Player.Listener() {
+            @Override
+            public void onIsPlayingChanged(boolean playing) {
+                if (playing) {
+                    if (state == State.TUNING) {
+                        Log.d(TAG, "first speech after " + (SystemClock.elapsedRealtime() - tappedAt) + " ms");
+                    }
+                    show(State.ON_AIR);
+                } else if (state == State.ON_AIR && player.getPlaybackState() == Player.STATE_READY) {
+                    show(State.PAUSED);
+                }
+            }
+
+            @Override
+            public void onPlaybackStateChanged(int playbackState) {
+                if (playbackState == Player.STATE_ENDED && allLinesReady) show(State.FINISHED);
+            }
+
+            @Override
+            public void onPlayerError(PlaybackException error) {
+                fail(context.getString(R.string.lost));
+            }
+        });
+    }
+
+    void addListener(Runnable listener) {
+        listeners.add(listener);
+    }
+
+    void removeListener(Runnable listener) {
+        listeners.remove(listener);
+    }
+
+    State state() {
+        return state;
+    }
+
+    String problem() {
+        return problem;
+    }
+
+    List<String> lines() {
+        return lines;
+    }
+
+    int storyCount() {
+        return stories.length();
+    }
+
+    boolean isTelling() {
+        return telling;
+    }
+
+    boolean isHandsFree() {
+        return handsFree;
+    }
+
+    /** Nothing is playing, loading or recording. */
+    boolean isIdle() {
+        return state == State.WAITING || state == State.FINISHED || state == State.PROBLEM;
+    }
+
+    int language() {
+        return Math.max(0, Arrays.asList(LANGUAGES).indexOf(settings.getString("language", LANGUAGES[0])));
+    }
+
+    void setLanguage(int index) {
+        settings.edit().putString("language", LANGUAGES[index]).apply();
+    }
+
+    /** The big button: play, cancel, pause or resume, depending on what she is doing. */
+    void press() {
+        switch (state) {
+            case LISTENING, TUNING -> cancel();
+            case ON_AIR -> player.pause();
+            case PAUSED -> player.play();
+            default -> {
+                stop();
+                lines.clear();
+                start("", stories, false);
+            }
+        }
+    }
+
+    void cancel() {
+        stop();
+        show(State.WAITING);
+    }
+
+    /** Starts recording, or finishes if she is already listening. */
+    void listen(boolean tell) {
+        if (state == State.LISTENING) {
+            finishRecording();
+            return;
+        }
+        stop();
+        lines.clear();
+        telling = tell;
+        record();
+    }
+
+    /** She heard her name: she answers, then listens for a request. */
+    void wake() {
+        stop();
+        lines.clear();
+        telling = false;
+        handsFree = true;
+        show(State.TUNING);
+        say(R.raw.tara_yes, this::record);
+    }
+
+    void shareText(String text) {
+        stop();
+        lines.clear();
+        // Tara cannot open links, so she should not read them out either.
+        String words = text.replaceAll("https?://\\S+", "").trim();
+        if (words.isEmpty()) {
+            fail(context.getString(R.string.only_link));
+            return;
+        }
+        sumUp("shared", "Shared", words);
+    }
+
+    void sharePhoto(Uri photo) {
+        stop();
+        lines.clear();
+        show(State.TUNING);
+        inBackground(() -> {
+            String text = client.read(Photos.shrink(context, photo)).getString("text");
+            return () -> sumUp("photo", "Photo", text);
+        });
+    }
+
+    private void sumUp(String category, String sender, String text) {
+        start("", new JSONArray().put(addStory(category, sender, text)), true);
+    }
+
+    private void record() {
+        try {
+            recorder.start(this::finishRecording);
+        } catch (IOException | RuntimeException e) {
+            Log.w(TAG, "could not record", e);
+            fail(context.getString(R.string.needs_mic));
+            return;
+        }
+        show(State.LISTENING);
+        if (handsFree) checkLevel(run, SystemClock.elapsedRealtime(), 0, 0);
+    }
+
+    /** With nobody to tap Done, the recording ends when the listener stops talking. */
+    private void checkLevel(int current, long startedAt, long spokeAt, int peak) {
+        if (current != run || state != State.LISTENING) return;
+        long now = SystemClock.elapsedRealtime();
+        int level = recorder.loudness();
+        int loudest = Math.max(peak, level);
+        long lastSpoke = level > Math.max(QUIET, loudest / 5) ? now : spokeAt;
+        if (lastSpoke == 0 && now - startedAt > NO_SPEECH_MS) {
+            fail(context.getString(R.string.heard_nothing));
+        } else if (lastSpoke != 0 && now - lastSpoke > END_OF_SPEECH_MS) {
+            finishRecording();
+        } else {
+            main.postDelayed(() -> checkLevel(current, startedAt, lastSpoke, loudest), LEVEL_CHECK_MS);
+        }
+    }
+
+    private void finishRecording() {
+        if (state != State.LISTENING) return;
+        File clip = recorder.finish();
+        if (clip == null) {
+            fail(context.getString(R.string.too_short));
+            return;
+        }
+        show(State.TUNING);
+        String path = telling ? "/tell" : "/ask";
+        inBackground(() -> {
+            try {
+                JSONObject answer = client.listen(path, clip);
+                return () -> onHeard(answer);
+            } finally {
+                recorder.discard();
+            }
+        });
+    }
+
+    private void onHeard(JSONObject answer) {
+        if (telling) {
+            String note = answer.optString("text");
+            addStory("note", context.getString(R.string.you), note);
+            lines.add(context.getString(R.string.noted, note));
+            show(State.WAITING);
+            return;
+        }
+        String heard = answer.optString("heard");
+        // optString would turn a JSON null into the word "null", which matches no language.
+        int wanted = Arrays.asList(LANGUAGES).indexOf(answer.optString("language"));
+        if (wanted >= 0) setLanguage(wanted);
+        lines.add(context.getString(R.string.you_asked, heard));
+        start(heard, stories, false);
+    }
+
+    /** Builds a new list, because the network thread may still be reading the old one. */
+    private JSONObject addStory(String category, String sender, String text) {
+        try {
+            JSONArray next = new JSONArray();
+            for (int i = Math.max(0, stories.length() - MAX_STORIES + 1); i < stories.length(); i++) {
+                next.put(stories.get(i));
+            }
+            JSONObject story = new JSONObject()
+                    .put("id", category + "-" + SystemClock.elapsedRealtime())
+                    .put("category", category)
+                    .put("sender", sender)
+                    .put("text", text.substring(0, Math.min(text.length(), MAX_TEXT)))
+                    .put("minutesAgo", 0);
+            stories = next.put(story);
+            return story;
+        } catch (JSONException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** Plays the news, or sums up one shared item if `brief`. */
+    private void start(String request, JSONArray news, boolean brief) {
+        int current = run;
+        String chosen = LANGUAGES[language()];
+        tappedAt = SystemClock.elapsedRealtime();
+        allLinesReady = false;
+        show(State.TUNING);
+        // Voices the lines one by one; the first plays while the rest are still being made.
+        inBackground(() -> {
+            List<ScriptLine> script = client.write(chosen, news, request, brief);
+            for (int i = 0; i < script.size() && current == run; i++) {
+                ScriptLine line = script.get(i);
+                File clip = new File(context.getCacheDir(), "line-" + current + "-" + i + ".mp3");
+                client.speak(line, clip);
+                boolean last = i == script.size() - 1;
+                main.post(() -> {
+                    if (current == run) queue(line, clip, last);
+                });
+            }
+            return () -> {};
+        });
+    }
+
+    private void queue(ScriptLine line, File clip, boolean last) {
+        lines.add(line.text());
+        allLinesReady = last;
+        boolean ranDry = player.getPlaybackState() == Player.STATE_ENDED;
+        player.addMediaItem(MediaItem.fromUri(Uri.fromFile(clip)));
+        if (player.getMediaItemCount() == 1) {
+            player.prepare();
+            player.play();
+        } else if (ranDry) {
+            player.seekTo(player.getMediaItemCount() - 1, 0);
+        }
+        changed();
+    }
+
+    /** Runs `work` off the main thread, then its result on it, unless something newer has begun. */
+    private void inBackground(Work work) {
+        int current = run;
+        network.execute(() -> {
+            Runnable next;
+            try {
+                next = work.run();
+            } catch (BulletinClient.ServerException | Photos.BadPhotoException e) {
+                next = () -> fail(e.getMessage());
+            } catch (IOException e) {
+                Log.w(TAG, "request failed", e);
+                next = () -> fail(context.getString(R.string.offline));
+            } catch (JSONException e) {
+                next = () -> fail(context.getString(R.string.lost));
+            }
+            Runnable result = next;
+            main.post(() -> {
+                if (current == run) result.run();
+            });
+        });
+    }
+
+    private void say(int clip, Runnable then) {
+        int current = run;
+        reply = MediaPlayer.create(context, clip);
+        if (reply == null) {
+            then.run();
+            return;
+        }
+        reply.setOnCompletionListener(done -> {
+            if (current != run) return;
+            hush();
+            then.run();
+        });
+        reply.start();
+    }
+
+    private void hush() {
+        if (reply != null) reply.release();
+        reply = null;
+    }
+
+    private void fail(String message) {
+        boolean sayIt = handsFree;
+        stop();
+        problem = message;
+        if (!sayIt) {
+            show(State.PROBLEM);
+            return;
+        }
+        // Not idle until she has finished, so the wake word does not listen to her.
+        show(State.TUNING);
+        say(R.raw.tara_sorry, () -> show(State.PROBLEM));
+    }
+
+    private void stop() {
+        run++;
+        handsFree = false;
+        hush();
+        client.cancelAll();
+        recorder.cancel();
+        player.stop();
+        player.clearMediaItems();
+        File[] clips = context.getCacheDir().listFiles((dir, name) -> name.startsWith("line-"));
+        if (clips != null) for (File clip : clips) clip.delete();
+    }
+
+    private void show(State next) {
+        state = next;
+        if (isIdle()) handsFree = false;
+        changed();
+    }
+
+    /** Asks every listener to look again. */
+    void refresh() {
+        changed();
+    }
+
+    private void changed() {
+        for (Runnable listener : listeners) listener.run();
+    }
+
+    private JSONArray loadSample() {
+        try (InputStream in = context.getAssets().open("sample-stories.json");
+                Scanner scanner = new Scanner(in, "UTF-8").useDelimiter("\\A")) {
+            return new JSONArray(scanner.next());
+        } catch (IOException | JSONException e) {
+            throw new IllegalStateException("The bundled sample is broken", e);
+        }
+    }
+}

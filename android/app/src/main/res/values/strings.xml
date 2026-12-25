@@ -10,7 +10,7 @@
     <string name="finished">That was your day</string>
     <string name="offline">No signal. Check your internet and try again.</string>
     <string name="lost">Signal lost. Try again.</string>
-    <string name="play">Play sample bulletin</string>
+    <string name="play">Play</string>
     <string name="cancel">Cancel</string>
     <string name="pause">Pause</string>
     <string name="resume">Resume</string>
@@ -23,6 +23,16 @@
     <string name="you">You</string>
     <string name="you_asked">You asked: %1$s</string>
     <string name="noted">Got it: %1$s</string>
-    <string name="voice_hint">Ask: “sirf family ki khabar sunao”. Tell: a reminder, and it joins the news. Recordings go to Sarvam to be turned into text and are not kept by Tarang.</string>
-    <string name="retry">Retry</string>
+    <string name="voice_hint">Ask: “sirf family ki khabar sunao”. Tell: a reminder, and it joins the news. In any other app, tap Share and pick Tara to hear a message or photo summed up. Recordings, photos and shared text go to Sarvam and are not kept by Tarang.</string>
+    <string name="show_photo">Show Tara a photo</string>
+    <string name="share_to_tara">Share to Tara</string>
+    <string name="only_link">Tara cannot open links yet. Share the text or a photo instead.</string>
+    <string name="bad_photo">Tara could not open that photo.</string>
+    <string name="heard_nothing">Tara did not hear anything.</string>
+    <string name="wake">Answer when I say “Tara”</string>
+    <string name="wake_channel">Listening for “Tara”</string>
+    <string name="wake_title">Say “Tara”</string>
+    <string name="wake_text">Listening on this phone only, until you turn it off.</string>
+    <string name="wake_stop">Turn off</string>
+    <string name="wake_failed">Tara could not listen for her name.</string>
 </resources>

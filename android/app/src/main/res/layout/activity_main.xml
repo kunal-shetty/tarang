@@ -77,6 +77,21 @@
                 android:minHeight="56dp"
                 android:text="@string/tell" />
         </LinearLayout>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/show_photo"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:text="@string/show_photo" />
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/wake"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
+            android:text="@string/wake"
+            android:textColor="@color/ink"
+            android:textSize="16sp" />
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
