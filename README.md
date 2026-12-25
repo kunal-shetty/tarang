@@ -26,7 +26,7 @@ Built for the Sarvam Year-End Hackathon, December 2026. The website plays live b
 | Document AI | Reads photos of notices | [`photo.ts`](backend/src/photo.ts) |
 | Content Studio voice cloning | Reads the bulletin in your own voice | [`voice.ts`](backend/src/voice.ts) |
 | Voice Agents | "Talk to Tara live", a spoken conversation about your news ([how the agent is set up](docs/voice-agent.md)) | [`talk.ts`](backend/src/talk.ts) |
-| Managed Agents | "Make my to-do list": an agent on 105B finds what the news asks you to do, and Prism checks each task | [`agents.ts`](backend/src/agents.ts), [`todo.json`](backend/agent/todo.json) |
+| Cowork (Managed Agents) | "Make my to-do list": an agent on 105B finds what the news asks you to do, and Prism checks each task | [`agents.ts`](backend/src/agents.ts), [`todo.json`](backend/agent/todo.json) |
 
 ## How a bulletin is made
 
