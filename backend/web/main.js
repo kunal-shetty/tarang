@@ -2,6 +2,8 @@ import sample from "../../shared/sample-stories.json";
 
 const stories = [...sample];
 const MAX_RECORDING_MS = 10_000;
+/** The backend accepts this many at once. */
+const MAX_STORIES = 30;
 
 const LANGUAGES = {
 	hinglish: "Hinglish",
@@ -25,13 +27,34 @@ const language = byId("language");
 const script = byId("script");
 const ask = byId("ask");
 const tell = byId("tell");
+const showTara = byId("show");
+const photo = byId("photo");
+/** Large enough for small print, small enough to send quickly. */
+const MAX_PHOTO_SIDE = 2000;
 const player = new Audio();
 /** The bulletin on air, so an old one can never talk over a new one. */
 let run = null;
 
 for (const [value, label] of Object.entries(LANGUAGES)) {
 	language.add(new Option(label, value));
+	const chip = document.createElement("button");
+	chip.type = "button";
+	chip.value = value;
+	chip.textContent = label;
+	chip.addEventListener("click", () => chooseLanguage(value));
+	byId("languages").append(chip);
 }
+chooseLanguage(language.value);
+language.addEventListener("change", () => chooseLanguage(language.value));
+
+/** Keeps the dial on the radio and the buttons further down in step. */
+function chooseLanguage(value) {
+	language.value = value;
+	for (const chip of byId("languages").children) {
+		chip.setAttribute("aria-pressed", String(chip.value === value));
+	}
+}
+
 function addToInbox(story) {
 	const item = document.createElement("li");
 	const sender = document.createElement("strong");
@@ -52,13 +75,13 @@ function show(state, message, button) {
 	play.textContent = button;
 }
 
-/** Posts JSON, or a recording if `body` has an audio type. */
+/** Posts JSON, or `body` as it is if it is a recording or photo. */
 async function call(path, body, signal) {
-	const audioType = body.type?.startsWith?.("audio/") && body.type;
+	const mediaType = /^(audio|image)\//.test(body.type) && body.type;
 	const response = await fetch(path, {
 		method: "POST",
-		headers: { "content-type": audioType || "application/json" },
-		body: audioType ? body : JSON.stringify(body),
+		headers: { "content-type": mediaType || "application/json" },
+		body: mediaType ? body : JSON.stringify(body),
 		signal,
 	});
 	if (response.ok) {
@@ -125,19 +148,37 @@ function playClip(blob, signal) {
 	});
 }
 
-async function start(request = "") {
+function setInputs(enabled) {
+	for (const button of [ask, tell, showTara]) {
+		button.disabled = !enabled;
+	}
+}
+
+function addStory(category, sender, text) {
+	const story = { id: `${category}-${stories.length}`, category, sender, text, minutesAgo: 0 };
+	stories.push(story);
+	addToInbox(story);
+	return story;
+}
+
+/** Plays all the news, or a summary of `only` that one story. */
+async function start(request = "", only = null) {
 	const current = new AbortController();
 	run = current;
 	const { signal } = current;
 	show("tuning", "Tuning in", "Cancel");
 	script.replaceChildren();
-	ask.disabled = true;
-	tell.disabled = true;
+	setInputs(false);
 	byId("empty").hidden = true;
 	try {
 		const response = await call(
 			"/bulletin",
-			{ language: language.value, stories, request },
+			{
+				language: language.value,
+				stories: only ? [only] : stories.slice(-MAX_STORIES),
+				request,
+				brief: only !== null,
+			},
 			signal,
 		);
 		const { lines } = await response.json();
@@ -165,8 +206,7 @@ async function start(request = "") {
 		}
 	} finally {
 		current.abort();
-		ask.disabled = false;
-		tell.disabled = false;
+		setInputs(true);
 		if (run === current) {
 			run = null;
 		}
@@ -210,8 +250,8 @@ async function listen(button, path, onAnswer) {
 		return;
 	}
 	recording = true;
-	const other = button === ask ? tell : ask;
-	other.disabled = true;
+	setInputs(false);
+	button.disabled = false;
 	play.disabled = true;
 	show("listening", "Listening", "Play");
 	try {
@@ -226,16 +266,15 @@ async function listen(button, path, onAnswer) {
 		show("problem", blocked ? "Tara needs the microphone for this" : error.message, "Play");
 	} finally {
 		recording = false;
-		for (const control of [ask, tell, play]) {
-			control.disabled = false;
-		}
+		setInputs(true);
+		play.disabled = false;
 	}
 }
 
 ask.addEventListener("click", () => {
 	void listen(ask, "/ask", async ({ heard, language: wanted }) => {
 		if (wanted) {
-			language.value = wanted;
+			chooseLanguage(wanted);
 		}
 		play.disabled = false;
 		byId("asked").textContent = `You asked: ${heard}`;
@@ -245,17 +284,51 @@ ask.addEventListener("click", () => {
 
 tell.addEventListener("click", () => {
 	void listen(tell, "/tell", async ({ text }) => {
-		const story = {
-			id: `note-${stories.length}`,
-			category: "note",
-			sender: "You",
-			text,
-			minutesAgo: 0,
-		};
-		stories.push(story);
-		addToInbox(story);
+		addStory("note", "You", text);
 		show("waiting", `Got it. ${stories.length} stories waiting`, "Play");
 	});
+});
+
+async function shrink(file) {
+	const image = await createImageBitmap(file);
+	const scale = Math.min(1, MAX_PHOTO_SIDE / Math.max(image.width, image.height));
+	const canvas = document.createElement("canvas");
+	canvas.width = Math.round(image.width * scale);
+	canvas.height = Math.round(image.height * scale);
+	canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
+	return new Promise((resolve) => {
+		canvas.toBlob(resolve, "image/jpeg", 0.85);
+	});
+}
+
+/** Reads a photo, sums it up at once and keeps it for the next bulletin. */
+async function readPhoto(file) {
+	setInputs(false);
+	play.disabled = true;
+	byId("asked").textContent = "";
+	show("tuning", "Reading your photo", "Play");
+	try {
+		const image = await shrink(file).catch(() => {
+			throw new Error("Tara could not open that photo.");
+		});
+		const { text } = await (await call("/read", image)).json();
+		play.disabled = false;
+		await start("", addStory("photo", "Photo", text));
+	} catch (error) {
+		show("problem", error.message, "Play");
+	} finally {
+		setInputs(true);
+		play.disabled = false;
+	}
+}
+
+showTara.addEventListener("click", () => photo.click());
+photo.addEventListener("change", () => {
+	const [file] = photo.files;
+	photo.value = ""; // So the same photo can be chosen again.
+	if (file && !run && !recording) {
+		void readPhoto(file);
+	}
 });
 
 play.addEventListener("click", () => {
@@ -272,4 +345,11 @@ play.addEventListener("click", () => {
 	}
 	player.pause();
 	return show("paused", "Paused", "Resume");
+});
+
+byId("hear").addEventListener("click", () => {
+	radio.scrollIntoView({ block: "center" });
+	if (!run && !recording && !play.disabled) {
+		play.click();
+	}
 });

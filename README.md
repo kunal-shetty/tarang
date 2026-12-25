@@ -4,11 +4,11 @@
 
 **Listen now: https://tarang.kunalshetty567.workers.dev** (press play; nothing to install)
 
-Built for the Sarvam Year-End Hackathon, December 2026. In progress: today the app and the website play a live sample bulletin made from fictional notifications. You can also ask Tara for certain news, or tell her a reminder. Reading real notifications and the home-screen widget come next.
+Built for the Sarvam Year-End Hackathon, December 2026. In progress: the website and the app play live bulletins from fictional notifications, and from anything you give Tara yourself. Reading real notifications and the home-screen widget come next.
 
 ## How a bulletin is made
 
-1. The app sends the stories to a small backend. Nothing is sent until you tap play.
+1. The app sends the stories to a small backend. Notifications are not sent until you ask for a bulletin.
 2. **Sarvam Prism** scores how much each story matters.
 3. **Sarvam Translate** gives the writer the meaning of messages in Indian scripts.
 4. **Sarvam 105B** writes three drafts at once. Every news line is tied to its source notifications. If 105B is unavailable, `gemma4` on **Token Factory** writes one.
@@ -20,6 +20,9 @@ Built for the Sarvam Year-End Hackathon, December 2026. In progress: today the a
 
 - **Ask Tara:** say “sirf family ki khabar sunao” or “Marathi mein batao”. **Saaras** turns it into text, and **Prism** works out the language and which stories to keep.
 - **Tell Tara:** say a reminder. **Dictate** cleans it up and it joins the next bulletin.
+- **Share to Tara:** in any Android app, tap Share and pick Tara. She sums up the text or photo aloud, and it joins the next bulletin.
+- **Show Tara:** give her a photo of a notice. **Document AI** reads the words in it.
+- **Say “Tara”:** turn this on in the app and she answers to her name. [Vosk](https://alphacephei.com/vosk/) listens for it on the phone, offline, and nothing is sent until she has answered.
 
 ## Run it
 
@@ -39,6 +42,8 @@ cd android
 ./gradlew installDebug
 ```
 
+The first build downloads the 36 MB speech model that listens for “Tara”.
+
 To use the backend on your own PC instead:
 
 ```sh
@@ -52,9 +57,9 @@ Backend checks: `npm run check` and `npm test`.
 
 ## Privacy
 
-- The backend stores no messages, scripts or audio. Its logs hold only counts, timings and error codes.
+- The backend stores no messages, photos, scripts or audio. Its logs hold only counts, timings and error codes.
 - The Sarvam key stays on the backend and is never in the app.
-- Sarvam processes the text to write and voice the bulletin, under its own terms.
+- Sarvam processes the text, photos and recordings to make the bulletin, under its own terms.
 - Speech is made only for lines the backend wrote and signed. Rate limits and a daily cap protect the credits.
 - All names and messages in this repo are fictional.
 

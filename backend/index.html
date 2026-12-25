@@ -6,51 +6,190 @@
 		<title>Tarang: your day, on air</title>
 		<meta
 			name="description"
-			content="Tara turns your phone notifications into a one-minute radio bulletin, in 11 Indian languages and Hinglish."
+			content="Tara is a little radio with a face. She turns messages, photos and reminders into a one-minute spoken bulletin, in Hinglish and 11 languages."
 		/>
+		<meta property="og:title" content="Tarang: your day, on air" />
+		<meta
+			property="og:description"
+			content="Press play and hear Tara read the news of your day, in Hinglish and 11 languages."
+		/>
+		<meta name="theme-color" content="#c8452d" />
 		<link rel="stylesheet" href="/web/style.css" />
 	</head>
 	<body>
+		<header class="top">
+			<a class="logo" href="/">Tarang</a>
+			<nav aria-label="Main">
+				<a href="#how">How it works</a><a href="#privacy">Privacy</a
+				><a href="https://github.com/kunal-shetty/tarang">GitHub</a>
+			</nav>
+		</header>
 		<main>
-			<h1>Tarang</h1>
-			<p class="tag">Your day, on air.</p>
-			<section class="radio" id="radio" data-state="waiting" aria-label="Tara, the radio">
-				<div class="handle"></div>
-				<div class="dial">
-					<span class="needle"></span
-					><output id="status" aria-live="polite">7 stories waiting</output>
+			<section class="hero">
+				<div class="pitch">
+					<h1>Your day, on air.</h1>
+					<p>
+						Tara is a little radio with a face. Give her your messages, notices and reminders, and
+						she tells you what matters in about a minute, in your language.
+					</p>
+					<p class="cta">
+						<button id="hear" type="button">Hear Tara now</button
+						><a class="button" href="https://github.com/kunal-shetty/tarang">See the code</a>
+					</p>
+					<p class="hint">
+						This is the real thing, running live on made-up messages. There is nothing to install.
+					</p>
 				</div>
-				<div class="face" aria-hidden="true">
-					<span class="eye"></span><span class="eye"></span><span class="mouth"></span>
-				</div>
-				<div class="controls">
-					<label
-						>Language
-						<select id="language"></select
-					></label>
-					<button id="play" type="button">Play</button>
-				</div>
-				<div class="controls mic">
-					<button id="ask" type="button">Ask Tara</button
-					><button id="tell" type="button">Tell Tara</button>
+				<div>
+					<section class="radio" id="radio" data-state="waiting" aria-label="Tara, the radio">
+						<div class="handle"></div>
+						<div class="dial">
+							<span class="needle"></span
+							><output id="status" aria-live="polite">7 stories waiting</output>
+						</div>
+						<div class="face" aria-hidden="true">
+							<span class="eye"></span><span class="eye"></span><span class="mouth"></span>
+						</div>
+						<div class="controls">
+							<label
+								>Language
+								<select id="language"></select
+							></label>
+							<button id="play" type="button">Play</button>
+						</div>
+						<div class="controls mic">
+							<button id="ask" type="button">Ask Tara</button
+							><button id="tell" type="button">Tell Tara</button
+							><button id="show" type="button">Show Tara</button
+							><input id="photo" type="file" accept="image/*" hidden />
+						</div>
+					</section>
+					<p class="hint">
+						Try “sirf family ki khabar sunao” with Ask, a reminder with Tell, or a photo of a notice
+						with Show. Recordings and photos go to Sarvam to be turned into text, and Tarang does
+						not keep them.
+					</p>
 				</div>
 			</section>
-			<p class="hint">
-				Ask: “sirf family ki khabar sunao”. Tell: a reminder, and it joins the news. Recordings go
-				to Sarvam to be turned into text and are not kept by Tarang.
-			</p>
-			<section aria-labelledby="script-title">
-				<h2 id="script-title">What Tara said</h2>
-				<p id="asked"></p>
-				<p id="empty">Press play. Tara reads the fictional notifications below.</p>
-				<ol id="script"></ol>
+			<div class="pair" id="demo">
+				<section aria-labelledby="script-title">
+					<h2 id="script-title">What Tara said</h2>
+					<p id="asked"></p>
+					<p id="empty">Press play. Tara reads the messages listed here.</p>
+					<ol id="script" class="list"></ol>
+				</section>
+				<section aria-labelledby="inbox-title">
+					<h2 id="inbox-title">What she was given</h2>
+					<p>These messages are made up. This page cannot see your phone.</p>
+					<ul id="inbox" class="list"></ul>
+				</section>
+			</div>
+			<section aria-labelledby="give-title">
+				<h2 id="give-title">Give Tara the news</h2>
+				<ul class="cards">
+					<li>
+						<h3>Share it</h3>
+						<p>
+							Tap Share in any app and pick Tara. She sums up the message or photo aloud, then keeps
+							it for your next bulletin.
+						</p>
+						<small>Android app</small>
+					</li>
+					<li>
+						<h3>Show it</h3>
+						<p>
+							Take a photo of the notice in the lift or the school circular. She reads it and tells
+							you the part you need.
+						</p>
+						<small>Here and in the app</small>
+					</li>
+					<li>
+						<h3>Say it</h3>
+						<p>Speak a reminder the way you would to a friend. The “umm”s are left out.</p>
+						<small>Here and in the app</small>
+					</li>
+					<li>
+						<h3>Let her collect it</h3>
+						<p>
+							Choose which apps she may read, and she gathers their notifications through the day.
+						</p>
+						<small>Coming next</small>
+					</li>
+				</ul>
 			</section>
-			<section aria-labelledby="inbox-title">
-				<h2 id="inbox-title">The notifications</h2>
-				<p>These are made up. This page cannot see your phone.</p>
-				<ul id="inbox"></ul>
+			<section class="call" aria-labelledby="call-title">
+				<h2 id="call-title">Say “Tara”. She answers.</h2>
+				<p>
+					Turn on her wake word in the Android app, then ask for the news while your hands are busy.
+					Your phone listens for her name by itself, without the internet. Nothing is sent until she
+					has answered you.
+				</p>
+			</section>
+			<section aria-labelledby="lang-title">
+				<h2 id="lang-title">She speaks your language</h2>
+				<p>Messages can arrive in any mix of scripts. Pick a language and hear them all in one.</p>
+				<div id="languages" class="chips"></div>
+			</section>
+			<section id="how" aria-labelledby="how-title">
+				<h2 id="how-title">How a bulletin is made</h2>
+				<ol class="steps">
+					<li>
+						<h3>Listen and read</h3>
+						<p>
+							<b>Saaras</b> hears your request, <b>Dictate</b> tidies your reminder and
+							<b>Document AI</b> reads your photo.
+						</p>
+					</li>
+					<li>
+						<h3>Pick what matters</h3>
+						<p><b>Prism</b> scores every story, so a changed meeting comes before a shoe sale.</p>
+					</li>
+					<li>
+						<h3>Write the script</h3>
+						<p>
+							<b>Sarvam 105B</b> writes three drafts. <b>Mayura</b> helps with messages in other
+							languages, and a <b>Token Factory</b> model is the stand-in writer.
+						</p>
+					</li>
+					<li>
+						<h3>Check the facts</h3>
+						<p>
+							<b>Prism</b> compares each line with the message behind it. Lines that look wrong are
+							dropped.
+						</p>
+					</li>
+					<li>
+						<h3>Go on air</h3>
+						<p>
+							<b>Bulbul</b> gives Tara her voice. The first line plays while the rest are being
+							made.
+						</p>
+					</li>
+				</ol>
+			</section>
+			<section id="privacy" aria-labelledby="privacy-title">
+				<h2 id="privacy-title">Your messages stay yours</h2>
+				<ul class="plain">
+					<li>Tarang’s server does not store messages, photos, recordings or scripts.</li>
+					<li>
+						Text, photos and recordings go to Sarvam to be processed, under Sarvam’s own terms.
+					</li>
+					<li>Tara cannot reply, open links or delete anything. She only reads.</li>
+					<li>The code is public, so you can check all of this.</li>
+				</ul>
+			</section>
+			<section class="end" aria-labelledby="get-title">
+				<h2 id="get-title">Put her on your phone</h2>
+				<p>
+					The Android app is being built in the open this week. For now, you can build it from the
+					source.
+				</p>
+				<p class="cta">
+					<a class="button" href="https://github.com/kunal-shetty/tarang#run-it">Get the source</a>
+				</p>
 			</section>
 		</main>
+		<footer>Made by Kunal Shetty for the Sarvam Year-End Hackathon, December 2026.</footer>
 		<script type="module" src="/web/main.js"></script>
 	</body>
 </html>

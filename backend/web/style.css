@@ -19,27 +19,195 @@ body {
 		"Noto Sans Devanagari",
 		sans-serif;
 }
-main {
-	max-width: 640px;
+html {
+	scroll-behavior: smooth;
+}
+main,
+.top,
+footer {
+	max-width: 1080px;
 	margin: auto;
-	padding: 28px 18px 64px;
+	padding: 0 20px;
+}
+main > * {
+	margin-top: 88px;
+}
+main > .hero {
+	margin-top: 40px;
+}
+a {
+	color: inherit;
+}
+p {
+	max-width: 62ch;
+}
+.top {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	align-items: center;
+	justify-content: space-between;
+	padding-block: 18px;
+}
+.top nav {
+	display: flex;
+	gap: 20px;
+}
+.top nav a {
+	padding: 10px 0;
+}
+.logo {
+	font:
+		700 1.6rem/1 Georgia,
+		serif;
+	text-decoration: none;
+}
+.hero {
+	display: grid;
+	grid-template-columns: 1fr minmax(0, 480px);
+	gap: 40px 64px;
+	align-items: center;
+}
+.hero > :last-child {
+	padding-top: 30px;
+}
+.pitch > p:not(.hint) {
+	font-size: 1.2rem;
+}
+.cta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+.button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 52px;
+	padding: 6px 18px;
+	border: 3px solid var(--ink);
+	border-radius: 12px;
+	font-weight: 700;
+	text-decoration: none;
+	background: var(--cream);
+}
+#hear {
+	min-height: 52px;
+	padding: 6px 22px;
+	background: var(--body);
+	color: #fff;
+}
+.pair {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+	gap: 40px 64px;
+}
+.cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+	gap: 18px;
+	margin-top: 20px;
+}
+.cards li {
+	display: flex;
+	flex-direction: column;
+	padding: 20px;
+	background: var(--cream);
+	border: 3px solid var(--ink);
+	border-radius: 18px;
+}
+.cards p {
+	margin: 0 0 16px;
+}
+.cards small {
+	margin-top: auto;
+	font-weight: 700;
+}
+.call {
+	padding: 36px clamp(20px, 5vw, 56px);
+	background: var(--ink);
+	color: var(--cream);
+	border-radius: 30px;
+}
+.call h2 {
+	font:
+		700 clamp(1.5rem, 4vw, 2rem)/1.15 Georgia,
+		serif;
+	margin: 0 0 8px;
+}
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+.chips button[aria-pressed="false"] {
+	background: var(--cream);
+	font-weight: 400;
+}
+.steps {
+	counter-reset: step;
+	display: grid;
+	gap: 22px;
+	margin-top: 20px;
+}
+.steps li {
+	counter-increment: step;
+	position: relative;
+	padding-left: 64px;
+	min-height: 44px;
+}
+.steps li::before {
+	content: counter(step);
+	position: absolute;
+	left: 0;
+	top: 0;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border: 3px solid var(--ink);
+	border-radius: 50%;
+	background: var(--dial);
+	font-weight: 700;
+}
+.steps p {
+	margin: 0;
+}
+.plain {
+	display: grid;
+	gap: 10px;
+	padding-left: 1.2em;
+	list-style: disc;
+}
+.end {
+	text-align: center;
+}
+.end p {
+	margin-inline: auto;
+}
+.end .cta {
+	justify-content: center;
+}
+footer {
+	margin-top: 88px;
+	padding-block: 24px 40px;
+	font-size: 0.92rem;
 }
 h1 {
 	font:
-		700 clamp(2.4rem, 9vw, 3.6rem)/1 Georgia,
+		700 clamp(2.8rem, 8vw, 4.8rem)/1.02 Georgia,
 		serif;
 	margin: 0;
-	text-align: center;
+	text-wrap: balance;
+}
+h3 {
+	margin: 0 0 6px;
+	font-size: 1.15rem;
 }
 h2 {
 	font:
 		700 1.35rem/1.2 Georgia,
 		serif;
 	margin: 40px 0 8px;
-}
-.tag {
-	text-align: center;
-	margin: 6px 0 44px;
 }
 .radio {
 	position: relative;
@@ -158,7 +326,18 @@ button {
 		height: 36px;
 	}
 }
+@media (max-width: 820px) {
+	.hero {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	main > * {
+		margin-top: 64px;
+	}
+}
 @media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
 	* {
 		animation: none !important;
 	}
@@ -169,17 +348,17 @@ ul {
 	list-style: none;
 	margin: 0;
 }
-li {
+.list li {
 	padding: 12px 14px;
 	border-left: 4px solid transparent;
 	border-bottom: 1px solid #d9c59c;
 	overflow-wrap: anywhere;
 }
-li.now {
+.list li.now {
 	border-left-color: var(--body);
 	background: var(--cream);
 }
-li button {
+.list li button {
 	min-height: 36px;
 	padding: 2px 10px;
 	font-size: 0.85rem;
@@ -200,9 +379,26 @@ small {
 }
 .hint {
 	font-size: 0.92rem;
-	margin: 28px 0 0;
+	margin: 24px 0 0;
 }
 button:disabled {
 	opacity: 0.55;
 	cursor: default;
+}
+.mic {
+	flex-wrap: wrap;
+}
+.mic button {
+	min-width: 90px;
+}
+@media (max-width: 480px) {
+	.mic {
+		gap: 8px;
+	}
+	.mic button {
+		min-width: 0;
+		padding-inline: 4px;
+		font-size: 0.92rem;
+		white-space: nowrap;
+	}
 }
