@@ -116,6 +116,9 @@ describe("translation", () => {
 describe("Hinglish", () => {
 	it("needs some Hindi", () => {
 		expect(usesOwnScript("this is what you shared", "hinglish")).toBe(false);
+		const names =
+			"Sunrise Heights Society की annual general meeting Sunday को Clubhouse, Ground Floor में है।";
+		expect(usesOwnScript(names, "hinglish")).toBe(true);
 		expect(usesOwnScript("Review अब 4:30 बजे है, meeting link वही है।", "hinglish")).toBe(true);
 	});
 });

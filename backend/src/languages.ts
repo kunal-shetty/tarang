@@ -108,9 +108,9 @@ export function isLanguage(value: unknown): value is Language {
 export function usesOwnScript(text: string, language: Language): boolean {
 	const total = text.match(/\p{L}|\p{M}/gu)?.length ?? 0;
 	const own = text.match(LANGUAGES[language].letters)?.length ?? 0;
-	// Hinglish may use both alphabets, but a line with hardly any Hindi is just English.
+	// Hinglish may use both alphabets, but a line with next to no Hindi is just English.
 	const hindi = text.match(/\p{Script=Devanagari}/gu)?.length ?? 0;
-	if (language === "hinglish" && hindi / total < 0.2) {
+	if (language === "hinglish" && hindi / total < 0.05) {
 		return false;
 	}
 	return total > 0 && own / total >= 0.7;
