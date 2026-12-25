@@ -4,16 +4,35 @@
 
 **Listen now: https://tarang.kunalshetty567.workers.dev** (press play; nothing to install)
 
-Built for the Sarvam Year-End Hackathon, December 2026. In progress: the website plays live bulletins from fictional notifications. The app does the same until you choose which apps Tara may read, then she reads your real ones. The home-screen widget comes next.
+**Get the Android app:** [download the APK](https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk), open it and allow the install. It needs Android 8 or newer.
+
+**A New Year resolution you can keep.** "Spend less time on my phone" usually fails at the first notification: you pick it up to check one message and look up twenty minutes later. With Tarang you leave the phone on the table. One minute of listening tells you what needs you today, and the rest can wait.
+
+Built for the Sarvam Year-End Hackathon, December 2026. The website plays live bulletins from fictional notifications. The Android app does the same until you choose which apps Tara may read, then she reads your real ones.
+
+## Sarvam inside
+
+| Product | What it does here | Code |
+|---|---|---|
+| Sarvam 105B | Writes two drafts of every script | [`sarvam.ts`](backend/src/sarvam.ts) |
+| Token Factory | Gemma writes a third draft that competes with them | [`sarvam.ts`](backend/src/sarvam.ts) |
+| Prism | Ranks stories, understands requests and checks every line against its source | [`bulletin.ts`](backend/src/bulletin.ts) |
+| Mayura / Sarvam Translate | Translates, transliterates and detects languages | [`sarvam.ts`](backend/src/sarvam.ts) |
+| Bulbul | Tara's voice | [`sarvam.ts`](backend/src/sarvam.ts) |
+| Saaras | Hears "Ask Tara" | [`voice.ts`](backend/src/voice.ts) |
+| Dictate | Tidies "Tell Tara" reminders | [`index.ts`](backend/src/index.ts) |
+| Document AI | Reads photos of notices | [`photo.ts`](backend/src/photo.ts) |
+| Content Studio voice cloning | Reads the bulletin in your own voice | [`voice.ts`](backend/src/voice.ts) |
+| Voice Agents | "Talk to Tara live". The code is ready; the button appears once [the agent is set up](docs/voice-agent.md) | [`talk.ts`](backend/src/talk.ts) |
 
 ## How a bulletin is made
 
 1. The app sends the stories to a small backend. Notifications are not sent until you ask for a bulletin.
 2. **Sarvam Prism** scores how much each story matters.
 3. **Sarvam Translate** gives the writer the meaning of messages in Indian scripts.
-4. **Sarvam 105B** writes three drafts at once. Every news line is tied to its source notifications. If 105B is unavailable, `gemma4` on **Token Factory** writes one.
+4. **Sarvam 105B** writes two drafts while `gemma4` on **Token Factory** writes a third. Every news line is tied to its source notifications. If either model fails, the other still gets Tara on air.
 5. **Sarvam language detection** rejects drafts in the wrong language, and **Prism** compares every news line with its sources. The most faithful draft wins, and lines that still look wrong are dropped.
-6. **Bulbul v4 Flash** voices one line at a time, so the first plays while the rest are being made.
+6. **Bulbul v4 Flash** voices one line at a time, so the first plays while the rest are being made. On the website, **voice cloning** can read them in your own voice instead.
 7. On the website, **Sarvam Translate** and transliteration show any line in English and in Roman letters.
 
 ## Talking to Tara
@@ -23,6 +42,13 @@ Built for the Sarvam Year-End Hackathon, December 2026. In progress: the website
 - **Share to Tara:** in any Android app, tap Share and pick Tara. She sums up the text or photo aloud, and it joins the next bulletin.
 - **Show Tara:** give her a photo of a notice. **Document AI** reads the words in it.
 - **Say “Tara”:** turn this on in the app and she answers to her name. [Vosk](https://alphacephei.com/vosk/) listens for it on the phone, offline, and nothing is sent until she has answered.
+
+- **Hear it in my voice** (website): read three lines aloud and the bulletin plays in your voice. The recording stays in your browser tab and goes to Sarvam with each line. Tarang does not keep it.
+- **Talk to Tara live** (website): a real conversation about your news, up to three minutes long.
+
+## On the home screen
+
+Add the Tarang widget to see how much news is waiting and hear it with one tap, without opening the app. The bulletin keeps playing with the screen off, and its notification can pause or stop it.
 
 ## Reading real notifications
 
@@ -61,11 +87,13 @@ adb reverse tcp:5173 tcp:5173
 
 To try everything without a key or credits, run `npm run dev:fake` in `backend`. It uses a pretend Sarvam with canned replies and a tone for a voice.
 
+To build an APK to share, set `tarang.keystore`, `tarang.keystore.alias` and `tarang.keystore.password` in your own `~/.gradle/gradle.properties`, then run `./gradlew assembleRelease`.
+
 Backend checks: `npm run check` and `npm test`. App checks: `./gradlew testDebugUnitTest lintDebug`.
 
 ## Privacy
 
-- The backend stores no messages, photos, scripts or audio. Its logs hold only counts, timings and error codes.
+- The backend stores no messages, photos, scripts, voices or audio. Its logs hold only counts, timings and error codes.
 - The Sarvam key stays on the backend and is never in the app.
 - Sarvam processes the text, photos and recordings to make the bulletin, under its own terms.
 - Speech is made only for lines the backend wrote and signed. Rate limits and a daily cap protect the credits.
@@ -76,3 +104,4 @@ Backend checks: `npm run check` and `npm test`. App checks: `./gradlew testDebug
 - `android/`: the app, in Java and XML
 - `backend/`: Cloudflare Worker and website
 - `shared/`: the fictional notifications used by both
+- `docs/`: how to set up the voice agent
