@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Tarang: your day, on air</title>
+		<meta
+			name="description"
+			content="Tara turns your phone notifications into a one-minute radio bulletin, in 11 Indian languages and Hinglish."
+		/>
+		<link rel="stylesheet" href="/web/style.css" />
+	</head>
+	<body>
+		<main>
+			<h1>Tarang</h1>
+			<p class="tag">Your day, on air.</p>
+			<section class="radio" id="radio" data-state="waiting" aria-label="Tara, the radio">
+				<div class="handle"></div>
+				<div class="dial">
+					<span class="needle"></span
+					><output id="status" aria-live="polite">7 stories waiting</output>
+				</div>
+				<div class="face" aria-hidden="true">
+					<span class="eye"></span><span class="eye"></span><span class="mouth"></span>
+				</div>
+				<div class="controls">
+					<label
+						>Language
+						<select id="language"></select
+					></label>
+					<button id="play" type="button">Play</button>
+				</div>
+			</section>
+			<section aria-labelledby="script-title">
+				<h2 id="script-title">What Tara said</h2>
+				<p id="empty">Press play. Tara reads the fictional notifications below.</p>
+				<ol id="script"></ol>
+			</section>
+			<section aria-labelledby="inbox-title">
+				<h2 id="inbox-title">The notifications</h2>
+				<p>These are made up. This page cannot see your phone.</p>
+				<ul id="inbox"></ul>
+			</section>
+		</main>
+		<script type="module" src="/web/main.js"></script>
+	</body>
+</html>

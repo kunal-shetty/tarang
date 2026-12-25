@@ -1,0 +1,9 @@
+[
+  {"id":"s1","category":"chat","sender":"Rahul","text":"Bhai match shaam 6 baje hai. Ball tu laa raha hai na?","minutesAgo":12},
+  {"id":"s2","category":"chat","sender":"Aai","text":"घरी येताना दूध आणि कोथिंबीर घेऊन ये.","minutesAgo":25},
+  {"id":"s3","category":"work","sender":"Priya (Design)","text":"Review moved from 3 PM to 4:30 PM today. Same meeting link.","minutesAgo":40},
+  {"id":"s4","category":"delivery","sender":"QuickBasket","text":"Your order is arriving between 7 PM and 8 PM.","minutesAgo":55},
+  {"id":"s5","category":"chat","sender":"Building Group","text":"कल सुबह 10 से 12 बजे तक पानी नहीं आएगा। कृपया पानी भर कर रखें।","minutesAgo":70},
+  {"id":"s6","category":"social","sender":"PhotoGram","text":"Neha and 14 others liked your photo.","minutesAgo":80},
+  {"id":"s7","category":"shopping","sender":"StyleKart","text":"Weekend sale! Flat 60% off on shoes.","minutesAgo":95}
+]

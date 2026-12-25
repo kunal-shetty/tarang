@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace = 'app.tarang'
+    compileSdk = 37
+    defaultConfig {
+        applicationId = 'app.tarang'
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 1
+        versionName = '0.1'
+        buildConfigField 'String', 'BACKEND', "\"${providers.gradleProperty('tarang.backend').get()}\""
+    }
+    buildFeatures { buildConfig = true }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    // The website and the app read the same fictional notifications.
+    sourceSets { main { assets.srcDirs += file('../../shared') } }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.8.0'
+    implementation 'com.google.android.material:material:1.14.0'
+    implementation 'androidx.media3:media3-exoplayer:1.11.2'
+    implementation 'com.squareup.okhttp3:okhttp:5.5.1'
+}

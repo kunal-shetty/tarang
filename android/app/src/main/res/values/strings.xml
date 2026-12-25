@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Tarang</string>
+    <string name="tagline">Your day, on air.</string>
+    <string name="tara">Tara, the radio</string>
+    <string name="language">Language</string>
+    <string name="waiting">%1$d sample stories waiting</string>
+    <string name="tuning">Tuning in</string>
+    <string name="on_air">On air</string>
+    <string name="paused">Paused</string>
+    <string name="finished">That was your day</string>
+    <string name="offline">No signal. Check your internet and try again.</string>
+    <string name="lost">Signal lost. Try again.</string>
+    <string name="play">Play sample bulletin</string>
+    <string name="cancel">Cancel</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="retry">Retry</string>
+</resources>
