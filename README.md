@@ -26,6 +26,7 @@ Built for the Sarvam Year-End Hackathon, December 2026. The website plays live b
 | Document AI | Reads photos of notices | [`photo.ts`](backend/src/photo.ts) |
 | Content Studio voice cloning | Reads the bulletin in your own voice | [`voice.ts`](backend/src/voice.ts) |
 | Voice Agents | "Talk to Tara live", a spoken conversation about your news ([how the agent is set up](docs/voice-agent.md)) | [`talk.ts`](backend/src/talk.ts) |
+| Managed Agents | "Make my to-do list": an agent on 105B finds what the news asks you to do, and Prism checks each task | [`agents.ts`](backend/src/agents.ts), [`todo.json`](backend/agent/todo.json) |
 
 ## How a bulletin is made
 
@@ -46,6 +47,7 @@ Built for the Sarvam Year-End Hackathon, December 2026. The website plays live b
 - **Say “Tara”:** turn this on in the app and she answers to her name. [Vosk](https://alphacephei.com/vosk/) listens for it on the phone, offline, and nothing is sent until she has answered.
 
 - **Hear it in my voice** (website): read three lines aloud and the bulletin plays in your voice. The recording stays in your browser tab and goes to Sarvam with each line. Tarang does not keep it.
+- **Make my to-do list** (website): an agent turns the news into a short list to tick off, with the message behind each task.
 - **Talk to Tara live** (website): a real conversation about your news, up to three minutes long.
 
 ## On the home screen
@@ -91,11 +93,14 @@ To try everything without a key or credits, run `npm run dev:fake` in `backend`.
 
 To build an APK to share, set `tarang.keystore`, `tarang.keystore.alias` and `tarang.keystore.password` in your own `~/.gradle/gradle.properties`, then run `./gradlew assembleRelease`.
 
+The to-do agent is kept in `backend/agent/todo.json`. To make your own, run `npm run agent` in `backend` and put the id it prints in `TODO_AGENT` in `cloudflare.config.ts`. To update it later, run `npm run agent -- <id>`.
+
 Backend checks: `npm run check` and `npm test`. App checks: `./gradlew testDebugUnitTest lintDebug`.
 
 ## Privacy
 
 - The backend stores no messages, photos, scripts, voices or audio. Its logs hold only counts, timings and error codes.
+- A to-do list opens a short agent session at Sarvam. The backend asks Sarvam to delete it as soon as the list is ready.
 - The Sarvam key stays on the backend and is never in the app.
 - Sarvam processes the text, photos and recordings to make the bulletin, under its own terms.
 - Speech is made only for lines the backend wrote and signed. Rate limits and a daily cap protect the credits.

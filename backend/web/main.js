@@ -36,6 +36,7 @@ const tell = byId("tell");
 const showTara = byId("show");
 const photo = byId("photo");
 const talk = byId("talk");
+const todo = byId("todo");
 const voice = byId("voice");
 const voiceBox = byId("voice-box");
 const voiceConsent = byId("voice-consent");
@@ -177,7 +178,7 @@ function playClip(blob, signal) {
 }
 
 function setInputs(enabled) {
-	for (const button of [ask, tell, showTara, talk, voice]) {
+	for (const button of [ask, tell, showTara, todo, talk, voice]) {
 		button.disabled = !enabled;
 	}
 }
@@ -239,6 +240,62 @@ async function start(request = "", only = null) {
 		}
 	}
 }
+
+function addTask({ storyId, text, when }) {
+	const item = document.createElement("li");
+	const label = document.createElement("label");
+	const box = document.createElement("input");
+	box.type = "checkbox";
+	const words = document.createElement("span");
+	words.textContent = when ? `${text} (${when})` : text;
+	const source = document.createElement("small");
+	source.textContent = `From: ${stories.find((story) => story.id === storyId)?.sender ?? ""}`;
+	words.append(source);
+	label.append(box, words);
+	item.append(label);
+	byId("tasks").append(item);
+}
+
+/** Asks the to-do agent what the news needs the listener to do. */
+async function makeList() {
+	const current = new AbortController();
+	run = current;
+	const { signal } = current;
+	show("tuning", "Making your list", "Cancel");
+	setInputs(false);
+	try {
+		const body = { language: language.value, stories: stories.slice(-MAX_STORIES) };
+		const { tasks } = await (await call("/todo", body, signal)).json();
+		byId("tasks").replaceChildren();
+		for (const task of tasks) {
+			addTask(task);
+		}
+		byId("todo-box").hidden = tasks.length === 0;
+		if (tasks.length === 0) {
+			show("waiting", "Nothing to do. Enjoy your day", "Play");
+			return;
+		}
+		show("waiting", tasks.length === 1 ? "1 thing to do" : `${tasks.length} things to do`, "Play");
+		byId("todo-box").scrollIntoView({ block: "nearest" });
+	} catch (error) {
+		if (signal.aborted) {
+			show("waiting", `${stories.length} stories waiting`, "Play");
+		} else {
+			show("problem", error.message, "Play");
+		}
+	} finally {
+		setInputs(true);
+		if (run === current) {
+			run = null;
+		}
+	}
+}
+
+todo.addEventListener("click", () => {
+	if (!run && !recording) {
+		void makeList();
+	}
+});
 
 /** Records until `button` is pressed again, or for `limit` milliseconds. */
 async function record(button, limit = MAX_RECORDING_MS) {

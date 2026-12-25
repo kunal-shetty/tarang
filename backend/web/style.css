@@ -329,6 +329,23 @@ ul {
 	border-width: 2px;
 	margin-top: 6px;
 }
+#tasks label {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	cursor: pointer;
+}
+#tasks input {
+	flex: none;
+	width: 22px;
+	height: 22px;
+	margin: 2px 0 0;
+	accent-color: var(--body);
+}
+#tasks input:checked + span {
+	opacity: 0.6;
+	text-decoration: line-through;
+}
 small {
 	display: block;
 	color: #6b5136;
@@ -340,6 +357,7 @@ small {
 }
 .mic button,
 #talk,
+#todo,
 #voice,
 #show {
 	min-height: 52px;

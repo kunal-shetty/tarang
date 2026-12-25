@@ -70,6 +70,7 @@
 							<button id="ask" type="button">Ask Tara</button
 							><button id="tell" type="button">Tell Tara</button>
 						</div>
+						<button id="todo" type="button">Make my to-do list</button>
 						<button id="talk" type="button" hidden>Talk to Tara live</button>
 						<button id="voice" type="button">Hear it in my voice</button>
 						<button id="show" type="button">Show Tara a photo</button
@@ -109,6 +110,11 @@
 					<p id="asked"></p>
 					<p id="empty">Press play. Tara reads the messages listed here.</p>
 					<ol id="script" class="list"></ol>
+					<div id="todo-box" hidden>
+						<h2>Your to-do list</h2>
+						<ul id="tasks" class="list"></ul>
+						<p class="hint">Ticks stay on this page and are gone when you reload it.</p>
+					</div>
 				</section>
 				<section aria-labelledby="inbox-title">
 					<h2 id="inbox-title">What she was given</h2>
@@ -205,6 +211,13 @@
 							The first line plays while the rest are being made.
 						</p>
 					</li>
+					<li>
+						<h3>Make the list</h3>
+						<p>
+							Ask for a to-do list and an agent on Sarvam’s <b>Managed Agents</b> finds what you
+							need to do. <b>Prism</b> checks each task against its message.
+						</p>
+					</li>
 				</ol>
 			</section>
 			<section id="privacy" aria-labelledby="privacy-title">
@@ -213,6 +226,10 @@
 					<li>Tarang’s server does not store messages, photos, recordings or scripts.</li>
 					<li>
 						Text, photos and recordings go to Sarvam to be processed, under Sarvam’s own terms.
+					</li>
+					<li>
+						For a to-do list, Sarvam opens a short agent session. Tarang deletes it as soon as the
+						list is ready.
 					</li>
 					<li>Tara cannot reply, open links or delete anything. She only reads.</li>
 					<li>The code is public, so you can check all of this.</li>

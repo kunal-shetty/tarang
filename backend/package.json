@@ -6,6 +6,7 @@
 		"dev": "cf dev",
 		"dev:fake": "node test/fake-sarvam.mjs",
 		"build": "cf build",
+		"agent": "node --env-file=.env agent/deploy.mjs",
 		"deploy": "cf deploy",
 		"check": "cf workers types && vp check",
 		"format": "vp fmt",

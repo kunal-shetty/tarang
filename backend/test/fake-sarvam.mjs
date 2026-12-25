@@ -77,6 +77,18 @@ const replies = {
 		url: "ws://127.0.0.1:8799/talk",
 		reference_id: "fake",
 	}),
+	"/v1/conversations": () => ({ id: "fake" }),
+	"/v1/responses": () => ({ responseId: "fake" }),
+	"/v1/conversations/fake/responses/fake/status": () => ({ status: "completed" }),
+	"/v1/conversations/fake/responses/fake": () => ({
+		structuredOutput: {
+			tasks: [
+				{ story_id: "s1", task: "नकली काम: Rahul को ball के बारे में बताइए", when: "शाम 6 बजे" },
+				{ story_id: "s2", task: "नकली काम: दूध और धनिया लाइए", when: null },
+			],
+		},
+	}),
+	"/v1/conversations/fake": () => ({}), // Deleting the session.
 	"/v2/dictate": () => ({ text: "शाम को बिजली का bill भरना है।", language_code: "hi-IN" }),
 };
 

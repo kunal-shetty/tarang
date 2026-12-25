@@ -9,6 +9,7 @@ export const DAILY_LIMITS = {
 	photos: 10,
 	clonedCharacters: 4000,
 	talks: 4,
+	todos: 10,
 } as const;
 export type Spend = keyof typeof DAILY_LIMITS;
 

@@ -16,6 +16,7 @@ import {
 } from "./sarvam.ts";
 import { signLine, verifyLine } from "./signature.ts";
 import { openTalk, talkSettings } from "./talk.ts";
+import { makeTodo } from "./todo.ts";
 import { readRecording, readVoiceLine, understandRequest } from "./voice.ts";
 
 export { DailyBudget } from "./budget.ts";
@@ -85,6 +86,24 @@ async function bulletin(request: Request, ctx: ExecutionContext): Promise<Respon
 	// Counts and timings only: message text is never logged.
 	console.log(JSON.stringify({ event: "bulletin", language, stories: stories.length, ...timing }));
 	return Response.json({ id: crypto.randomUUID(), language, lines, timing });
+}
+
+/** "Make my to-do list": a Managed Agent finds what the stories ask the listener to do. */
+async function todo(request: Request, ctx: ExecutionContext): Promise<Response> {
+	const body = await readJson(request);
+	const { language } = body;
+	if (!isLanguage(language)) {
+		throw new ApiError(400, "bad_language", "Unknown language.");
+	}
+	const stories = parseStories(body["stories"]);
+	if (!env.TODO_AGENT) {
+		throw new ApiError(404, "not_found", "Tara is not making lists yet.");
+	}
+	await charge(ctx, "todos", 1);
+	const tasks = await makeTodo(env.SARVAM_API_KEY, stories, language, (work) => {
+		ctx.waitUntil(work);
+	});
+	return Response.json({ tasks });
 }
 
 /** Streams one signed line as MP3. */
@@ -176,6 +195,7 @@ const ROUTES: Record<string, (request: Request, ctx: ExecutionContext) => Promis
 	"/ask": ask,
 	"/tell": tell,
 	"/read": read,
+	"/todo": todo,
 };
 
 /** The path the voice agent SDK asks for. */

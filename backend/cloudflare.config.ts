@@ -11,6 +11,9 @@ const AGENT = {
 	app: "Tara-Agent-c699495f-260b",
 };
 
+/** The to-do agent on Managed Agents, made from agent/todo.json by `npm run agent`. Not secret. */
+const TODO_AGENT = "01MAPVCE98ESJ6RSV2CBP7WG7F";
+
 export default defineConfig(({ mode }) => ({
 	worker: {
 		name: "tarang",
@@ -33,6 +36,10 @@ export default defineConfig(({ mode }) => ({
 			AGENT_APP: bindings.text(mode === "fake" ? "fake" : AGENT.app),
 			AGENT_URL: bindings.text(
 				mode === "fake" ? "http://127.0.0.1:8799" : "https://apps.sarvam.ai/api/app-runtime",
+			),
+			TODO_AGENT: bindings.text(mode === "fake" ? "fake" : TODO_AGENT),
+			MANAGED_AGENTS_URL: bindings.text(
+				mode === "fake" ? "http://127.0.0.1:8799" : "https://chat.sarvamclaw.sarvam.ai",
 			),
 			// Voice agents have a key of their own. It is only needed once there is an agent.
 			SARVAM_AGENT_KEY: AGENT.app && mode !== "fake" ? bindings.secret() : bindings.text("not-set"),
