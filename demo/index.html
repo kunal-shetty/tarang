@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8" />
+<link rel="icon" href="data:," />
+<style>
+@font-face{font-family:Baloo;src:url(fonts/baloo2.ttf);font-weight:400 800}@font-face{font-family:Fig;src:url(fonts/figtree.ttf);font-weight:300 900}
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;background:#160d08;color:#2b1d14;font-family:Baloo,"Nirmala UI"}
+#stage{position:absolute;inset:0;overflow:hidden}.sc{position:absolute;inset:0;display:none;overflow:hidden}.a{position:absolute;left:0;top:0}
+.ln{position:absolute;white-space:nowrap;font-weight:800;letter-spacing:-.025em;line-height:1.1}.ln span{display:inline-block;margin-right:.24em}.ln span:last-child{margin-right:0}
+.v{color:#e8593f}.y{color:#ffd27a}
+.card{position:absolute;left:0;top:0;background:#fff7e6;border:4px solid #2b1d14;border-radius:28px;padding:22px 30px;box-shadow:0 14px 0 #2b1d1430}
+.card b{display:flex;justify-content:space-between;gap:30px;font-size:30px;line-height:1.2}.card b i{font:600 22px Fig;color:#8a6b4b}.card p{font-size:38px;font-weight:500;line-height:1.3;margin-top:4px}
+.night .card{border-color:#0000;background:#3a271b;color:#fff0d6;box-shadow:0 20px 50px #0008}.night .card b i{color:#b9977a}
+.chip{position:absolute;left:0;top:0;height:78px;padding:0 32px;border-radius:40px;border:4px solid #2b1d14;background:#fff7e6;font-size:38px;font-weight:700;display:flex;align-items:center;white-space:nowrap}
+.sub{position:absolute;width:1040px;font-weight:700;line-height:1.35;font-size:50px}.sub span{display:inline-block;margin-right:.24em}.en{position:absolute;font:600 32px/1.35 Fig;color:#7a5a3c;width:1040px}
+.by{position:absolute;font:700 30px Fig;letter-spacing:.01em}
+.phn{position:absolute;left:0;top:0;width:476px;height:920px;border-radius:56px;background:#2b1d14;padding:14px;box-shadow:0 50px 90px #2b1d1450}.phn div{position:relative;width:448px;height:892px;border-radius:44px;overflow:hidden;background:#f6ead2}.phn img{position:absolute;left:0;top:8px;width:448px}
+svg{overflow:visible}
+
+.win{position:absolute;left:0;top:0;border:5px solid #2b1d14;border-radius:26px;background:#f6ead2;overflow:hidden;box-shadow:0 26px 60px #2b1d1438}.win img{position:absolute;left:0;top:0;transform-origin:0 0}
+.mark{position:absolute;border:5px solid #c8452d;border-radius:14px;background:#ffd27a55}
+.veil{position:absolute;background:#f6ead2cc}
+#cap{position:absolute;left:0;right:0;top:900px;height:180px;background:#20140d;color:#fff3dc}
+#cap .t1,#cap .t2{position:absolute;left:0;right:0;text-align:center;padding:0 220px}
+#cap .t1{font:600 44px/1.25 Fig,"Nirmala UI"}#cap .t2{font:600 36px/1.25 Fig;color:#ffd27a}
+#cap .who{position:absolute;left:36px;bottom:14px;width:170px;text-align:center;font:700 24px Fig;color:#ffd27a}
+#cap .face{position:absolute;left:66px;top:8px}
+#chap{position:absolute;left:44px;top:16px;background:#2b1d14;color:#ffd27a;border-radius:30px;padding:6px 26px;font:700 30px/1.3 Fig}
+.tag{position:absolute;left:0;top:0;background:#2b1d14;color:#ffd27a;border-radius:30px;padding:6px 22px;font:700 28px/1.3 Fig;white-space:nowrap}
+.prod{position:absolute;width:420px;height:150px;background:#fff7e6;border:4px solid #2b1d14;border-radius:24px;padding:18px 24px}.prod b{display:block;font-size:37px;line-height:1.2;white-space:nowrap}.prod p{font:600 25px/1.25 Fig;color:#7a5a3c;margin-top:4px}
+.row{position:absolute;left:0;top:0;width:1000px;height:130px;background:#fff7e6;border:4px solid #2b1d14;border-radius:26px;padding:0 34px;display:flex;align-items:center;gap:26px;font-size:40px;font-weight:700}.row small{display:block;font:600 27px/1.3 Fig;color:#7a5a3c}.row i{margin-left:auto;flex:none;width:96px;height:54px;border-radius:30px;background:#c8452d;position:relative}.row i:after{content:"";position:absolute;right:6px;top:6px;width:42px;height:42px;border-radius:50%;background:#fff}.row.off i{background:#cdb994}.row.off i:after{right:auto;left:6px}
+.cur{position:absolute;left:0;top:0;width:64px;filter:drop-shadow(0 6px 8px #0006)}
+</style>
+<div id="stage"></div>
+<script type="module" src="film.js"></script>

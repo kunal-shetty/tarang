@@ -2,6 +2,7 @@
 
 ## 26 December 2026
 
+- Added a new three-minute demo video, and the code that makes it
 - Added a connector, skill and setup guide for Sarvam Cowork
 - Added evals, a report card, deploy checks and automatic checks on GitHub
 - Added the missing `backend/.env.example`

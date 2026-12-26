@@ -97,6 +97,14 @@ p {
 	background: var(--body);
 	color: #fff;
 }
+video {
+	display: block;
+	width: 100%;
+	height: auto;
+	border: 3px solid var(--ink);
+	border-radius: 18px;
+	background: var(--ink);
+}
 .pair {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));

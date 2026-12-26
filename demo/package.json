@@ -1,0 +1,9 @@
+{
+	"name": "tarang-demo",
+	"private": true,
+	"type": "module",
+	"description": "Makes the demo video from the real website and saved recordings.",
+	"dependencies": {
+		"playwright-core": "^1.50.0"
+	}
+}

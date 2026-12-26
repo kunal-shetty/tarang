@@ -150,6 +150,7 @@ App checks: `./gradlew testDebugUnitTest lintDebug` in `android`. The [deploymen
 | [`android`](android) | The app, in Java and XML |
 | [`backend`](backend) | Cloudflare Worker, website and tests |
 | [`cowork`](cowork) | The skill for Sarvam Cowork |
+| [`demo`](demo) | Makes the demo video from the real website |
 | [`deploy`](deploy) | Deploying, and checking the live site |
 | [`docs`](docs) | Guides and the report card |
 | [`evals`](evals) | Whether Tara gets the facts right |

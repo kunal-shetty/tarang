@@ -1,0 +1,52 @@
+{
+	"language": "hinglish",
+	"lines": [
+		{
+			"kind": "opening",
+			"sourceIds": [],
+			"text": "नमस्ते, मैं तारा हूँ और आप सुन रहे हैं तरंग।",
+			"language": "hinglish"
+		},
+		{
+			"kind": "headline",
+			"sourceIds": [
+				"s1"
+			],
+			"text": "राहुल ने message किया है कि शाम 6 बजे match है और क्या तुम ball ला रहे हो।",
+			"language": "hinglish"
+		},
+		{
+			"kind": "headline",
+			"sourceIds": [
+				"s2"
+			],
+			"text": "आपकी माँ ने कहा है कि घर आते समय दूध और धनिया ले आना।",
+			"language": "hinglish"
+		},
+		{
+			"kind": "headline",
+			"sourceIds": [
+				"s3"
+			],
+			"text": "प्रिया ने बताया है कि आज review 3 बजे से 4:30 बजे हो गया है, same meeting link।",
+			"language": "hinglish"
+		},
+		{
+			"kind": "roundup",
+			"sourceIds": [
+				"s5",
+				"s4",
+				"s6",
+				"s7"
+			],
+			"text": "Building group से पता चला है कि कल सुबह 10 बजे से 12 बजे तक पानी नहीं रहेगा। QuickBasket से order शाम 7 से 8 बजे के बीच पहुँचेगा। StyleKart की weekend sale में जूतों पर 60% की छूट है।",
+			"language": "hinglish"
+		},
+		{
+			"kind": "signoff",
+			"sourceIds": [],
+			"text": "समय बचाने के लिए धन्यवाद, अपना ख्याल रखें।",
+			"language": "hinglish"
+		}
+	]
+}
