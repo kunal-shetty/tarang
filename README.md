@@ -27,7 +27,7 @@
 
 1. Open the [live radio](https://tarang.kunalshetty567.workers.dev), choose a language and press **Play**. There is nothing to install.
 2. Compare **What Tara said** with **What she was given** beside it.
-3. Press **Ask Tara** and say “sirf family ki khabar sunao”.
+3. In the [studio](https://tarang.kunalshetty567.workers.dev/studio), press **Ask Tara** and say “sirf family ki khabar sunao”.
 4. Press **Make my to-do list** to see what the messages ask of you.
 
 The website uses made-up messages and has a daily limit. The [Android app](https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk) (Android 8 or newer) does the same until you choose which apps Tara may read. Then she reads your real ones.

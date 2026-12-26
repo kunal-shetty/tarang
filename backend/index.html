@@ -8,155 +8,193 @@
 			name="description"
 			content="Tara is a little radio with a face. She turns messages, photos and reminders into a one-minute spoken bulletin, in Hinglish and 11 languages."
 		/>
-		<meta property="og:title" content="Tarang: your day, on air" />
-		<meta
-			property="og:description"
-			content="Press play and hear Tara read the news of your day, in Hinglish and 11 languages."
-		/>
-		<meta name="theme-color" content="#c8452d" />
-		<link rel="stylesheet" href="/web/style.css" />
+		<!-- part:head -->
 	</head>
 	<body>
-		<header class="top">
-			<a class="logo" href="/">Tarang</a>
-			<nav aria-label="Main">
-				<a href="#how">How it works</a><a href="#privacy">Privacy</a
-				><a href="https://github.com/kunal-shetty/tarang">GitHub</a>
-			</nav>
-		</header>
-		<main>
+		<!-- part:header -->
+		<main id="main">
 			<section class="hero">
 				<div class="pitch">
-					<h1>Your day, on air.</h1>
-					<p>
+					<h1>Your day, <br />on air.</h1>
+					<p class="lede">
 						Tara is a little radio with a face. Give her your messages, notices and reminders, and
 						she tells you what matters in about a minute, in your language.
 					</p>
 					<p class="cta">
-						<button id="hear" type="button">Hear Tara now</button
-						><a class="button" href="#watch">Watch the demo</a>
+						<button id="hear" class="red" type="button">Hear Tara now</button
+						><a class="button" href="/studio">Open the studio</a>
 					</p>
-					<p class="hint">
-						This is the real thing, running live on made-up messages. There is nothing to install.
-					</p>
+					<p class="hint">Nothing to install. She runs live here, on made-up messages.</p>
 				</div>
-				<div>
-					<section class="radio" id="radio" data-state="waiting" aria-label="Tara, the radio">
-						<!-- The same drawing as ic_tara.xml in the app. -->
-						<svg class="tara" viewBox="12 13 84 80" stroke="#2b1d14" aria-hidden="true">
-							<path fill="none" stroke-width="5" d="M36 30V18H72V30" />
-							<rect x="14" y="30" width="80" height="60" rx="8" fill="#c8452d" stroke-width="3" />
-							<rect x="22" y="37" width="64" height="11" fill="#ffd27a" stroke-width="2" />
-							<rect
-								class="needle"
-								x="42"
-								y="38"
-								width="2"
-								height="9"
-								fill="#c8452d"
-								stroke="none"
-							/>
-							<rect x="22" y="53" width="64" height="30" fill="#fff7e6" stroke-width="2" />
-							<g fill="#2b1d14" stroke="none">
-								<circle class="eye" cx="39" cy="63" r="5" />
-								<circle class="eye" cx="69" cy="63" r="5" />
-							</g>
-							<path class="mouth" fill="#8f2c1b" stroke="none" d="M45 72H63A9 8 0 0 1 45 72Z" />
-						</svg>
-						<output id="status" aria-live="polite">7 stories waiting</output>
-						<select id="language" aria-label="Language"></select>
-						<button id="play" type="button">Play</button>
-						<div class="mic">
-							<button id="ask" type="button">Ask Tara</button
-							><button id="tell" type="button">Tell Tara</button>
-						</div>
-						<button id="todo" type="button">Make my to-do list</button>
-						<button id="talk" type="button" hidden>Talk to Tara live</button>
-						<button id="voice" type="button">Hear it in my voice</button>
-						<button id="show" type="button">Show Tara a photo</button
-						><input id="photo" type="file" accept="image/*" hidden />
-					</section>
-					<dialog id="voice-box" aria-labelledby="voice-title">
-						<h2 id="voice-title">The news, in your voice</h2>
-						<p>Read this aloud, in your normal voice:</p>
-						<blockquote>
-							नमस्ते, आप सुन रहे हैं तरंग। Today I want to spend less time on my phone, और अपने लोगों के साथ
-							थोड़ा ज़्यादा time बिताना है।
-						</blockquote>
-						<label
-							><input id="voice-consent" type="checkbox" /> This is my own voice, and I agree to
-							Sarvam copying it to read my bulletin.</label
-						>
-						<p class="hint">
-							Your recording stays in this tab. It is sent to Sarvam with each line, and Tarang does
-							not keep it.
-						</p>
-						<output id="voice-status" aria-live="polite"></output>
-						<div class="mic">
-							<button id="voice-record" type="button">Record</button
-							><button id="voice-close" type="button">Close</button>
-						</div>
-					</dialog>
-					<p class="hint">
-						Try “sirf family ki khabar sunao” with Ask, a reminder with Tell, or a photo of a notice
-						with Show. Recordings and photos go to Sarvam to be turned into text, and Tarang does
-						not keep them.
-					</p>
+				<!-- part:radio -->
+			</section>
+			<!-- part:news -->
+			<section class="days" aria-labelledby="days-title">
+				<div class="head">
+					<h2 id="days-title">Remember when we all listened?</h2>
+					<p>Turn the dial to turn the page.</p>
 				</div>
-			</section>
-			<section id="watch" aria-labelledby="watch-title">
-				<h2 id="watch-title">See it in 98 seconds</h2>
-				<iframe
-					src="https://www.youtube-nocookie.com/embed/n4dmw33Mg_0?rel=0"
-					title="Tarang demo video"
-					loading="lazy"
-					allow="encrypted-media; picture-in-picture; fullscreen"
-					allowfullscreen
-				></iframe>
-			</section>
-			<div class="pair" id="demo">
-				<section aria-labelledby="script-title">
-					<h2 id="script-title">What Tara said</h2>
-					<p id="asked"></p>
-					<p id="empty">Press play. Tara reads the messages listed here.</p>
-					<ol id="script" class="list"></ol>
-					<div id="todo-box" hidden>
-						<h2>Your to-do list</h2>
-						<ul id="tasks" class="list"></ul>
-						<p class="hint">Ticks stay on this page and are gone when you reload it.</p>
+				<div class="book" id="book">
+					<figure class="pg art-pg">
+						<!-- part:art-dawn -->
+						<figcaption>1936</figcaption>
+					</figure>
+					<div class="leaf">
+						<article class="pg">
+							<h3>The tune before the day began</h3>
+							<p>
+								Before the first words of the morning came a tune: a violin over a tanpura. All
+								India Radio has used it since 1936, and it is widely credited to Walter Kaufmann, a
+								refugee from Prague who ran the music department in Bombay. In many homes, it was
+								the alarm clock.
+							</p>
+							<p class="now-line">
+								<b>With Tara</b> Set a morning schedule in Cowork and Tara has your bulletin ready
+								before the chai.
+							</p>
+						</article>
+						<figure class="pg art-pg">
+							<!-- part:art-geetmala -->
+							<figcaption>1952</figcaption>
+						</figure>
 					</div>
-				</section>
-				<section aria-labelledby="inbox-title">
-					<h2 id="inbox-title">What she was given</h2>
-					<p>These messages are made up. This page cannot see your phone.</p>
-					<ul id="inbox" class="list"></ul>
-				</section>
-			</div>
-			<section aria-labelledby="give-title">
-				<h2 id="give-title">Give Tara the news</h2>
-				<ul class="cards">
-					<li>
+					<div class="leaf">
+						<article class="pg">
+							<h3>Wednesday, eight o’clock</h3>
+							<p>
+								Binaca Geetmala went on air on Radio Ceylon in December 1952, with Ameen Sayani
+								greeting his “behno aur bhaiyo”. For decades, families kept Wednesday nights free
+								for the countdown, and argued about it on Thursday.
+							</p>
+							<p class="now-line">
+								<b>With Tara</b> One host, one minute, and you know when it ends.
+							</p>
+						</article>
+						<figure class="pg art-pg">
+							<!-- part:art-postcard -->
+							<figcaption>By post</figcaption>
+						</figure>
+					</div>
+					<div class="leaf">
+						<article class="pg">
+							<h3>A postcard for a song</h3>
+							<p>
+								To hear your song, you wrote in. Postcards went off with the film, the singer and
+								the name of everyone at home, and then you waited by the set to hear those names
+								read out.
+							</p>
+							<p class="now-line">
+								<b>With Tara</b> No stamp needed. Press Ask Tara and say “sirf family ki khabar
+								sunao”.
+							</p>
+						</article>
+						<figure class="pg art-pg">
+							<!-- part:art-licence -->
+							<figcaption>Rs 15 a year</figcaption>
+						</figure>
+					</div>
+					<div class="leaf">
+						<article class="pg">
+							<h3>A licence to listen</h3>
+							<p>
+								A radio needed a licence, like a scooter does. You paid at the post office each
+								year, and the clerk stamped a little book to prove it. The licence is long gone. The
+								little books still turn up in cupboards.
+							</p>
+							<p class="now-line">
+								<b>With Tara</b> Now you do the licensing. Tara reads only the apps you allow, and
+								every app starts off.
+							</p>
+						</article>
+						<figure class="pg art-pg">
+							<!-- part:art-cricket -->
+							<figcaption>On the shoulder</figcaption>
+						</figure>
+					</div>
+					<div class="leaf">
+						<article class="pg">
+							<h3>What’s the score?</h3>
+							<p>
+								Then came the transistor, and the radio left the house. On match days, one man
+								walked down the road with a set against his ear and told the score to everybody who
+								asked. Everybody asked.
+							</p>
+							<p class="now-line">
+								<b>With Tara</b> Say “Tara” while your hands are busy, and she tells you the score
+								of your day.
+							</p>
+						</article>
+						<figure class="pg art-pg">
+							<!-- part:art-courtyard -->
+							<figcaption>Every evening</figcaption>
+						</figure>
+					</div>
+					<article class="pg">
+						<h3>One set, the whole lane</h3>
+						<p>
+							Not every home had a radio, so the one that did put it in the window. Neighbours
+							brought their own stools. Someone climbed to the roof to turn the aerial until the
+							hiss became a voice.
+						</p>
+						<p class="now-line">
+							<b>With Tara</b> Leave the phone on the table and let the whole room hear the news.
+						</p>
+					</article>
+				</div>
+				<div class="tuner" id="tuner" hidden>
+					<button type="button" id="back" aria-label="Previous page">Back</button>
+					<div class="dial">
+						<ol aria-hidden="true">
+							<li>Dawn tune</li>
+							<li>Geetmala</li>
+							<li>Farmaish</li>
+							<li>Licence</li>
+							<li>Cricket</li>
+							<li>Courtyard</li>
+						</ol>
+						<input
+							id="dial"
+							type="range"
+							min="0"
+							max="5"
+							step="1"
+							value="0"
+							aria-label="Tune through the memories"
+						/>
+					</div>
+					<button type="button" id="next" aria-label="Next page">Next</button>
+				</div>
+				<p class="more"><a href="/radio-days">Read the whole radio days edition</a></p>
+			</section>
+			<section class="labels" aria-labelledby="give-title">
+				<div class="head"><h2 id="give-title">Four ways to give Tara the news</h2></div>
+				<ul class="matchboxes">
+					<li class="teal">
+						<!-- part:art-share -->
 						<h3>Share it</h3>
 						<p>
-							Tap Share in any app and pick Tara. She sums up the message or photo aloud, then keeps
-							it for your next bulletin.
+							Tap Share in any app and pick Tara. She sums it up aloud and keeps it for your next
+							bulletin.
 						</p>
 						<small>Android app</small>
 					</li>
-					<li>
+					<li class="red">
+						<!-- part:art-photo -->
 						<h3>Show it</h3>
 						<p>
-							Take a photo of the notice in the lift or the school circular. She reads it and tells
-							you the part you need.
+							Take a photo of the notice in the lift or the school circular. She reads you the part
+							you need.
 						</p>
-						<small>Here and in the app</small>
+						<small>Studio and app</small>
 					</li>
-					<li>
+					<li class="gold">
+						<!-- part:art-say -->
 						<h3>Say it</h3>
 						<p>Speak a reminder the way you would to a friend. The “umm”s are left out.</p>
-						<small>Here and in the app</small>
+						<small>Studio and app</small>
 					</li>
-					<li>
+					<li class="maroon">
+						<!-- part:art-collect -->
 						<h3>Let her collect it</h3>
 						<p>
 							Choose which apps she may read, and she gathers their notifications through the day.
@@ -165,118 +203,53 @@
 					</li>
 				</ul>
 			</section>
-			<section aria-labelledby="less-title">
-				<h2 id="less-title">A New Year resolution you can keep</h2>
-				<p>
-					“Spend less time on my phone” usually fails at the first notification: you pick it up to
-					check one message and look up twenty minutes later. Tarang lets you leave it on the table.
-					One minute of listening tells you what needs you today, and the rest can wait.
-				</p>
+			<section class="film" id="watch" aria-labelledby="watch-title">
+				<div class="film-in">
+					<div>
+						<h2 id="watch-title">Now showing: Tara, in 98 seconds</h2>
+						<p>
+							“Spend less time on my phone” usually fails at the first notification. You pick it up
+							to check one message and look up twenty minutes later. Watch what happens when you
+							leave it on the table.
+						</p>
+					</div>
+					<iframe
+						src="https://www.youtube-nocookie.com/embed/n4dmw33Mg_0?rel=0"
+						title="Tarang demo video"
+						loading="lazy"
+						allow="encrypted-media; picture-in-picture; fullscreen"
+						allowfullscreen
+					></iframe>
+				</div>
 			</section>
-			<section class="call" aria-labelledby="call-title">
-				<h2 id="call-title">Say “Tara”. She answers.</h2>
-				<p>
-					Turn on her wake word in the Android app, then ask for the news while your hands are busy.
-					Your phone listens for her name by itself, without the internet. Nothing is sent until she
-					has answered you.
-				</p>
-			</section>
-			<section aria-labelledby="lang-title">
-				<h2 id="lang-title">She speaks your language</h2>
-				<p>Messages can arrive in any mix of scripts. Pick a language and hear them all in one.</p>
+			<section class="tongues" aria-labelledby="lang-title">
+				<div class="head">
+					<h2 id="lang-title">She speaks your language</h2>
+					<p>
+						Messages can arrive in any mix of scripts. Pick one language and hear them all in it.
+					</p>
+				</div>
 				<div id="languages" class="chips"></div>
 			</section>
-			<section id="how" aria-labelledby="how-title">
-				<h2 id="how-title">How a bulletin is made</h2>
-				<ol class="steps">
-					<li>
-						<h3>Listen and read</h3>
-						<p>
-							<b>Saaras</b> hears your request, <b>Dictate</b> tidies your reminder and
-							<b>Document AI</b> reads your photo.
-						</p>
-					</li>
-					<li>
-						<h3>Pick what matters</h3>
-						<p><b>Prism</b> scores every story, so a changed meeting comes before a shoe sale.</p>
-					</li>
-					<li>
-						<h3>Write the script</h3>
-						<p>
-							<b>Sarvam 105B</b> writes two drafts and Gemma, on <b>Token Factory</b>, writes a
-							third. <b>Mayura</b> helps with messages in other languages.
-						</p>
-					</li>
-					<li>
-						<h3>Check the facts</h3>
-						<p>
-							<b>Prism</b> compares each line with the message behind it. The truest draft wins, and
-							lines that still look wrong are dropped.
-						</p>
-					</li>
-					<li>
-						<h3>Go on air</h3>
-						<p>
-							<b>Bulbul</b> gives Tara her voice, or <b>voice cloning</b> reads the news in yours.
-							The first line plays while the rest are being made.
-						</p>
-					</li>
-					<li>
-						<h3>Make the list</h3>
-						<p>
-							Ask for a to-do list and an agent on Sarvam’s <b>Managed Agents</b> finds what you
-							need to do. <b>Prism</b> checks each task against its message.
-						</p>
-					</li>
-				</ol>
-			</section>
-			<section id="privacy" aria-labelledby="privacy-title">
-				<h2 id="privacy-title">Your messages stay yours</h2>
-				<ul class="plain">
-					<li>Tarang’s server does not store messages, photos, recordings or scripts.</li>
-					<li>
-						Text, photos and recordings go to Sarvam to be processed, under Sarvam’s own terms.
-					</li>
-					<li>
-						For a to-do list, Sarvam opens a short agent session. Tarang deletes it as soon as the
-						list is ready.
-					</li>
-					<li>Tara cannot reply, open links or delete anything. She only reads.</li>
-					<li>The code is public, so you can check all of this.</li>
-				</ul>
-			</section>
-			<section aria-labelledby="cowork-title">
-				<h2 id="cowork-title">Wake up to Tara in Cowork</h2>
-				<p>
-					Add Tara to <b>Sarvam Cowork</b> and she can turn your mail and calendar into a morning
-					bulletin and a to-do list, on a schedule. In Cowork, open Connectors, choose Add Custom
-					MCP and paste this address:
-				</p>
-				<p><code>https://tarang.kunalshetty567.workers.dev/mcp</code></p>
-				<p class="cta">
-					<a class="button" href="https://github.com/kunal-shetty/tarang/blob/main/docs/cowork.md"
-						>Read the setup guide</a
-					>
-				</p>
-			</section>
-			<section class="end" aria-labelledby="get-title">
-				<h2 id="get-title">Put her on your phone</h2>
-				<p>
-					Download the app on an Android phone, open the file and allow the install. Then add the
-					Tarang widget to your home screen: one tap and she is on air, even with the screen off.
-				</p>
-				<p class="cta">
-					<a
-						class="button"
-						href="https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk"
-						>Download for Android</a
-					><a class="button" href="https://github.com/kunal-shetty/tarang#run-it"
-						>Build it yourself</a
-					>
-				</p>
+			<section class="coupon" aria-labelledby="get-title">
+				<div class="coupon-tara"><!-- part:tara --></div>
+				<div>
+					<h2 id="get-title">Take her home</h2>
+					<p>
+						On an Android phone, Tara sits on your home screen. One tap and she is on air, even with
+						the screen off.
+					</p>
+					<p class="cta">
+						<a
+							class="button red"
+							href="https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk"
+							>Download for Android</a
+						><a class="button" href="/get-the-app">See how to set it up</a>
+					</p>
+				</div>
 			</section>
 		</main>
-		<footer>Made by Kunal Shetty for the Sarvam Year-End Hackathon, December 2026.</footer>
-		<script type="module" src="/web/main.js"></script>
+		<!-- part:footer -->
+		<script type="module" src="/web/radio.js"></script>
 	</body>
 </html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Studio: talk to Tara | Tarang</title>
+		<meta
+			name="description"
+			content="Play a live bulletin, ask Tara for the news you want, tell her a reminder, show her a photo, or hear the news in your own voice."
+		/>
+		<!-- part:head -->
+	</head>
+	<body>
+		<!-- part:header -->
+		<main id="main">
+			<div class="title">
+				<h1>The studio</h1>
+				<p class="lede">Every knob Tara has. Everything here is live, on made-up messages.</p>
+			</div>
+			<section class="bench" aria-label="Tara and her controls">
+				<!-- part:radio -->
+				<div class="knobs">
+					<fieldset>
+						<legend>Talk to her</legend>
+						<div class="knob">
+							<button id="ask" type="button">Ask Tara</button>
+							<p>Say which news you want. Try “sirf family ki khabar sunao”.</p>
+						</div>
+						<div class="knob">
+							<button id="tell" type="button">Tell Tara</button>
+							<p>Say a reminder. It joins the next bulletin.</p>
+						</div>
+						<div class="knob" id="talk-row" hidden>
+							<button id="talk" type="button">Talk to Tara live</button>
+							<p>A real conversation about your news, up to three minutes.</p>
+						</div>
+					</fieldset>
+					<fieldset>
+						<legend>Give her a job</legend>
+						<div class="knob">
+							<button id="show" type="button">Show Tara a photo</button
+							><input id="photo" type="file" accept="image/*" hidden />
+							<p>A notice, a circular, a bill on the fridge.</p>
+						</div>
+						<div class="knob">
+							<button id="todo" type="button">Make my to-do list</button>
+							<p>What the messages need you to do, ready to tick off.</p>
+						</div>
+						<div class="knob">
+							<button id="voice" type="button">Hear it in my voice</button>
+							<p>Read three lines aloud and the news plays in your voice.</p>
+						</div>
+					</fieldset>
+					<p class="hint">
+						Recordings and photos go to Sarvam to be turned into text or speech. Tarang does not
+						keep them. <a href="/privacy">How your messages are handled</a>
+					</p>
+				</div>
+			</section>
+			<section class="clip tasks" id="todo-box" hidden aria-labelledby="todo-title">
+				<h2 id="todo-title">Your to-do list</h2>
+				<ul id="tasks" class="list"></ul>
+				<p class="hint">Ticks stay on this page and are gone when you reload it.</p>
+			</section>
+			<!-- part:news -->
+			<dialog id="voice-box" aria-labelledby="voice-title">
+				<h2 id="voice-title">The news, in your voice</h2>
+				<p>Read this aloud, in your normal voice:</p>
+				<blockquote lang="hi">
+					नमस्ते, आप सुन रहे हैं तरंग। Today I want to spend less time on my phone, और अपने लोगों के साथ थोड़ा
+					ज़्यादा time बिताना है।
+				</blockquote>
+				<label
+					><input id="voice-consent" type="checkbox" /> This is my own voice, and I agree to Sarvam
+					copying it to read my bulletin.</label
+				>
+				<p class="hint">
+					Your recording stays in this tab. It is sent to Sarvam with each line, and Tarang does not
+					keep it.
+				</p>
+				<output id="voice-status" aria-live="polite"></output>
+				<p class="cta">
+					<button id="voice-record" class="red" type="button">Record</button
+					><button id="voice-close" type="button">Close</button>
+				</p>
+			</dialog>
+		</main>
+		<!-- part:footer -->
+		<script type="module" src="/web/studio.js"></script>
+	</body>
+</html>

@@ -1,9 +1,11 @@
 import workersLint from "@cloudflare/oxlint-config/vite-plus";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { defineConfig } from "vite-plus";
+import { layout, pages } from "./web/layout.js";
 
 export default defineConfig({
-	plugins: [cloudflare()],
+	plugins: [layout(), cloudflare()],
+	environments: { client: { build: { rollupOptions: { input: pages } } } },
 	// adb reverse connects over IPv4, so the dev server must listen there.
 	server: { host: "127.0.0.1", port: 5173, strictPort: true },
 	fmt: { useTabs: true },

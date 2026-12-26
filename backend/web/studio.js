@@ -1,6 +1,21 @@
-import sample from "../../shared/sample-stories.json";
+/* The studio: everything else Tara can do. */
+import {
+	addStory,
+	byId,
+	call,
+	chooseLanguage,
+	clearRequest,
+	inputs,
+	language,
+	MAX_STORIES,
+	play,
+	setInputs,
+	show,
+	start,
+	state,
+	stories,
+} from "./radio.js";
 
-const stories = [...sample];
 const MAX_RECORDING_MS = 10_000;
 /** Sarvam copies a voice from 5 to 15 seconds of speech, at 16,000 samples a second. */
 const MAX_VOICE_MS = 14_000;
@@ -8,28 +23,8 @@ const MIN_VOICE_MS = 5000;
 const VOICE_RATE = 16_000;
 /** A live talk costs credits by the minute. */
 const MAX_TALK_MS = 3 * 60_000;
-/** The backend accepts this many at once. */
-const MAX_STORIES = 30;
-
-const LANGUAGES = {
-	hinglish: "Hinglish",
-	hindi: "हिन्दी",
-	marathi: "मराठी",
-	english: "English",
-	gujarati: "ગુજરાતી",
-	bengali: "বাংলা",
-	tamil: "தமிழ்",
-	telugu: "తెలుగు",
-	kannada: "ಕನ್ನಡ",
-	malayalam: "മലയാളം",
-	punjabi: "ਪੰਜਾਬੀ",
-	odia: "ଓଡ଼ିଆ",
-};
-const byId = (id) => document.getElementById(id);
-const radio = byId("radio");
-const status = byId("status");
-const play = byId("play");
-const language = byId("language");
+/** Large enough for small print, small enough to send quickly. */
+const MAX_PHOTO_SIDE = 2000;
 const script = byId("script");
 const ask = byId("ask");
 const tell = byId("tell");
@@ -41,207 +36,10 @@ const voice = byId("voice");
 const voiceBox = byId("voice-box");
 const voiceConsent = byId("voice-consent");
 const voiceRecord = byId("voice-record");
-/** The listener's voice as a WAV. It lives in this tab only and is gone on reload. */
-let myVoice = null;
 /** Where Tara's voice agent is, once the backend says there is one. */
 let agentIds = null;
-/** Large enough for small print, small enough to send quickly. */
-const MAX_PHOTO_SIDE = 2000;
-const player = new Audio();
-/** The bulletin on air, so an old one can never talk over a new one. */
-let run = null;
 
-for (const [value, label] of Object.entries(LANGUAGES)) {
-	language.add(new Option(label, value));
-	const chip = document.createElement("button");
-	chip.type = "button";
-	chip.value = value;
-	chip.textContent = label;
-	chip.addEventListener("click", () => chooseLanguage(value));
-	byId("languages").append(chip);
-}
-// Links from Cowork open the radio in a language.
-const asked = new URLSearchParams(location.search).get("language") ?? "";
-chooseLanguage(Object.hasOwn(LANGUAGES, asked) ? asked : language.value);
-language.addEventListener("change", () => chooseLanguage(language.value));
-
-/** Keeps the dial on the radio and the buttons further down in step. */
-function chooseLanguage(value) {
-	language.value = value;
-	for (const chip of byId("languages").children) {
-		chip.setAttribute("aria-pressed", String(chip.value === value));
-	}
-}
-
-function addToInbox(story) {
-	const item = document.createElement("li");
-	const sender = document.createElement("strong");
-	sender.textContent = story.sender;
-	const text = document.createElement("span");
-	text.textContent = `: ${story.text}`;
-	item.append(sender, text);
-	byId("inbox").append(item);
-}
-
-for (const story of stories) {
-	addToInbox(story);
-}
-
-function show(state, message, button) {
-	radio.dataset.state = state;
-	status.textContent = message;
-	play.textContent = button;
-}
-
-/** Posts JSON, or `body` as it is if it is a recording, photo or form. */
-async function call(path, body, signal) {
-	const isForm = Object.prototype.toString.call(body) === "[object FormData]";
-	const mediaType = /^(audio|image)\//.test(body.type) && body.type;
-	const response = await fetch(path, {
-		method: "POST",
-		// The browser writes a form's own content type, with its boundary.
-		headers: isForm ? {} : { "content-type": mediaType || "application/json" },
-		body: isForm || mediaType ? body : JSON.stringify(body),
-		signal,
-	});
-	if (response.ok) {
-		return response;
-	}
-	const data = await response.json().catch(() => null);
-	throw new Error(data?.error?.message ?? "Signal lost. Try again.");
-}
-
-const signed = ({ text, language: spoken, expires, signature }) => ({
-	text,
-	language: spoken,
-	expires,
-	signature,
-});
-
-function addLine(line) {
-	const item = document.createElement("li");
-	const text = document.createElement("div");
-	text.textContent = line.text;
-	const from = stories.flatMap((story) =>
-		line.sourceIds.includes(story.id) ? [story.sender] : [],
-	);
-	const source = document.createElement("small");
-	source.textContent = from.length ? `From: ${from.join(", ")}` : "";
-	const more = document.createElement("button");
-	more.type = "button";
-	more.textContent = "Show in English";
-	const reveal = async () => {
-		more.disabled = true;
-		try {
-			const { english, roman } = await (await call("/caption", signed(line))).json();
-			const caption = document.createElement("small");
-			caption.textContent = `${roman} (${english})`;
-			more.replaceWith(caption);
-		} catch (error) {
-			more.disabled = false;
-			more.textContent = error.message;
-		}
-	};
-	more.addEventListener("click", () => {
-		void reveal();
-	});
-	item.append(text, source);
-	if (line.language !== "english") {
-		item.append(more);
-	}
-	script.append(item);
-	return item;
-}
-
-/** The audio of one line, in Tara's voice or the listener's own. */
-async function voiceLine(line, signal) {
-	if (!myVoice) {
-		return (await call("/speech", signed(line), signal)).blob();
-	}
-	const form = new FormData();
-	form.set("line", JSON.stringify(signed(line)));
-	form.set("voice", myVoice, "voice.wav");
-	return (await call("/voice", form, signal)).blob();
-}
-
-function playClip(blob, signal) {
-	return new Promise((resolve, reject) => {
-		const url = URL.createObjectURL(blob);
-		const done = (settle, value) => {
-			URL.revokeObjectURL(url);
-			settle(value);
-		};
-		player.onended = () => done(resolve);
-		player.onerror = () => done(reject, new Error("This audio would not play. Try again."));
-		signal.addEventListener("abort", () => done(reject, signal.reason), { once: true });
-		player.src = url;
-		player.play().catch((/** @type {unknown} */ error) => done(reject, error));
-	});
-}
-
-function setInputs(enabled) {
-	for (const button of [ask, tell, showTara, todo, talk, voice]) {
-		button.disabled = !enabled;
-	}
-}
-
-function addStory(category, sender, text) {
-	const story = { id: `${category}-${stories.length}`, category, sender, text, minutesAgo: 0 };
-	stories.push(story);
-	addToInbox(story);
-	return story;
-}
-
-/** Plays all the news, or a summary of `only` that one story. */
-async function start(request = "", only = null) {
-	const current = new AbortController();
-	run = current;
-	const { signal } = current;
-	show("tuning", "Tuning in", "Cancel");
-	script.replaceChildren();
-	setInputs(false);
-	byId("empty").hidden = true;
-	try {
-		const response = await call(
-			"/bulletin",
-			{
-				language: language.value,
-				stories: only ? [only] : stories.slice(-MAX_STORIES),
-				request,
-				brief: only !== null,
-			},
-			signal,
-		);
-		const { lines } = await response.json();
-		// Fetch one line ahead: no gaps between lines, and no credits spent on lines never heard.
-		let next = voiceLine(lines[0], signal);
-		for (const [index, line] of lines.entries()) {
-			const blob = await next;
-			if (index + 1 < lines.length) {
-				next = voiceLine(lines[index + 1], signal);
-				next.catch(() => {}); // Reported when it is awaited.
-			}
-			show("air", "On air", "Pause");
-			const item = addLine(line);
-			item.classList.add("now");
-			await playClip(blob, signal);
-			item.classList.remove("now");
-		}
-		show("waiting", "That was your day", "Play again");
-	} catch (error) {
-		if (signal.aborted) {
-			show("waiting", `${stories.length} stories waiting`, "Play");
-		} else {
-			show("problem", error.message, "Retry");
-		}
-	} finally {
-		current.abort();
-		setInputs(true);
-		if (run === current) {
-			run = null;
-		}
-	}
-}
+inputs.push(ask, tell, showTara, todo, talk, voice);
 
 function addTask({ storyId, text, when }) {
 	const item = document.createElement("li");
@@ -261,7 +59,7 @@ function addTask({ storyId, text, when }) {
 /** Asks the to-do agent what the news needs the listener to do. */
 async function makeList() {
 	const current = new AbortController();
-	run = current;
+	state.run = current;
 	const { signal } = current;
 	show("tuning", "Making your list", "Cancel");
 	setInputs(false);
@@ -287,14 +85,14 @@ async function makeList() {
 		}
 	} finally {
 		setInputs(true);
-		if (run === current) {
-			run = null;
+		if (state.run === current) {
+			state.run = null;
 		}
 	}
 }
 
 todo.addEventListener("click", () => {
-	if (!run && !recording) {
+	if (!state.run && !state.recording) {
 		void makeList();
 	}
 });
@@ -328,14 +126,12 @@ async function record(button, limit = MAX_RECORDING_MS) {
 	return new Blob(chunks, { type: recorder.mimeType });
 }
 
-let recording = false;
-
 /** Sends what the listener says to `path` and hands the answer to `onAnswer`. */
 async function listen(button, path, onAnswer) {
-	if (recording || run) {
+	if (state.recording || state.run) {
 		return;
 	}
-	recording = true;
+	state.recording = true;
 	setInputs(false);
 	button.disabled = false;
 	play.disabled = true;
@@ -345,13 +141,13 @@ async function listen(button, path, onAnswer) {
 		button.disabled = true;
 		show("tuning", "One moment", "Play");
 		const answer = await (await call(path, audio)).json();
-		recording = false;
+		state.recording = false;
 		await onAnswer(answer);
 	} catch (error) {
 		const blocked = error.name === "NotAllowedError" || error.name === "NotFoundError";
 		show("problem", blocked ? "Tara needs the microphone for this" : error.message, "Play");
 	} finally {
-		recording = false;
+		state.recording = false;
 		setInputs(true);
 		play.disabled = false;
 	}
@@ -391,7 +187,7 @@ async function shrink(file) {
 async function readPhoto(file) {
 	setInputs(false);
 	play.disabled = true;
-	byId("asked").textContent = "";
+	clearRequest();
 	show("tuning", "Reading your photo", "Play");
 	try {
 		const image = await shrink(file).catch(() => {
@@ -412,7 +208,7 @@ showTara.addEventListener("click", () => photo.click());
 photo.addEventListener("change", () => {
 	const [file] = photo.files;
 	photo.value = ""; // So the same photo can be chosen again.
-	if (file && !run && !recording) {
+	if (file && !state.run && !state.recording) {
 		void readPhoto(file);
 	}
 });
@@ -449,12 +245,12 @@ async function toWav(recorded) {
 }
 
 function chooseVoice(wav) {
-	myVoice = wav;
+	state.myVoice = wav;
 	voice.textContent = wav ? "Back to Tara’s voice" : "Hear it in my voice";
 }
 
 voice.addEventListener("click", () => {
-	if (myVoice) {
+	if (state.myVoice) {
 		chooseVoice(null);
 		return;
 	}
@@ -468,7 +264,7 @@ voiceConsent.addEventListener("change", () => {
 });
 // Closing the box while it records would leave the microphone on.
 voiceBox.addEventListener("cancel", (event) => {
-	if (recording) {
+	if (state.recording) {
 		event.preventDefault();
 	}
 });
@@ -476,7 +272,7 @@ byId("voice-close").addEventListener("click", () => voiceBox.close());
 
 async function recordVoice() {
 	const note = byId("voice-status");
-	recording = true;
+	state.recording = true;
 	byId("voice-close").disabled = true;
 	voiceConsent.disabled = true;
 	note.textContent = "Recording. Read the lines aloud, then press Done.";
@@ -495,13 +291,13 @@ async function recordVoice() {
 				? "Tara needs the microphone for this."
 				: "That recording did not work. Try again.";
 	} finally {
-		recording = false;
+		state.recording = false;
 		byId("voice-close").disabled = false;
 		voiceConsent.disabled = false;
 	}
 }
 voiceRecord.addEventListener("click", () => {
-	if (!recording) {
+	if (!state.recording) {
 		void recordVoice();
 	}
 });
@@ -522,7 +318,7 @@ function addSpoken(role, content) {
 /** A live conversation with Tara's voice agent, until either side hangs up. */
 async function talkLive() {
 	const current = new AbortController();
-	run = current;
+	state.run = current;
 	const { signal } = current;
 	const hungUp = new Promise((resolve) => {
 		signal.addEventListener("abort", resolve, { once: true });
@@ -530,7 +326,7 @@ async function talkLive() {
 	show("tuning", "Calling Tara", "Cancel");
 	script.replaceChildren();
 	byId("empty").hidden = true;
-	byId("asked").textContent = "";
+	clearRequest();
 	setInputs(false);
 	let agent = null;
 	let answered = false;
@@ -582,20 +378,17 @@ async function talkLive() {
 		clearTimeout(timer);
 		current.abort();
 		await agent?.stop().catch(() => {}); // Also turns the microphone off.
-		talking = false;
+		state.talking = false;
 		setInputs(true);
-		if (run === current) {
-			run = null;
+		if (state.run === current) {
+			state.run = null;
 		}
 	}
 }
 
-/** True during a live talk, when the big button hangs up instead of pausing. */
-let talking = false;
-
 talk.addEventListener("click", () => {
-	if (!run && !recording) {
-		talking = true;
+	if (!state.run && !state.recording) {
+		state.talking = true;
 		void talkLive();
 	}
 });
@@ -605,30 +398,7 @@ async function findAgent() {
 	const { ready, ...ids } = await response.json();
 	if (ready) {
 		agentIds = ids;
-		talk.hidden = false;
+		byId("talk-row").hidden = false;
 	}
 }
 findAgent().catch(() => {}); // Without an answer the button just stays hidden.
-
-play.addEventListener("click", () => {
-	if (!run) {
-		byId("asked").textContent = "";
-		return start();
-	}
-	if (talking || radio.dataset.state === "tuning") {
-		return run.abort();
-	}
-	if (player.paused) {
-		show("air", "On air", "Pause");
-		return player.play();
-	}
-	player.pause();
-	return show("paused", "Paused", "Resume");
-});
-
-byId("hear").addEventListener("click", () => {
-	radio.scrollIntoView({ block: "center" });
-	if (!run && !recording && !play.disabled) {
-		play.click();
-	}
-});

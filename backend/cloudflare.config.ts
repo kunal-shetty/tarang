@@ -19,6 +19,8 @@ export default defineConfig(({ mode }) => ({
 		name: "tarang",
 		compatibilityDate: "2026-12-17",
 		entrypoint,
+		// Someone who opens a wrong address gets the site's 404.html. The API still answers in JSON.
+		assets: { notFoundHandling: "404-page" },
 		observability: {
 			enabled: true,
 			logs: { enabled: true },

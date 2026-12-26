@@ -19,6 +19,11 @@ const checks = {
 	"The website loads": async () => (await (await get("/")).text()).includes("Your day, on air"),
 	"The demo video is on the page": async () =>
 		(await (await get("/")).text()).includes("youtube-nocookie.com/embed/"),
+	"Every page opens": async () => {
+		const pages = ["studio", "how-it-works", "radio-days", "get-the-app", "about", "faq"];
+		const answers = await Promise.all([...pages, "privacy", "terms"].map((page) => get(`/${page}`)));
+		return answers.every(({ ok }) => ok);
+	},
 	"Talk to Tara is ready": async () => (await (await get("/talk")).json()).ready === true,
 	"Speech needs a signed line": async () =>
 		(await post("/speech", { text: "free speech", language: "hindi" })).status === 403,
