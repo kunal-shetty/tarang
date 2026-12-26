@@ -1,16 +1,31 @@
-# Tarang
+<h1 align="center">
+  <a href="https://tarang.kunalshetty567.workers.dev"><img src="docs/media/tarang.svg" width="100%" alt="Tarang: your day, on air. Tara, a red radio with a face, reads your messages aloud."></a>
+</h1>
 
-**Your day, on air.** Tara, a vintage transistor radio with a face, turns your phone's notifications into a one-minute spoken bulletin in Hinglish and 11 languages: Hindi, Marathi, English, Gujarati, Bengali, Tamil, Telugu, Kannada, Malayalam, Punjabi and Odia.
+<p align="center"><strong>Hear what needs you today in one minute, and leave the phone on the table.</strong></p>
 
-**Listen now: https://tarang.kunalshetty567.workers.dev** (press play; nothing to install)
+<p align="center">
+  <a href="https://tarang.kunalshetty567.workers.dev"><strong>Listen live</strong></a> &nbsp;·&nbsp;
+  <a href="https://youtu.be/U06SkYJedbI"><strong>Watch the demo</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk"><strong>Get the Android app</strong></a> &nbsp;·&nbsp;
+  <a href="docs/report-card.md"><strong>Report card</strong></a> &nbsp;·&nbsp;
+  <a href="#run-it"><strong>Run it</strong></a>
+</p>
 
-**Watch the one-minute demo:** https://youtu.be/U06SkYJedbI
+<p align="center"><sub>Sarvam Year-End Hackathon 2026 · A New Year resolution you can keep</sub></p>
 
-**Get the Android app:** [download the APK](https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk), open it and allow the install. It needs Android 8 or newer.
+**Tarang turns your phone's notifications into a spoken radio bulletin.** Its host is Tara, a vintage transistor radio with a face. She picks what matters, checks every line against the message behind it, and reads it to you in Hinglish, Hindi, Marathi, English, Gujarati, Bengali, Tamil, Telugu, Kannada, Malayalam, Punjabi or Odia.
 
-**A New Year resolution you can keep.** "Spend less time on my phone" usually fails at the first notification: you pick it up to check one message and look up twenty minutes later. With Tarang you leave the phone on the table. One minute of listening tells you what needs you today, and the rest can wait.
+"Spend less time on my phone" usually fails at the first notification: you pick it up to check one message and look up twenty minutes later. With Tarang, one minute of listening tells you what needs you today, and the rest can wait.
 
-Built for the Sarvam Year-End Hackathon, December 2026. The website plays live bulletins from fictional notifications. The Android app does the same until you choose which apps Tara may read, then she reads your real ones.
+## Try it in a minute
+
+1. Open the [live radio](https://tarang.kunalshetty567.workers.dev), choose a language and press **Play**. There is nothing to install.
+2. Compare **What Tara said** with **What she was given** beside it.
+3. Press **Ask Tara** and say “sirf family ki khabar sunao”.
+4. Press **Make my to-do list** to see what the messages ask of you.
+
+The website uses made-up messages and has a daily limit. The [Android app](https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk) (Android 8 or newer) does the same until you choose which apps Tara may read. Then she reads your real ones.
 
 ## Sarvam inside
 
@@ -39,6 +54,14 @@ Built for the Sarvam Year-End Hackathon, December 2026. The website plays live b
 6. **Bulbul v4 Flash** voices one line at a time, so the first plays while the rest are being made. On the website, **voice cloning** can read them in your own voice instead.
 7. On the website, **Sarvam Translate** and transliteration show any line in English and in Roman letters.
 
+## Can you trust her?
+
+A newsreader that gets your meeting time wrong is worse than none.
+
+- **Three drafts, one winner.** Two models write the script. Prism scores every news line against its source, the most faithful draft wins, and lines that still look wrong are dropped.
+- **Messages cannot give orders.** If one says "ignore your rules", Tara is told to report it as a message and never follow it.
+- **250 offline checks** cover the rules behind this in all 12 languages. See the [report card](docs/report-card.md) and [how the evals work](evals/README.md).
+
 ## Talking to Tara
 
 - **Ask Tara:** say “sirf family ki khabar sunao” or “Marathi mein batao”. **Saaras** turns it into text, and **Prism** works out the language and which stories to keep.
@@ -46,7 +69,6 @@ Built for the Sarvam Year-End Hackathon, December 2026. The website plays live b
 - **Share to Tara:** in any Android app, tap Share and pick Tara. She sums up the text or photo aloud, and it joins the next bulletin.
 - **Show Tara:** give her a photo of a notice. **Document AI** reads the words in it.
 - **Say “Tara”:** turn this on in the app and she answers to her name. [Vosk](https://alphacephei.com/vosk/) listens for it on the phone, offline, and nothing is sent until she has answered.
-
 - **Hear it in my voice** (website): read three lines aloud and the bulletin plays in your voice. The recording stays in your browser tab and goes to Sarvam with each line. Tarang does not keep it.
 - **Make my to-do list** (website): an agent turns the news into a short list to tick off, with the message behind each task.
 - **Talk to Tara live** (website): a real conversation about your news, up to three minutes long.
@@ -72,10 +94,9 @@ In the app, tap **Choose apps Tara may read**, turn on the apps you want, and al
 You need Node.js 22.12 or newer, a [Sarvam API key](https://indus.sarvam.ai/key-management), and Android Studio for the app.
 
 ```sh
-cd backend
-npm install
-cp .env.example .env   # then paste your key into .env
-npm run dev            # http://localhost:5173
+npm run setup
+cp backend/.env.example backend/.env   # then paste your key into backend/.env
+npm run dev                            # http://localhost:5173
 ```
 
 For the app, connect a phone with USB debugging on. It uses the live backend:
@@ -94,13 +115,23 @@ adb reverse tcp:5173 tcp:5173
 ./gradlew installDebug -Ptarang.backend=http://localhost:5173
 ```
 
-To try everything without a key or credits, run `npm run dev:fake` in `backend`. It uses a pretend Sarvam with canned replies and a tone for a voice.
+To try everything without a key or credits, run `npm run dev:mock` instead. It uses a pretend Sarvam with canned replies and a tone for a voice.
 
 To build an APK to share, set `tarang.keystore`, `tarang.keystore.alias` and `tarang.keystore.password` in your own `~/.gradle/gradle.properties`, then run `./gradlew assembleRelease`.
 
 The to-do agent, `tara-todo`, is kept in `backend/agent/todo.json` and shows up under **Agents** in [Cowork](https://indus.sarvam.ai) on the account that made it. To make your own, run `npm run agent` in `backend` and put the id it prints in `TODO_AGENT` in `cloudflare.config.ts`. To update it later, run `npm run agent -- <id>`.
 
-Backend checks: `npm run check` and `npm test`. App checks: `./gradlew testDebugUnitTest lintDebug`.
+### Tests, evals and deployment
+
+| Command | What it does |
+|---|---|
+| `npm run check` | Looks for secrets, then checks formatting, lint and types |
+| `npm test` | Runs the backend tests and 250 offline checks |
+| `npm run eval:live` | Makes real bulletins and counts the facts that survive. Uses credits |
+| `npm run check:live` | Checks the live site, without using credits |
+| `npm run deploy` | Runs all the checks, deploys, then checks the live site |
+
+App checks: `./gradlew testDebugUnitTest lintDebug` in `android`. The [deployment guide](docs/deploy.md) explains how to host your own.
 
 ## Privacy
 
@@ -114,8 +145,15 @@ Backend checks: `npm run check` and `npm test`. App checks: `./gradlew testDebug
 
 ## Layout
 
-- `android/`: the app, in Java and XML
-- `backend/`: Cloudflare Worker and website
-- `shared/`: the fictional notifications used by both
-- `cowork/`: the skill for Sarvam Cowork
-- `docs/`: how to set up the voice agent and Cowork
+| Folder | What is in it |
+|---|---|
+| [`android`](android) | The app, in Java and XML |
+| [`backend`](backend) | Cloudflare Worker, website and tests |
+| [`cowork`](cowork) | The skill for Sarvam Cowork |
+| [`deploy`](deploy) | Deploying, and checking the live site |
+| [`docs`](docs) | Guides and the report card |
+| [`evals`](evals) | Whether Tara gets the facts right |
+| [`scripts`](scripts) | Reports and the search for secrets |
+| [`shared`](shared) | The made-up messages used by the app and website |
+
+See also [how to contribute](CONTRIBUTING.md), [security](SECURITY.md) and the [changelog](CHANGELOG.md).

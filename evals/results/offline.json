@@ -1,0 +1,60 @@
+{
+	"passed": 250,
+	"total": 250,
+	"groups": [
+		{
+			"title": "A line in the right language is accepted",
+			"passed": 12,
+			"total": 12,
+			"failed": []
+		},
+		{
+			"title": "A line in another alphabet is refused",
+			"passed": 126,
+			"total": 126,
+			"failed": []
+		},
+		{
+			"title": "Indian-script messages are sent for translation, English ones are not",
+			"passed": 11,
+			"total": 11,
+			"failed": []
+		},
+		{
+			"title": "Every story keeps exactly one place in the script",
+			"passed": 30,
+			"total": 30,
+			"failed": []
+		},
+		{
+			"title": "A line Prism doubts never goes on air",
+			"passed": 30,
+			"total": 30,
+			"failed": []
+		},
+		{
+			"title": "Malformed stories are refused",
+			"passed": 9,
+			"total": 9,
+			"failed": []
+		},
+		{
+			"title": "A task from a message that does not exist is dropped",
+			"passed": 8,
+			"total": 8,
+			"failed": []
+		},
+		{
+			"title": "A signed line can be spoken, in every language",
+			"passed": 12,
+			"total": 12,
+			"failed": []
+		},
+		{
+			"title": "A changed line cannot be spoken, in any language",
+			"passed": 12,
+			"total": 12,
+			"failed": []
+		}
+	]
+}

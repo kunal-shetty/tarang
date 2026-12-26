@@ -27,22 +27,22 @@ export default defineConfig(({ mode }) => ({
 		},
 		env: {
 			SARVAM_API_KEY: bindings.secret(),
-			// `npm run dev:fake` points this at a pretend Sarvam that costs nothing.
+			// `npm run dev:mock` points this at a pretend Sarvam that costs nothing.
 			SARVAM_URL: bindings.text(
-				mode === "fake" ? "http://127.0.0.1:8799" : "https://api.sarvam.ai",
+				mode === "mock" ? "http://127.0.0.1:8799" : "https://api.sarvam.ai",
 			),
-			AGENT_ORG: bindings.text(mode === "fake" ? "fake" : AGENT.org),
-			AGENT_WORKSPACE: bindings.text(mode === "fake" ? "fake" : AGENT.workspace),
-			AGENT_APP: bindings.text(mode === "fake" ? "fake" : AGENT.app),
+			AGENT_ORG: bindings.text(mode === "mock" ? "mock" : AGENT.org),
+			AGENT_WORKSPACE: bindings.text(mode === "mock" ? "mock" : AGENT.workspace),
+			AGENT_APP: bindings.text(mode === "mock" ? "mock" : AGENT.app),
 			AGENT_URL: bindings.text(
-				mode === "fake" ? "http://127.0.0.1:8799" : "https://apps.sarvam.ai/api/app-runtime",
+				mode === "mock" ? "http://127.0.0.1:8799" : "https://apps.sarvam.ai/api/app-runtime",
 			),
-			TODO_AGENT: bindings.text(mode === "fake" ? "fake" : TODO_AGENT),
+			TODO_AGENT: bindings.text(mode === "mock" ? "mock" : TODO_AGENT),
 			MANAGED_AGENTS_URL: bindings.text(
-				mode === "fake" ? "http://127.0.0.1:8799" : "https://chat.sarvamclaw.sarvam.ai",
+				mode === "mock" ? "http://127.0.0.1:8799" : "https://chat.sarvamclaw.sarvam.ai",
 			),
 			// Voice agents have a key of their own. It is only needed once there is an agent.
-			SARVAM_AGENT_KEY: AGENT.app && mode !== "fake" ? bindings.secret() : bindings.text("not-set"),
+			SARVAM_AGENT_KEY: AGENT.app && mode !== "mock" ? bindings.secret() : bindings.text("not-set"),
 			REQUEST_LIMIT: bindings.rateLimit({
 				namespace: "7301",
 				simple: { limit: 40, period: 60 },

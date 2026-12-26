@@ -1,0 +1,25 @@
+{
+	"name": "tarang",
+	"private": true,
+	"type": "module",
+	"description": "Your day, on air: a radio host that reads your notifications as a one-minute bulletin.",
+	"homepage": "https://tarang.kunalshetty567.workers.dev",
+	"repository": "github:kunal-shetty/tarang",
+	"scripts": {
+		"setup": "npm --prefix backend install",
+		"dev": "npm --prefix backend run dev",
+		"dev:mock": "npm --prefix backend run dev:mock",
+		"check": "npm run check:secrets && npm --prefix backend run check",
+		"check:secrets": "node scripts/check-secrets.mjs",
+		"check:live": "node deploy/check-live.mjs",
+		"test": "npm --prefix backend test && npm run eval",
+		"eval": "node --no-warnings --import ./evals/register.mjs evals/offline.mjs",
+		"eval:mock": "node scripts/eval-mock.mjs",
+		"eval:live": "node --no-warnings --env-file=backend/.env --import ./evals/register.mjs evals/bulletins.mjs",
+		"report": "node scripts/report.mjs",
+		"deploy": "bash deploy/deploy.sh"
+	},
+	"engines": {
+		"node": ">=22.14"
+	}
+}

@@ -1,0 +1,28 @@
+# Working on Tarang
+
+## Set up
+
+```sh
+npm run setup
+cp backend/.env.example backend/.env
+npm run dev:mock   # a pretend Sarvam: no key, no credits
+```
+
+The [README](README.md#run-it) covers the Android app and using a real key.
+
+## Before you push
+
+```sh
+npm run check      # secrets, formatting, lint and types
+npm test           # backend tests and the offline eval
+```
+
+For the app, run `./gradlew testDebugUnitTest lintDebug` in `android`. GitHub runs the backend checks and the app's tests on every push.
+
+## Rules
+
+- Every name and message in the repo is made up. Never add a real one.
+- Never log message text. Logs hold counts, timings and error codes.
+- Tests must not call Sarvam. Use `mockSarvam` in `backend/test/helpers.ts`.
+- If you change how a bulletin is written or checked, run one with `npm run eval:live -- --only hindi:evening` and read it.
+- Start commit messages with `feat:`, `fix:`, `docs:`, `test:` or `chore:`.

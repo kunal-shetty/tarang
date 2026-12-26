@@ -4,7 +4,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "cf dev",
-		"dev:fake": "node test/fake-sarvam.mjs",
+		"dev:mock": "node test/mock-sarvam.mjs",
 		"build": "cf build",
 		"agent": "node --env-file=.env agent/deploy.mjs",
 		"deploy": "cf deploy",

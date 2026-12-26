@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="386" viewBox="0 0 1200 386" role="img" aria-labelledby="name about">
+  <title id="name">Tarang: your day, on air</title>
+  <desc id="about">Messages from Aai, Priya and Rahul travel into Tara, a red radio with a smiling face, who reads them out as a bulletin.</desc>
+  <defs>
+    <pattern id="rays" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0V28" stroke="#f3b84e" stroke-width="12" opacity=".35"/>
+    </pattern>
+    <clipPath id="card"><rect width="1200" height="386" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1200" height="386" fill="#ffd27a"/>
+    <path d="M610 0H1200V386H500Q660 200 610 0Z" fill="url(#rays)"/>
+  </g>
+
+  <g font-family="Georgia,'Times New Roman',serif" font-weight="700">
+    <text x="54" y="205" font-size="108" fill="#c8452d" textLength="392" lengthAdjust="spacingAndGlyphs">Tarang</text>
+    <text x="58" y="264" font-size="42" fill="#2b1d14">Your day, on air.</text>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#2b1d14">
+    <rect x="56" y="52" width="306" height="42" rx="21"/>
+    <circle cx="80" cy="73" r="7" fill="#ff6a4d"/>
+    <text x="98" y="80" font-size="18" font-weight="700" fill="#fff7e6" textLength="244">HINGLISH + 11 LANGUAGES</text>
+    <text x="58" y="308" font-size="22">Your notifications as a one-minute</text>
+    <text x="58" y="337" font-size="22">radio bulletin. Leave the phone alone.</text>
+  </g>
+
+  <!-- Tara, drawn as in the app and on the website. -->
+  <g transform="translate(499 26) rotate(-5 160 160) scale(3.05)" stroke="#2b1d14">
+    <rect x="16" y="34" width="80" height="60" rx="8" fill="#b98224" stroke="none" opacity=".55"/>
+    <path fill="none" stroke-width="5" d="M36 30V18H72V30"/>
+    <rect x="14" y="30" width="80" height="60" rx="8" fill="#c8452d" stroke-width="3"/>
+    <rect x="22" y="37" width="64" height="11" fill="#fff0c9" stroke-width="2"/>
+    <path d="M28 39v4m6-4v3m6-3v4m6-4v3m6-3v4m6-4v3m6-3v4m6-4v3m6-3v4" stroke-width="1"/>
+    <rect x="62" y="38" width="2.4" height="9" fill="#c8452d" stroke="none"/>
+    <rect x="22" y="53" width="64" height="30" fill="#fff7e6" stroke-width="2"/>
+    <g fill="#2b1d14" stroke="none"><circle cx="39" cy="63" r="5"/><circle cx="69" cy="63" r="5"/></g>
+    <g fill="#fff7e6" stroke="none"><circle cx="40.6" cy="61.4" r="1.5"/><circle cx="70.6" cy="61.4" r="1.5"/></g>
+    <path d="M45 72H63A9 8 0 0 1 45 72Z" fill="#8f2c1b" stroke="none"/>
+  </g>
+  <g fill="none" stroke="#c8452d" stroke-width="7" stroke-linecap="round">
+    <path d="M517 150q-16 28-8 58"/><path d="M497 136q-24 42-12 88"/>
+  </g>
+
+  <!-- The news on its way in. Every message is made up. -->
+  <g fill="none" stroke="#2b1d14" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 11">
+    <path d="M872 82Q836 86 816 116"/><path d="M856 196H812"/><path d="M872 308Q838 300 818 268"/>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif" fill="#2b1d14">
+    <g transform="rotate(2 1010 82)">
+      <rect x="884" y="42" width="272" height="88" rx="16" fill="#b98224" opacity=".5"/>
+      <rect x="878" y="36" width="272" height="88" rx="16" fill="#fff7e6" stroke="#2b1d14" stroke-width="3"/>
+      <circle cx="914" cy="80" r="20" fill="#2f7d5b"/><text x="914" y="87" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+      <text x="946" y="72" font-size="18" font-weight="700">Aai</text>
+      <text x="946" y="98" font-size="18">दूध आणि कोथिंबीर आण</text>
+    </g>
+    <g transform="rotate(-2 1000 194)">
+      <rect x="870" y="154" width="294" height="88" rx="16" fill="#b98224" opacity=".5"/>
+      <rect x="864" y="148" width="294" height="88" rx="16" fill="#fff7e6" stroke="#2b1d14" stroke-width="3"/>
+      <circle cx="900" cy="192" r="20" fill="#c8452d"/><text x="900" y="199" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">P</text>
+      <text x="932" y="184" font-size="18" font-weight="700">Priya</text>
+      <text x="932" y="210" font-size="18">Review moved to 4:30 PM</text>
+    </g>
+    <g transform="rotate(2 1010 306)">
+      <rect x="884" y="266" width="272" height="88" rx="16" fill="#b98224" opacity=".5"/>
+      <rect x="878" y="260" width="272" height="88" rx="16" fill="#fff7e6" stroke="#2b1d14" stroke-width="3"/>
+      <circle cx="914" cy="304" r="20" fill="#33548f"/><text x="914" y="311" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">R</text>
+      <text x="946" y="296" font-size="18" font-weight="700">Rahul</text>
+      <text x="946" y="322" font-size="18">Match shaam 6 baje!</text>
+    </g>
+  </g>
+</svg>

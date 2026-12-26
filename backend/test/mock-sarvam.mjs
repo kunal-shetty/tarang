@@ -1,5 +1,5 @@
 /* Runs the backend against a pretend Sarvam, so the app and website can be tried without
-   spending credits: npm run dev:fake. Replies are canned; they say nothing about quality. */
+   spending credits: npm run dev:mock. Replies are canned; they say nothing about quality. */
 import { spawn } from "node:child_process";
 import { createServer } from "node:http";
 
@@ -33,7 +33,7 @@ function answer(id, question, state) {
 		return { type: "score", score: 2 };
 	}
 	if (question.type === "choice") {
-		return { type: "choice", choice: "none" };
+		return { type: "choice", choice: question.criteria.right ? "right" : "none" };
 	}
 	const story = state.stories?.find((item) => `keep_${item.id}` === id);
 	return { type: "noul", noul: story && story.category !== "chat" ? 0.1 : 0.9 };
@@ -61,9 +61,9 @@ const replies = {
 	"/transliterate": ({ input }) => ({ transliterated_text: input }),
 	"/text-lid": () => ({ language_code: null }),
 	"/speech-to-text": () => ({ transcript: "सिर्फ family की खबर सुनाओ" }),
-	"/doc-ai/v1/job/parse": () => ({ job_id: "fake", status: "pending" }),
-	"/doc-ai/v1/job/fake/status": () => ({ status: "completed" }),
-	"/doc-ai/v1/job/fake/results": () => ({
+	"/doc-ai/v1/job/parse": () => ({ job_id: "mock", status: "pending" }),
+	"/doc-ai/v1/job/mock/status": () => ({ status: "completed" }),
+	"/doc-ai/v1/job/mock/results": () => ({
 		documents: [
 			{
 				pages: [
@@ -73,14 +73,14 @@ const replies = {
 		],
 	}),
 	// Nothing answers this link, so a pretend call ends with "Tara cannot take calls".
-	"/orgs/fake/workspaces/fake/apps/fake/url?interaction_type=call": () => ({
+	"/orgs/mock/workspaces/mock/apps/mock/url?interaction_type=call": () => ({
 		url: "ws://127.0.0.1:8799/talk",
-		reference_id: "fake",
+		reference_id: "mock",
 	}),
-	"/v1/conversations": () => ({ id: "fake" }),
-	"/v1/responses": () => ({ responseId: "fake" }),
-	"/v1/conversations/fake/responses/fake/status": () => ({ status: "completed" }),
-	"/v1/conversations/fake/responses/fake": () => ({
+	"/v1/conversations": () => ({ id: "mock" }),
+	"/v1/responses": () => ({ responseId: "mock" }),
+	"/v1/conversations/mock/responses/mock/status": () => ({ status: "completed" }),
+	"/v1/conversations/mock/responses/mock": () => ({
 		structuredOutput: {
 			tasks: [
 				{ story_id: "s1", task: "नकली काम: Rahul को ball के बारे में बताइए", when: "शाम 6 बजे" },
@@ -88,7 +88,7 @@ const replies = {
 			],
 		},
 	}),
-	"/v1/conversations/fake": () => ({}), // Deleting the session.
+	"/v1/conversations/mock": () => ({}), // Deleting the session.
 	"/v2/dictate": () => ({ text: "शाम को बिजली का bill भरना है।", language_code: "hi-IN" }),
 };
 
@@ -98,7 +98,7 @@ async function respond(request, response) {
 		chunks.push(chunk);
 	}
 	const body = Buffer.concat(chunks);
-	process.stdout.write(`[fake sarvam] ${request.url} ${body.length} bytes\n`);
+	process.stdout.write(`[mock sarvam] ${request.url} ${body.length} bytes\n`);
 	if (request.url === "/text-to-speech/stream" || request.url === "/voices/clone/stream") {
 		response.end(tone());
 		return;
@@ -113,9 +113,14 @@ async function respond(request, response) {
 	response.end(JSON.stringify(reply(isJson ? JSON.parse(body.toString()) : {})));
 }
 
+const serverOnly = process.argv.includes("--server-only");
+
 createServer((request, response) => {
 	void respond(request, response);
 }).listen(PORT, "127.0.0.1", () => {
-	const dev = spawn("npm run dev -- --mode fake", { shell: true, stdio: "inherit" });
+	if (serverOnly) {
+		return; // The evals bring their own client.
+	}
+	const dev = spawn("npm run dev -- --mode mock", { shell: true, stdio: "inherit" });
 	dev.on("exit", (code) => process.exit(code ?? 0));
 });
