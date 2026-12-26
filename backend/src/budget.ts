@@ -10,6 +10,8 @@ export const DAILY_LIMITS = {
 	clonedCharacters: 4000,
 	talks: 4,
 	todos: 10,
+	/** Calls from Cowork. Each one also counts as a bulletin or a to-do list. */
+	connector: 8,
 } as const;
 export type Spend = keyof typeof DAILY_LIMITS;
 

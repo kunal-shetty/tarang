@@ -60,7 +60,9 @@ for (const [value, label] of Object.entries(LANGUAGES)) {
 	chip.addEventListener("click", () => chooseLanguage(value));
 	byId("languages").append(chip);
 }
-chooseLanguage(language.value);
+// Links from Cowork open the radio in a language.
+const asked = new URLSearchParams(location.search).get("language") ?? "";
+chooseLanguage(Object.hasOwn(LANGUAGES, asked) ? asked : language.value);
 language.addEventListener("change", () => chooseLanguage(language.value));
 
 /** Keeps the dial on the radio and the buttons further down in step. */

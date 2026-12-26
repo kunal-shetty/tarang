@@ -403,3 +403,7 @@ dialog output {
 [hidden] {
 	display: none !important;
 }
+
+code {
+	overflow-wrap: anywhere;
+}

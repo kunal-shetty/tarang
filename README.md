@@ -27,6 +27,7 @@ Built for the Sarvam Year-End Hackathon, December 2026. The website plays live b
 | Content Studio voice cloning | Reads the bulletin in your own voice | [`voice.ts`](backend/src/voice.ts) |
 | Voice Agents | "Talk to Tara live", a spoken conversation about your news ([how the agent is set up](docs/voice-agent.md)) | [`talk.ts`](backend/src/talk.ts) |
 | Cowork (Managed Agents) | "Make my to-do list": `tara-todo`, our agent in Cowork, runs on 105B and finds what the news asks you to do, and Prism checks each task | [`agents.ts`](backend/src/agents.ts), [`todo.json`](backend/agent/todo.json) |
+| Cowork (connector) | Gives any Cowork agent Tara's bulletin and to-do list, so your mail and calendar can become a morning bulletin on a schedule ([setup guide](docs/cowork.md)) | [`connector.ts`](backend/src/connector.ts), [`SKILL.md`](cowork/SKILL.md) |
 
 ## How a bulletin is made
 
@@ -49,6 +50,10 @@ Built for the Sarvam Year-End Hackathon, December 2026. The website plays live b
 - **Hear it in my voice** (website): read three lines aloud and the bulletin plays in your voice. The recording stays in your browser tab and goes to Sarvam with each line. Tarang does not keep it.
 - **Make my to-do list** (website): an agent turns the news into a short list to tick off, with the message behind each task.
 - **Talk to Tara live** (website): a real conversation about your news, up to three minutes long.
+
+## In Sarvam Cowork
+
+Tarang is also a connector for Cowork. Paste `https://tarang.kunalshetty567.workers.dev/mcp` under **Connectors → Add Custom MCP**, choose **No sign-in**, and an agent there can ask Tara for a bulletin or a to-do list. Add the skill and a daily schedule, and she is ready every morning. [The guide](docs/cowork.md) has every step.
 
 ## On the home screen
 
@@ -104,6 +109,7 @@ Backend checks: `npm run check` and `npm test`. App checks: `./gradlew testDebug
 - The Sarvam key stays on the backend and is never in the app.
 - Sarvam processes the text, photos and recordings to make the bulletin, under its own terms.
 - Speech is made only for lines the backend wrote and signed. Rate limits and a daily cap protect the credits.
+- Messages sent through the Cowork connector are handled the same way, but the phone's filter does not run on them.
 - All names and messages in this repo are fictional.
 
 ## Layout
@@ -111,4 +117,5 @@ Backend checks: `npm run check` and `npm test`. App checks: `./gradlew testDebug
 - `android/`: the app, in Java and XML
 - `backend/`: Cloudflare Worker and website
 - `shared/`: the fictional notifications used by both
-- `docs/`: how to set up the voice agent
+- `cowork/`: the skill for Sarvam Cowork
+- `docs/`: how to set up the voice agent and Cowork

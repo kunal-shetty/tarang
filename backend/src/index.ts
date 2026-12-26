@@ -1,6 +1,7 @@
 import { env } from "cloudflare:workers";
 import { addMeanings, MAX_TEXT_CHARS, parseStories, rankStories, writeScript } from "./bulletin.ts";
 import type { Spend } from "./budget.ts";
+import { connect } from "./connector.ts";
 import { ApiError } from "./errors.ts";
 import { isRecord } from "./guards.ts";
 import { isLanguage, LANGUAGES } from "./languages.ts";
@@ -106,6 +107,16 @@ async function todo(request: Request, ctx: ExecutionContext): Promise<Response> 
 	return Response.json({ tasks });
 }
 
+/** Tarang's connector for Sarvam Cowork. */
+async function mcp(request: Request, ctx: ExecutionContext): Promise<Response> {
+	return connect(request, {
+		charge: (kind, amount) => charge(ctx, kind, amount),
+		afterwards: (work) => {
+			ctx.waitUntil(work);
+		},
+	});
+}
+
 /** Streams one signed line as MP3. */
 async function speech(request: Request, ctx: ExecutionContext): Promise<Response> {
 	const line = await verifyLine(env.SARVAM_API_KEY, await readJson(request));
@@ -196,6 +207,7 @@ const ROUTES: Record<string, (request: Request, ctx: ExecutionContext) => Promis
 	"/tell": tell,
 	"/read": read,
 	"/todo": todo,
+	"/mcp": mcp,
 };
 
 /** The path the voice agent SDK asks for. */
