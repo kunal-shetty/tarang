@@ -17,13 +17,8 @@ const rpc = async (method, params) =>
 const checks = {
 	"The backend is up": async () => (await (await get("/health")).json()).ok === true,
 	"The website loads": async () => (await (await get("/")).text()).includes("Your day, on air"),
-	"The demo video loads": async () => {
-		const { ok, headers } = await fetch(`${base}/demo.mp4`, {
-			method: "HEAD",
-			signal: AbortSignal.timeout(15_000),
-		});
-		return ok && headers.get("content-type") === "video/mp4";
-	},
+	"The demo video is on the page": async () =>
+		(await (await get("/")).text()).includes("youtube-nocookie.com/embed/"),
 	"Talk to Tara is ready": async () => (await (await get("/talk")).json()).ready === true,
 	"Speech needs a signed line": async () =>
 		(await post("/speech", { text: "free speech", language: "hindi" })).status === 403,
