@@ -4,13 +4,14 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:gravity="center_vertical"
-    android:minHeight="44dp"
+    android:minHeight="42dp"
     android:orientation="horizontal"
-    android:paddingVertical="4dp">
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="6dp">
     <ImageView
         android:id="@+id/task_box"
-        android:layout_width="26dp"
-        android:layout_height="26dp"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
         android:contentDescription="@string/todo_not_done"
         android:src="@drawable/ic_box" />
     <TextView
@@ -20,8 +21,9 @@
         android:layout_marginStart="10dp"
         android:layout_weight="1"
         android:ellipsize="end"
-        android:fontFamily="@font/text"
+        android:fontFamily="sans-serif"
+        android:includeFontPadding="false"
         android:maxLines="2"
         android:textColor="@color/ink"
-        android:textSize="15sp" />
+        android:textSize="14sp" />
 </LinearLayout>

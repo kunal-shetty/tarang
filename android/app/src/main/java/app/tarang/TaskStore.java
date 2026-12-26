@@ -55,15 +55,14 @@ final class TaskStore {
         }
     }
 
-    /** What is left to do comes first, newest first. */
+    /** Newest first. A ticked task keeps its place, so the next tap lands on the right one. */
     List<Task> list(long now) {
         if (tasks.removeIf(task -> now - task.time() >= KEEP_MS
                 || task.isDone() && now - task.doneAt() >= KEEP_DONE_MS)) {
             save();
         }
         List<Task> list = new ArrayList<>(tasks);
-        list.sort(Comparator.comparing(Task::isDone)
-                .thenComparing(Comparator.comparingLong(Task::time).reversed()));
+        list.sort(Comparator.comparingLong(Task::time).reversed());
         return list;
     }
 

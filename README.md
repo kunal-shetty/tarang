@@ -87,8 +87,8 @@ Tarang is also a connector for Cowork. Paste `https://tarang.kunalshetty567.work
 Add the Tarang widget, five cells wide and three high, or stretch it for a longer list.
 
 - **Play** puts Tara on air without opening the app. While she reads, the widget shows the line she is on, with buttons to go back, skip and stop.
-- **To do** is a list you can tick off right there. Tap the arrow and `tara-todo`, our agent in Cowork, finds what your new messages ask of you. Each message is sent only once, unless it changes.
-- **Talk** is one button for both asking and telling. Say “sirf family ki khabar sunao” to hear news, or a reminder to add it to the list.
+- **To do** is a list you can tick off right there. Tap **Update** and `tara-todo`, our agent in Cowork, finds what your new messages ask of you. Each message is sent only once, unless it changes.
+- **Talk to Tara** is one button for both asking and telling. Say “sirf family ki khabar sunao” to hear news, or a reminder to add it to the list.
 
 Make the widget one row high for just the news count and Play. The bulletin keeps playing with the screen off, and its notification can pause or stop it.
 

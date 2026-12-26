@@ -54,14 +54,16 @@
 
     <!-- The widget -->
     <string name="widget_description">Hear your news with one tap, talk to Tara and tick off your to-do list.</string>
-    <string name="widget_talk">Talk</string>
+    <string name="widget_talk">Talk to Tara</string>
+    <string name="widget_ready">Tap Play to hear your day</string>
     <string name="widget_talk_label">Talk to Tara: ask for news or tell her a reminder</string>
     <string name="todo">To do</string>
     <string name="todo_left">To do: %1$d left</string>
     <string name="todo_all_done">All done!</string>
     <string name="todo_making">Reading your messages…</string>
     <string name="todo_nothing_new">No new messages to read</string>
-    <string name="todo_empty">Tap the arrow and Tara will find what your messages ask you to do. Or tap Talk and tell her a reminder.</string>
+    <string name="todo_empty">Tap Update and Tara will find what your messages ask of you, or tell her a reminder.</string>
+    <string name="todo_update">Update</string>
     <string name="todo_make">Update the to-do list</string>
     <string name="todo_when">%1$s (%2$s)</string>
     <string name="todo_done">Done</string>

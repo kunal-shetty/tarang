@@ -53,7 +53,14 @@ public class TaskStoreTest {
         store.toggle(task("chat", "Call Aai").id(), NOW);
         add(story("chat", "2"), task("chat", "Bring eggs"));
         List<Task> list = store.list(NOW);
-        assertEquals(List.of("Bring eggs", "Call Aai"), list.stream().map(Task::text).toList());
+        assertEquals(List.of("Call Aai", "Bring eggs"), list.stream().map(Task::text).toList());
+    }
+
+    @Test
+    public void aTickedTaskKeepsItsPlace() {
+        add(story("chat", "1"), task("chat", "Bring milk"), task("chat", "Call Aai"));
+        store.toggle(task("chat", "Bring milk").id(), NOW);
+        assertEquals("Bring milk", store.list(NOW).get(0).text());
     }
 
     @Test

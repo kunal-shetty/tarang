@@ -21,7 +21,7 @@ public final class TaraWidget extends AppWidgetProvider {
     private static final String MAKE_LIST = "app.tarang.MAKE_LIST";
     /** Lower than this, in dp, there is room for one row only. */
     private static final int TWO_ROWS = 120;
-    /** From here on, there is room for a big Tara. */
+    /** From here on, there is room for the bar of buttons. */
     private static final int THREE_ROWS = 240;
 
     @Override
@@ -65,8 +65,9 @@ public final class TaraWidget extends AppWidgetProvider {
             }
             RemoteViews views = full(context, radio, tasks);
             boolean tall = height == 0 || height >= THREE_ROWS;
-            views.setViewVisibility(R.id.widget_tara, tall ? View.VISIBLE : View.GONE);
-            views.setViewVisibility(R.id.widget_tara_small, tall ? View.GONE : View.VISIBLE);
+            boolean playing = radio.isPlaying();
+            views.setViewVisibility(R.id.widget_talk, tall && !playing ? View.VISIBLE : View.GONE);
+            views.setViewVisibility(R.id.widget_playing, tall && playing ? View.VISIBLE : View.GONE);
             manager.updateAppWidget(id, views);
         }
         if (changed) manager.notifyAppWidgetViewDataChanged(ids, R.id.widget_tasks);
@@ -89,10 +90,9 @@ public final class TaraWidget extends AppWidgetProvider {
         views.setTextViewText(R.id.widget_status, radio.state() == Radio.State.WAITING
                 ? new Listener(context).greeting(context).replace('\n', ' ')
                 : radio.status());
-        int line = radio.currentLine();
-        boolean reading = line >= 0 && line < radio.lines().size();
-        views.setTextViewText(R.id.widget_line, reading ? radio.lines().get(line) : "");
-        views.setViewVisibility(R.id.widget_line, reading ? View.VISIBLE : View.GONE);
+        String line = line(context, radio);
+        views.setTextViewText(R.id.widget_line, line);
+        views.setViewVisibility(R.id.widget_line, line.isEmpty() ? View.GONE : View.VISIBLE);
 
         int icon = switch (radio.state()) {
             case LISTENING, TUNING -> R.drawable.ic_stop;
@@ -103,8 +103,6 @@ public final class TaraWidget extends AppWidgetProvider {
         views.setTextViewCompoundDrawablesRelative(R.id.widget_play, icon, 0, 0, 0);
         views.setOnClickPendingIntent(R.id.widget_play, PlaybackService.press(context));
 
-        views.setViewVisibility(R.id.widget_idle, radio.isPlaying() ? View.GONE : View.VISIBLE);
-        views.setViewVisibility(R.id.widget_playing, radio.isPlaying() ? View.VISIBLE : View.GONE);
         views.setOnClickPendingIntent(R.id.widget_previous, PlaybackService.previous(context));
         views.setOnClickPendingIntent(R.id.widget_next, PlaybackService.next(context));
         views.setOnClickPendingIntent(R.id.widget_stop, PlaybackService.stop(context));
@@ -113,7 +111,6 @@ public final class TaraWidget extends AppWidgetProvider {
                 context, 0, intent(context, MAKE_LIST), PendingIntent.FLAG_IMMUTABLE));
 
         views.setTextViewText(R.id.widget_todo, heading(context, tasks));
-        views.setTextViewText(R.id.widget_empty, context.getString(R.string.todo_empty));
         views.setEmptyView(R.id.widget_tasks, R.id.widget_empty);
         views.setRemoteAdapter(R.id.widget_tasks, new Intent(context, TaskRows.class));
         // Each row adds its own task to this, which Android allows only if it is mutable.
@@ -121,6 +118,15 @@ public final class TaraWidget extends AppWidgetProvider {
         views.setPendingIntentTemplate(R.id.widget_tasks, PendingIntent.getBroadcast(
                 context, 0, intent(context, TOGGLE), PendingIntent.FLAG_UPDATE_CURRENT | mutable));
         return views;
+    }
+
+    /** The line she is reading, or what Play is for. */
+    private static String line(Context context, Radio radio) {
+        if (radio.state() == Radio.State.WAITING) {
+            return context.getString(radio.stories().isEmpty() ? R.string.no_news : R.string.widget_ready);
+        }
+        int line = radio.currentLine();
+        return line >= 0 && line < radio.lines().size() ? radio.lines().get(line) : "";
     }
 
     private static Intent intent(Context context, String action) {
