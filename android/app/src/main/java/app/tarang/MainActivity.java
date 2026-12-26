@@ -1,6 +1,9 @@
 package app.tarang;
 
 import android.Manifest;
+import android.app.Dialog;
+import android.app.PendingIntent;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -25,6 +28,14 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 /** Holds the tabs, and is where things shared from other apps arrive. */
 public final class MainActivity extends AppCompatActivity {
 
+    // The widget's buttons that need the screen.
+    static final String ASK = "app.tarang.ASK";
+    static final String TELL = "app.tarang.TELL";
+    static final String PHOTO = "app.tarang.PHOTO";
+    static final String NEWS = "app.tarang.NEWS";
+    static final String LANGUAGE = "app.tarang.LANGUAGE";
+    private static final String FROM_WIDGET = "app.tarang.FromWidget";
+
     private Radio radio;
     private final Runnable onRadioChanged = this::drawStrip;
     private final ActivityResultLauncher<String[]> askPermission = registerForActivityResult(
@@ -43,6 +54,7 @@ public final class MainActivity extends AppCompatActivity {
     /** What to do once Android's question has been answered. */
     private Runnable afterPermission;
     private BottomNavigationView tabs;
+    private Dialog languages;
 
     @Override
     protected void onCreate(Bundle saved) {
@@ -105,11 +117,36 @@ public final class MainActivity extends AppCompatActivity {
         this.<Button>findViewById(R.id.strip_button).setText(radio.button());
     }
 
-    /** "Share to Tara": text or a photo from any app. */
+    static PendingIntent fromWidget(Context context, String action) {
+        Intent intent = new Intent(action).setClassName(context, FROM_WIDGET);
+        return PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE);
+    }
+
+    private void onWidget(String action) {
+        // Left open from last time, it would hide her.
+        if (languages != null) languages.dismiss();
+        tabs.setSelectedItemId(NEWS.equals(action) ? R.id.tab_news : R.id.tab_radio);
+        switch (action) {
+            case ASK -> talk(false);
+            case TELL -> talk(true);
+            case PHOTO -> showPhoto();
+            case LANGUAGE -> pickLanguage();
+            default -> {}
+        }
+    }
+
+    /** What the widget asked for, or "Share to Tara": text or a photo from any app. */
     private void receive(Intent intent) {
         // Reopening from the recent apps list delivers the old share again.
         boolean old = (intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0;
-        if (old || !Intent.ACTION_SEND.equals(intent.getAction())) return;
+        if (old) return;
+        ComponentName door = intent.getComponent();
+        if (door != null && FROM_WIDGET.equals(door.getClassName()) && intent.getAction() != null) {
+            // Android gives the microphone only to a screen that is already open.
+            tabs.post(() -> onWidget(intent.getAction()));
+            return;
+        }
+        if (!Intent.ACTION_SEND.equals(intent.getAction())) return;
         tabs.setSelectedItemId(R.id.tab_radio);
         String type = intent.getType();
         if (type != null && type.startsWith("image/")) {
@@ -143,7 +180,7 @@ public final class MainActivity extends AppCompatActivity {
     }
 
     void pickLanguage() {
-        Picker.open(this, R.string.language_ask, Radio.LANGUAGE_NAMES, 3, radio.language(), index -> {
+        languages = Picker.open(this, R.string.language_ask, Radio.LANGUAGE_NAMES, 3, radio.language(), index -> {
             radio.setLanguage(index);
             radio.refresh();
         });

@@ -36,6 +36,11 @@
                 <data android:mimeType="image/*" />
             </intent-filter>
         </activity>
+        <!-- The widget's way in. Other apps cannot use it, so they cannot start a recording. -->
+        <activity-alias
+            android:name=".FromWidget"
+            android:exported="false"
+            android:targetActivity=".MainActivity" />
         <activity
             android:name=".WelcomeActivity"
             android:exported="false"

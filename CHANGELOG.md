@@ -6,6 +6,7 @@
 - A welcome in the app sets your name, language, daily bulletin time and apps
 - Tara blinks, tunes and talks in the app, and the line she is reading lights up
 - A daily reminder when your bulletin is ready
+- A bigger widget, five cells by two, with the newest message, the line being read and buttons for everything Tara does
 - Redesigned the website as an old Indian radio paper, with a studio, radio days, app guide, questions, about, privacy and terms
 - A book of radio memories turns its pages, and Tara blinks, looks around and hops
 - Tara left her box: she travels down the page with the scroll wheel, strolls about and can be picked up

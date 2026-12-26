@@ -1,5 +1,6 @@
 package app.tarang;
 
+import android.app.Dialog;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
@@ -12,7 +13,8 @@ import java.util.function.IntConsumer;
 /** Choices, printed as boxes: in a drawer that slides up, or straight on a page. */
 final class Picker {
 
-    static void open(Context context, int title, String[] choices, int columns, int chosen, IntConsumer onChoice) {
+    static Dialog open(
+            Context context, int title, String[] choices, int columns, int chosen, IntConsumer onChoice) {
         BottomSheetDialog drawer = new BottomSheetDialog(context);
         drawer.setContentView(R.layout.picker);
         drawer.<TextView>findViewById(R.id.picker_title).setText(title);
@@ -22,6 +24,7 @@ final class Picker {
         });
         drawer.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
         drawer.show();
+        return drawer;
     }
 
     static void fill(LinearLayout into, String[] choices, int columns, int chosen, IntConsumer onChoice) {

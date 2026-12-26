@@ -161,7 +161,7 @@ final class Radio {
 
     /** Which of lines() she is reading now, or -1. */
     int currentLine() {
-        if (state != State.ON_AIR && state != State.PAUSED) return -1;
+        if (!isPlaying()) return -1;
         // What the listener asked for is printed above the bulletin, and has no sound.
         return lines.size() - player.getMediaItemCount() + player.getCurrentMediaItemIndex();
     }
@@ -225,6 +225,11 @@ final class Radio {
         return state == State.WAITING || state == State.FINISHED || state == State.PROBLEM;
     }
 
+    /** In the middle of a bulletin, even if it is paused. */
+    boolean isPlaying() {
+        return state == State.ON_AIR || state == State.PAUSED;
+    }
+
     int language() {
         return Math.max(0, Arrays.asList(LANGUAGES).indexOf(settings.getString("language", LANGUAGES[0])));
     }
@@ -245,6 +250,16 @@ final class Radio {
                 play("");
             }
         }
+    }
+
+    /** Skips to the next line, if it has been voiced yet. */
+    void next() {
+        if (isPlaying()) player.seekToNextMediaItem();
+    }
+
+    /** Starts this line again, or goes to the one before if it has only just begun. */
+    void previous() {
+        if (isPlaying()) player.seekToPrevious();
     }
 
     void cancel() {

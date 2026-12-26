@@ -51,7 +51,15 @@
     <string name="wake_failed">Tara could not listen for her name.</string>
     <string name="stop">Stop</string>
     <string name="playing_channel">Bulletin on air</string>
-    <string name="widget_description">See how much news is waiting and hear it with one tap.</string>
+
+    <!-- The widget -->
+    <string name="widget_description">See your latest news, hear it all with one tap, or ask Tara for something.</string>
+    <string name="widget_ask">Ask</string>
+    <string name="widget_tell">Tell</string>
+    <string name="widget_photo">Photo</string>
+    <string name="widget_language">Bulletin language: %1$s</string>
+    <string name="widget_story">%1$s, %2$s: %3$s</string>
+    <string name="widget_tuning">Writing your bulletin and checking every line.</string>
 
     <!-- Tabs -->
     <string name="tab_radio">Radio</string>

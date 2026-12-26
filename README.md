@@ -84,7 +84,7 @@ Tarang is also a connector for Cowork. Paste `https://tarang.kunalshetty567.work
 
 ## On the home screen
 
-Add the Tarang widget to see how much news is waiting and hear it with one tap, without opening the app. The bulletin keeps playing with the screen off, and its notification can pause or stop it.
+Add the Tarang widget, five cells wide and two high, to see how much news is waiting and the newest message. **Play** puts Tara on air without opening the app. While she reads, the widget shows the line she is on, with buttons to pause, go back, skip and stop. **Ask**, **Tell**, **Photo**, **News** and the language button open the app in the right place. Make the widget one row high for just the count and Play. The bulletin keeps playing with the screen off, and its notification can pause or stop it.
 
 ## Your own programme
 
