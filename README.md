@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://tarang.kunalshetty567.workers.dev"><strong>Listen live</strong></a> &nbsp;·&nbsp;
-  <a href="https://youtu.be/U06SkYJedbI"><strong>Watch the demo</strong></a> &nbsp;·&nbsp;
+  <a href="https://youtu.be/F3d_TYVnyCw"><strong>Watch the demo</strong></a> &nbsp;·&nbsp;
   <a href="https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk"><strong>Get the Android app</strong></a> &nbsp;·&nbsp;
   <a href="docs/report-card.md"><strong>Report card</strong></a> &nbsp;·&nbsp;
   <a href="#run-it"><strong>Run it</strong></a>
@@ -15,7 +15,7 @@
 <p align="center"><sub>Sarvam Year-End Hackathon 2026 · A New Year resolution you can keep</sub></p>
 
 <p align="center">
-  <a href="https://github.com/kunal-shetty/tarang/blob/main/backend/public/demo.mp4"><img src="docs/media/demo.webp" width="760" alt="Moments from the demo video: notifications rush past, dots gather into Tara's face, and she reads the news."></a>
+  <a href="https://youtu.be/F3d_TYVnyCw"><img src="docs/media/demo.webp" width="760" alt="Moments from the demo video: notifications rush past, dots gather into Tara's face, and she reads the news."></a>
   <br><sub>Click to watch the whole demo, 98 seconds with sound</sub>
 </p>
 
