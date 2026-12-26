@@ -37,7 +37,9 @@ final class ChosenApps {
         else apps.remove(app);
         settings.edit().putStringSet(KEY, apps).apply();
         // Switching an app off also forgets what it said.
-        if (!on) StoryStore.get(context).removeIf(story -> story.app().equals(app));
+        if (on) return;
+        TaskStore.get(context).removeIf(task -> task.app().equals(app));
+        StoryStore.get(context).removeIf(story -> story.app().equals(app));
     }
 
     boolean hasAccess() {

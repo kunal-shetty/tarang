@@ -83,6 +83,28 @@ describe("voice", () => {
 		});
 	});
 
+	it("takes a reminder in place of a request, only from an app that expects one", async () => {
+		mockSarvam({
+			"/speech-to-text": { transcript: "bijli ka bill bharna hai" },
+			"/v2/systemone": {
+				answers: {
+					understood: { type: "noul", noul: 0.1 },
+					kind: { type: "choice", choice: "reminder" },
+				},
+			},
+			"/v2/dictate": { text: "Bijli ka bill bharna hai." },
+		});
+		expect(await (await sendAudio("/ask?reminders=1")).json()).toEqual({
+			reminder: "Bijli ka bill bharna hai.",
+		});
+		const calls = mockSarvam({
+			"/speech-to-text": { transcript: "bijli ka bill bharna hai" },
+			"/v2/systemone": { answers: { understood: { type: "noul", noul: 0.1 } } },
+		});
+		expect((await sendAudio("/ask")).status).toBe(422);
+		expect(calls.map(({ path }) => path)).not.toContain("/v2/dictate");
+	});
+
 	it("refuses other files and long recordings before calling Sarvam", async () => {
 		const calls = mockSarvam({});
 		expect((await sendAudio("/tell", "video/mp4")).status).toBe(415);

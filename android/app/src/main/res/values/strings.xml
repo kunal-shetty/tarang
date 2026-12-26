@@ -53,13 +53,19 @@
     <string name="playing_channel">Bulletin on air</string>
 
     <!-- The widget -->
-    <string name="widget_description">See your latest news, hear it all with one tap, or ask Tara for something.</string>
-    <string name="widget_ask">Ask</string>
-    <string name="widget_tell">Tell</string>
-    <string name="widget_photo">Photo</string>
-    <string name="widget_language">Bulletin language: %1$s</string>
-    <string name="widget_story">%1$s, %2$s: %3$s</string>
-    <string name="widget_tuning">Writing your bulletin and checking every line.</string>
+    <string name="widget_description">Hear your news with one tap, talk to Tara and tick off your to-do list.</string>
+    <string name="widget_talk">Talk</string>
+    <string name="widget_talk_label">Talk to Tara: ask for news or tell her a reminder</string>
+    <string name="todo">To do</string>
+    <string name="todo_left">To do: %1$d left</string>
+    <string name="todo_all_done">All done!</string>
+    <string name="todo_making">Reading your messages…</string>
+    <string name="todo_nothing_new">No new messages to read</string>
+    <string name="todo_empty">Tap the arrow and Tara will find what your messages ask you to do. Or tap Talk and tell her a reminder.</string>
+    <string name="todo_make">Update the to-do list</string>
+    <string name="todo_when">%1$s (%2$s)</string>
+    <string name="todo_done">Done</string>
+    <string name="todo_not_done">Not done</string>
 
     <!-- Tabs -->
     <string name="tab_radio">Radio</string>

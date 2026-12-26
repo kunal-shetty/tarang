@@ -28,12 +28,6 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 /** Holds the tabs, and is where things shared from other apps arrive. */
 public final class MainActivity extends AppCompatActivity {
 
-    // The widget's buttons that need the screen.
-    static final String ASK = "app.tarang.ASK";
-    static final String TELL = "app.tarang.TELL";
-    static final String PHOTO = "app.tarang.PHOTO";
-    static final String NEWS = "app.tarang.NEWS";
-    static final String LANGUAGE = "app.tarang.LANGUAGE";
     private static final String FROM_WIDGET = "app.tarang.FromWidget";
 
     private Radio radio;
@@ -117,33 +111,28 @@ public final class MainActivity extends AppCompatActivity {
         this.<Button>findViewById(R.id.strip_button).setText(radio.button());
     }
 
-    static PendingIntent fromWidget(Context context, String action) {
-        Intent intent = new Intent(action).setClassName(context, FROM_WIDGET);
+    /** The widget's "Talk". Android gives the microphone only to a screen. */
+    static PendingIntent talkFromWidget(Context context) {
+        Intent intent = new Intent().setClassName(context, FROM_WIDGET);
         return PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE);
     }
 
-    private void onWidget(String action) {
+    private void talkNow() {
         // Left open from last time, it would hide her.
         if (languages != null) languages.dismiss();
-        tabs.setSelectedItemId(NEWS.equals(action) ? R.id.tab_news : R.id.tab_radio);
-        switch (action) {
-            case ASK -> talk(false);
-            case TELL -> talk(true);
-            case PHOTO -> showPhoto();
-            case LANGUAGE -> pickLanguage();
-            default -> {}
-        }
+        tabs.setSelectedItemId(R.id.tab_radio);
+        talk(false);
     }
 
-    /** What the widget asked for, or "Share to Tara": text or a photo from any app. */
+    /** "Talk" on the widget, or "Share to Tara": text or a photo from any app. */
     private void receive(Intent intent) {
         // Reopening from the recent apps list delivers the old share again.
         boolean old = (intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0;
         if (old) return;
         ComponentName door = intent.getComponent();
-        if (door != null && FROM_WIDGET.equals(door.getClassName()) && intent.getAction() != null) {
-            // Android gives the microphone only to a screen that is already open.
-            tabs.post(() -> onWidget(intent.getAction()));
+        if (door != null && FROM_WIDGET.equals(door.getClassName())) {
+            // The microphone needs a screen that is already open.
+            tabs.post(this::talkNow);
             return;
         }
         if (!Intent.ACTION_SEND.equals(intent.getAction())) return;

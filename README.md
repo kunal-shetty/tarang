@@ -75,7 +75,7 @@ A newsreader that gets your meeting time wrong is worse than none.
 - **Show Tara:** give her a photo of a notice. **Document AI** reads the words in it.
 - **Say “Tara”:** turn this on in the app and she answers to her name. [Vosk](https://alphacephei.com/vosk/) listens for it on the phone, offline, and nothing is sent until she has answered.
 - **Hear it in my voice** (website): read three lines aloud and the bulletin plays in your voice. The recording stays in your browser tab and goes to Sarvam with each line. Tarang does not keep it.
-- **Make my to-do list** (website): an agent turns the news into a short list to tick off, with the message behind each task.
+- **Make my to-do list** (website and widget): an agent turns the news into a short list to tick off, with the message behind each task.
 - **Talk to Tara live** (website): a real conversation about your news, up to three minutes long.
 
 ## In Sarvam Cowork
@@ -84,7 +84,13 @@ Tarang is also a connector for Cowork. Paste `https://tarang.kunalshetty567.work
 
 ## On the home screen
 
-Add the Tarang widget, five cells wide and two high, to see how much news is waiting and the newest message. **Play** puts Tara on air without opening the app. While she reads, the widget shows the line she is on, with buttons to pause, go back, skip and stop. **Ask**, **Tell**, **Photo**, **News** and the language button open the app in the right place. Make the widget one row high for just the count and Play. The bulletin keeps playing with the screen off, and its notification can pause or stop it.
+Add the Tarang widget, five cells wide and three high, or stretch it for a longer list.
+
+- **Play** puts Tara on air without opening the app. While she reads, the widget shows the line she is on, with buttons to go back, skip and stop.
+- **To do** is a list you can tick off right there. Tap the arrow and `tara-todo`, our agent in Cowork, finds what your new messages ask of you. Each message is sent only once, unless it changes.
+- **Talk** is one button for both asking and telling. Say “sirf family ki khabar sunao” to hear news, or a reminder to add it to the list.
+
+Make the widget one row high for just the news count and Play. The bulletin keeps playing with the screen off, and its notification can pause or stop it.
 
 ## Your own programme
 
@@ -96,7 +102,7 @@ Tara asks for this when you first open the app. You can also do it later: in the
 
 - Every app starts off. Banking, payment and password apps cannot be turned on.
 - The phone drops anything that looks like a one-time code, password, card, balance or payment before saving it. It also removes links, email addresses and phone numbers. When unsure, it drops the message. No filter is perfect, so leave sensitive apps off.
-- Many messages in one chat become one story. Stories more than a day old are deleted the next time Tarang runs, and an app's stories go as soon as you turn it off.
+- Many messages in one chat become one story. Stories more than a day old are deleted the next time Tarang runs, and an app's stories go as soon as you turn it off. Tasks on the widget's list go with them, an hour after you tick them off, or after a week.
 
 ## Run it
 

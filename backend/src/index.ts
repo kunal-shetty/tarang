@@ -163,7 +163,10 @@ async function caption(request: Request, ctx: ExecutionContext): Promise<Respons
 	return Response.json({ english, roman });
 }
 
-/** "Ask Tara": Saaras hears a spoken request and Prism works out what it means. */
+/**
+ * "Ask Tara": Saaras hears a spoken request and Prism works out what it means. With ?reminders=1,
+ * the listener may also say a reminder, which Dictate then tidies.
+ */
 async function ask(request: Request, ctx: ExecutionContext): Promise<Response> {
 	const recording = await readRecording(request);
 	await charge(ctx, "recordings", 1);
@@ -171,7 +174,13 @@ async function ask(request: Request, ctx: ExecutionContext): Promise<Response> {
 	if (!heard) {
 		throw new ApiError(422, "not_understood", "Tara did not catch that. Try asking again.");
 	}
-	return Response.json({ heard, ...(await understandRequest(env.SARVAM_API_KEY, heard)) });
+	const reminders = new URL(request.url).searchParams.has("reminders");
+	const { language, isReminder } = await understandRequest(env.SARVAM_API_KEY, heard, reminders);
+	if (isReminder) {
+		await charge(ctx, "recordings", 1);
+		return Response.json({ reminder: (await dictate(env.SARVAM_API_KEY, recording)) || heard });
+	}
+	return Response.json({ heard, language });
 }
 
 /** "Tell Tara": Dictate turns a spoken reminder into a story for the next bulletin. */

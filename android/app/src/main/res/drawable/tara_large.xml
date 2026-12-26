@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ic_tara without the empty edge that app icons need. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="116dp" android:height="106dp" android:viewportWidth="84" android:viewportHeight="77">
+    <group android:translateX="-12" android:translateY="-15">
+        <path android:strokeColor="#2B1D14" android:strokeWidth="5" android:pathData="M36,30 L36,18 L72,18 L72,30" />
+        <path android:fillColor="#C8452D" android:strokeColor="#2B1D14" android:strokeWidth="3" android:pathData="M22,30h64a8,8 0,0 1,8 8v44a8,8 0,0 1,-8 8h-64a8,8 0,0 1,-8 -8v-44a8,8 0,0 1,8 -8z" />
+        <path android:fillColor="#FFD27A" android:strokeColor="#2B1D14" android:strokeWidth="2" android:pathData="M22,37h64v11h-64z" />
+        <path android:fillColor="#C8452D" android:pathData="M42,37h2v11h-2z" />
+        <path android:fillColor="#FFF7E6" android:strokeColor="#2B1D14" android:strokeWidth="2" android:pathData="M22,53h64v30h-64z" />
+        <path android:fillColor="#2B1D14" android:pathData="M34,63a5,5 0,1 0,10 0a5,5 0,1 0,-10 0M64,63a5,5 0,1 0,10 0a5,5 0,1 0,-10 0" />
+        <path android:fillColor="#8F2C1B" android:pathData="M45,72h18a9,8 0,0 1,-18 0z" />
+    </group>
+</vector>

@@ -59,6 +59,14 @@ final class BulletinClient {
         }
     }
 
+    /** What the stories ask the listener to do. This can take most of a minute. */
+    JSONArray todo(String language, JSONArray stories) throws IOException, JSONException {
+        JSONObject body = new JSONObject().put("language", language).put("stories", stories);
+        try (Response response = post("/todo", body)) {
+            return new JSONObject(response.body().string()).getJSONArray("tasks");
+        }
+    }
+
     /** Sends a recording to /ask or /tell. */
     JSONObject listen(String path, File recording) throws IOException, JSONException {
         try (Response response = post(path, RequestBody.create(recording, AUDIO))) {

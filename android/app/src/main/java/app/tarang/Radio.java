@@ -85,6 +85,7 @@ final class Radio {
     private MediaPlayer reply;
     private final List<Story> sample;
     private final StoryStore store;
+    private final TaskStore tasks;
     private final ChosenApps apps;
     private State state = State.WAITING;
     private String problem = "";
@@ -104,6 +105,7 @@ final class Radio {
         sample = loadSample();
         store = StoryStore.get(context);
         store.setListener(this::changed);
+        tasks = TaskStore.get(context);
         apps = new ChosenApps(context);
         player = new ExoPlayer.Builder(context).build();
         player.setAudioAttributes(
@@ -174,6 +176,14 @@ final class Radio {
             stories.add(sample.get(i));
         }
         return stories;
+    }
+
+    /** The to-do list. Tasks from the made-up sample go once there is real news. */
+    List<Task> tasks() {
+        if (!isSample()) {
+            for (Story story : sample) tasks.removeIf(task -> task.source().equals(story.id()));
+        }
+        return tasks.list(System.currentTimeMillis());
     }
 
     /** What she is doing, in words, for the screen, the widget and the notification. */
@@ -356,7 +366,8 @@ final class Radio {
             return;
         }
         show(State.TUNING);
-        String path = telling ? "/tell" : "/ask";
+        // A reminder only shows on the screen, so someone who is not looking has to use the screen for it.
+        String path = telling ? "/tell" : handsFree ? "/ask" : "/ask?reminders=1";
         inBackground(() -> {
             try {
                 JSONObject answer = client.listen(path, clip);
@@ -368,9 +379,9 @@ final class Radio {
     }
 
     private void onHeard(JSONObject answer) {
-        if (telling) {
-            String note = answer.optString("text");
-            addStory("note", context.getString(R.string.you), note);
+        if (telling || answer.has("reminder")) {
+            String note = answer.optString(telling ? "text" : "reminder");
+            tasks.addNote(addStory("note", context.getString(R.string.you), note));
             lines.add(context.getString(R.string.noted, note));
             show(State.WAITING);
             return;

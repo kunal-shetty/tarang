@@ -1,34 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Five cells wide and two high. widget_small is for one row. -->
+<!-- Five cells wide and three high, or two. widget_small is for one row. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_background"
     android:orientation="vertical"
-    android:padding="10dp">
+    android:padding="12dp">
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal">
         <LinearLayout
             android:id="@+id/widget_open"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="center_vertical"
             android:orientation="horizontal">
             <ImageView
-                android:layout_width="56dp"
-                android:layout_height="56dp"
+                android:id="@+id/widget_tara"
+                android:layout_width="116dp"
+                android:layout_height="106dp"
                 android:contentDescription="@string/tara"
-                android:src="@drawable/ic_tara" />
+                android:src="@drawable/tara_large" />
+            <ImageView
+                android:id="@+id/widget_tara_small"
+                android:layout_width="57dp"
+                android:layout_height="52dp"
+                android:contentDescription="@string/tara"
+                android:src="@drawable/tara_large"
+                android:visibility="gone" />
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="8dp"
+                android:layout_marginHorizontal="10dp"
                 android:layout_weight="1"
                 android:orientation="vertical">
                 <TextView
@@ -40,93 +47,118 @@
                     android:includeFontPadding="false"
                     android:maxLines="2"
                     android:textColor="@color/ink"
-                    android:textSize="18sp" />
+                    android:textSize="20sp" />
                 <TextView
-                    android:id="@+id/widget_detail"
+                    android:id="@+id/widget_line"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
                     android:ellipsize="end"
                     android:fontFamily="@font/text"
                     android:includeFontPadding="false"
-                    android:maxLines="2"
+                    android:maxLines="3"
                     android:textColor="@color/soft"
                     android:textSize="14sp" />
             </LinearLayout>
         </LinearLayout>
         <Button
-            android:id="@+id/widget_language"
-            style="@style/WidgetButton"
-            android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:layout_weight="0"
-            android:maxWidth="112dp"
-            android:paddingStart="10dp"
-            android:paddingEnd="13dp" />
-    </LinearLayout>
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_marginTop="6dp"
-        android:baselineAligned="false"
-        android:orientation="horizontal">
-        <Button
             android:id="@+id/widget_play"
             style="@style/WidgetButton"
-            android:layout_weight="1.4"
+            android:layout_height="48dp"
             android:background="@drawable/button_red"
-            android:drawableTop="@drawable/ic_play"
+            android:drawableStart="@drawable/ic_play"
             android:drawableTint="@android:color/white"
             android:text="@string/play"
-            android:textColor="@android:color/white" />
+            android:textColor="@android:color/white"
+            android:textSize="18sp" />
+    </LinearLayout>
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:layout_marginVertical="6dp"
+        android:background="@color/ink" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <TextView
+            android:id="@+id/widget_todo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/label"
+            android:includeFontPadding="false"
+            android:maxLines="2"
+            android:textColor="@color/ink"
+            android:textSize="17sp" />
         <LinearLayout
             android:id="@+id/widget_idle"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:layout_weight="3"
             android:orientation="horizontal">
             <Button
-                android:id="@+id/widget_ask"
+                android:id="@+id/widget_talk"
                 style="@style/WidgetButton"
-                android:drawableTop="@drawable/ic_mic"
-                android:text="@string/widget_ask" />
-            <Button
-                android:id="@+id/widget_tell"
+                android:contentDescription="@string/widget_talk_label"
+                android:drawableStart="@drawable/ic_mic"
+                android:text="@string/widget_talk" />
+            <ImageButton
+                android:id="@+id/widget_make"
                 style="@style/WidgetButton"
-                android:drawableTop="@drawable/ic_note"
-                android:text="@string/widget_tell" />
-            <Button
-                android:id="@+id/widget_photo"
-                style="@style/WidgetButton"
-                android:drawableTop="@drawable/ic_photo"
-                android:text="@string/widget_photo" />
+                android:layout_width="48dp"
+                android:contentDescription="@string/todo_make"
+                android:src="@drawable/ic_replay" />
         </LinearLayout>
         <LinearLayout
             android:id="@+id/widget_playing"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:layout_weight="3"
             android:orientation="horizontal"
             android:visibility="gone">
-            <Button
+            <ImageButton
                 android:id="@+id/widget_previous"
                 style="@style/WidgetButton"
-                android:drawableTop="@drawable/ic_previous"
-                android:text="@string/back" />
-            <Button
+                android:layout_width="48dp"
+                android:contentDescription="@string/back"
+                android:src="@drawable/ic_previous" />
+            <ImageButton
                 android:id="@+id/widget_next"
                 style="@style/WidgetButton"
-                android:drawableTop="@drawable/ic_next"
-                android:text="@string/next" />
-            <Button
+                android:layout_width="48dp"
+                android:contentDescription="@string/next"
+                android:src="@drawable/ic_next" />
+            <ImageButton
                 android:id="@+id/widget_stop"
                 style="@style/WidgetButton"
-                android:drawableTop="@drawable/ic_stop"
-                android:text="@string/stop" />
+                android:layout_width="48dp"
+                android:contentDescription="@string/stop"
+                android:src="@drawable/ic_stop" />
         </LinearLayout>
-        <Button
-            android:id="@+id/widget_news"
-            style="@style/WidgetButton"
-            android:drawableTop="@drawable/ic_news"
-            android:text="@string/tab_news" />
     </LinearLayout>
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="4dp"
+        android:layout_weight="1">
+        <ListView
+            android:id="@+id/widget_tasks"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="@color/rule"
+            android:dividerHeight="1dp" />
+        <TextView
+            android:id="@+id/widget_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/text"
+            android:includeFontPadding="false"
+            android:maxLines="3"
+            android:textColor="@color/soft"
+            android:textSize="15sp" />
+    </FrameLayout>
 </LinearLayout>

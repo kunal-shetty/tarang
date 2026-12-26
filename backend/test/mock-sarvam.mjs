@@ -33,6 +33,9 @@ function answer(id, question, state) {
 		return { type: "score", score: 2 };
 	}
 	if (question.type === "choice") {
+		if (question.criteria.reminder) {
+			return { type: "choice", choice: "news" };
+		}
 		return { type: "choice", choice: question.criteria.right ? "right" : "none" };
 	}
 	const story = state.stories?.find((item) => `keep_${item.id}` === id);
@@ -82,10 +85,12 @@ const replies = {
 	"/v1/conversations/mock/responses/mock/status": () => ({ status: "completed" }),
 	"/v1/conversations/mock/responses/mock": () => ({
 		structuredOutput: {
-			tasks: [
-				{ story_id: "s1", task: "नकली काम: Rahul को ball के बारे में बताइए", when: "शाम 6 बजे" },
-				{ story_id: "s2", task: "नकली काम: दूध और धनिया लाइए", when: null },
-			],
+			// The website calls its stories s1, s2 and the app n0, n1. The backend drops the others.
+			tasks: ["s1", "s2", "n0", "n1"].map((id, index) => ({
+				story_id: id,
+				task: index % 2 ? "नकली काम: दूध और धनिया लाइए" : "नकली काम: Rahul को ball के बारे में बताइए",
+				when: index % 2 ? null : "शाम 6 बजे",
+			})),
 		},
 	}),
 	"/v1/conversations/mock": () => ({}), // Deleting the session.

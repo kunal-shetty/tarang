@@ -2,6 +2,7 @@ import { ApiError } from "./errors.ts";
 import { isLanguage, LANGUAGES } from "./languages.ts";
 import type { Language } from "./languages.ts";
 import { decide } from "./sarvam.ts";
+import type { Question } from "./sarvam.ts";
 
 /** About ten seconds from a phone or browser is well under this. */
 const MAX_AUDIO_BYTES = 500 * 1024;
@@ -57,11 +58,24 @@ export async function readVoiceLine(request: Request): Promise<{ line: unknown; 
 	throw new ApiError(400, "bad_audio", "Tara cannot use this recording.");
 }
 
+const KIND: Question = {
+	type: "choice",
+	instructions:
+		"What does the listener want from a radio that reads out their phone notifications?",
+	criteria: {
+		news: "To hear a bulletin, certain kinds of news or people, or another language",
+		reminder:
+			"To note down something they have to do or remember, whether or not they say remind me",
+		neither: "Something else, or it is unclear",
+	},
+};
+
 /** Prism decides whether this is a request Tara can act on, and which language it asks for. */
 export async function understandRequest(
 	key: string,
 	heard: string,
-): Promise<{ language: Language | null }> {
+	reminders = false,
+): Promise<{ language: Language | null; isReminder: boolean }> {
 	const languages: Record<string, string> = { none: "Does not name a language" };
 	for (const [name, { style }] of Object.entries(LANGUAGES)) {
 		languages[name] = `Asks to hear the news in ${style}`;
@@ -81,12 +95,16 @@ export async function understandRequest(
 					"Which language does the listener ask to hear? The language they are speaking does not count.",
 				criteria: languages,
 			},
+			...(reminders && { kind: KIND }),
 		},
 	);
-	const { understood, language } = answers;
+	const { understood, language, kind } = answers;
+	if (kind?.type === "choice" && kind.choice === "reminder") {
+		return { language: null, isReminder: true };
+	}
 	if (understood?.type !== "noul" || understood.noul < 0.5) {
 		throw new ApiError(422, "not_understood", "Tara did not catch that. Try asking again.");
 	}
 	const choice = language?.type === "choice" ? language.choice : "none";
-	return { language: isLanguage(choice) ? choice : null };
+	return { language: isLanguage(choice) ? choice : null, isReminder: false };
 }
