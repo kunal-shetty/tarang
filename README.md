@@ -14,6 +14,11 @@
 
 <p align="center"><sub>Sarvam Year-End Hackathon 2026 · A New Year resolution you can keep</sub></p>
 
+<p align="center">
+  <a href="https://github.com/kunal-shetty/tarang/blob/main/backend/public/demo.mp4"><img src="docs/media/demo.webp" width="760" alt="Moments from the demo video: notifications rush past, dots gather into Tara's face, and she reads the news."></a>
+  <br><sub>Click to watch the whole demo, 98 seconds with sound</sub>
+</p>
+
 **Tarang turns your phone's notifications into a spoken radio bulletin.** Its host is Tara, a vintage transistor radio with a face. She picks what matters, checks every line against the message behind it, and reads it to you in Hinglish, Hindi, Marathi, English, Gujarati, Bengali, Tamil, Telugu, Kannada, Malayalam, Punjabi or Odia.
 
 "Spend less time on my phone" usually fails at the first notification: you pick it up to check one message and look up twenty minutes later. With Tarang, one minute of listening tells you what needs you today, and the rest can wait.
@@ -150,7 +155,6 @@ App checks: `./gradlew testDebugUnitTest lintDebug` in `android`. The [deploymen
 | [`android`](android) | The app, in Java and XML |
 | [`backend`](backend) | Cloudflare Worker, website and tests |
 | [`cowork`](cowork) | The skill for Sarvam Cowork |
-| [`demo`](demo) | Makes the demo video, frame by frame |
 | [`deploy`](deploy) | Deploying, and checking the live site |
 | [`docs`](docs) | Guides and the report card |
 | [`evals`](evals) | Whether Tara gets the facts right |
