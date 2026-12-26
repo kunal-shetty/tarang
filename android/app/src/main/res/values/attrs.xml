@@ -1,0 +1,6 @@
+<resources>
+    <declare-styleable name="TaraView">
+        <!-- Draws the website's sunbeams behind her. -->
+        <attr name="rays" format="boolean" />
+    </declare-styleable>
+</resources>

@@ -2,7 +2,10 @@ package app.tarang;
 
 import android.content.ComponentName;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
+import android.os.Build;
+import android.provider.Settings;
 import androidx.core.app.NotificationManagerCompat;
 import java.util.HashSet;
 import java.util.Set;
@@ -46,7 +49,14 @@ final class ChosenApps {
         return hasAccess() && !all().isEmpty();
     }
 
-    static ComponentName reader(Context context) {
-        return new ComponentName(context, NotificationReader.class);
+    /** Android's own page for letting Tara read notifications. */
+    static Intent accessSettings(Context context) {
+        if (Build.VERSION.SDK_INT >= 30) {
+            Intent own = new Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS).putExtra(
+                    Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME,
+                    new ComponentName(context, NotificationReader.class).flattenToString());
+            if (own.resolveActivity(context.getPackageManager()) != null) return own;
+        }
+        return new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS);
     }
 }

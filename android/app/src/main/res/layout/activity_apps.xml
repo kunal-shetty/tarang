@@ -3,6 +3,8 @@
     android:id="@+id/apps"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/paper"
+    android:background="@drawable/paper"
     android:clipToPadding="false"
-    android:divider="@null" />
+    android:divider="@null"
+    android:listSelector="@android:color/transparent"
+    android:scrollbarStyle="outsideOverlay" />

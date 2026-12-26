@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.appcompat.widget.AppCompatTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Print.Label"
+    android:background="@drawable/choice"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:minHeight="56dp"
+    android:maxLines="1"
+    android:paddingHorizontal="6dp"
+    android:paddingVertical="8dp"
+    app:autoSizeMaxTextSize="20sp"
+    app:autoSizeMinTextSize="14sp"
+    app:autoSizeTextType="uniform" />

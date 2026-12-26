@@ -41,6 +41,18 @@ final class Radio {
         "tamil", "telugu", "kannada", "malayalam", "punjabi", "odia"
     };
 
+    /** In the same order as LANGUAGES, like HELLOS. */
+    static final String[] LANGUAGE_NAMES = {
+        "Hinglish", "हिन्दी", "मराठी", "English", "ગુજરાતી", "বাংলা",
+        "தமிழ்", "తెలుగు", "ಕನ್ನಡ", "മലയാളം", "ਪੰਜਾਬੀ", "ଓଡ଼ିଆ"
+    };
+
+    static final String[] HELLOS = {
+        "Namaste! Main Tara hoon.", "नमस्ते! मैं तारा हूँ।", "नमस्कार! मी तारा.", "Hello! I’m Tara.",
+        "નમસ્તે! હું તારા છું.", "নমস্কার! আমি তারা।", "வணக்கம்! நான் தாரா.", "నమస్కారం! నేను తారా.",
+        "ನಮಸ್ಕಾರ! ನಾನು ತಾರಾ.", "നമസ്കാരം! ഞാൻ താര.", "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ ਤਾਰਾ ਹਾਂ।", "ନମସ୍କାର! ମୁଁ ତାରା।"
+    };
+
     private static final String TAG = "Tarang";
 
     private static final int LEVEL_CHECK_MS = 150;
@@ -71,7 +83,7 @@ final class Radio {
     private final ExoPlayer player;
     /** Short bundled clips, such as "Ji, boliye". */
     private MediaPlayer reply;
-    private final JSONArray sample;
+    private final List<Story> sample;
     private final StoryStore store;
     private final ChosenApps apps;
     private State state = State.WAITING;
@@ -115,6 +127,11 @@ final class Radio {
             }
 
             @Override
+            public void onMediaItemTransition(MediaItem line, int reason) {
+                changed();
+            }
+
+            @Override
             public void onPlaybackStateChanged(int playbackState) {
                 if (playbackState == Player.STATE_ENDED && allLinesReady) show(State.FINISHED);
             }
@@ -142,6 +159,23 @@ final class Radio {
         return lines;
     }
 
+    /** Which of lines() she is reading now, or -1. */
+    int currentLine() {
+        if (state != State.ON_AIR && state != State.PAUSED) return -1;
+        // What the listener asked for is printed above the bulletin, and has no sound.
+        return lines.size() - player.getMediaItemCount() + player.getCurrentMediaItemIndex();
+    }
+
+    /** What the next bulletin would be about, newest first. The made-up sample comes last. */
+    List<Story> stories() {
+        long now = System.currentTimeMillis();
+        List<Story> stories = store.recent(now);
+        for (int i = 0; isSample() && i < sample.size() && stories.size() < StoryStore.MAX_STORIES; i++) {
+            stories.add(sample.get(i));
+        }
+        return stories;
+    }
+
     /** What she is doing, in words, for the screen, the widget and the notification. */
     String status() {
         return switch (state) {
@@ -165,8 +199,9 @@ final class Radio {
         };
     }
 
-    private String waiting() {
-        int count = news().length();
+    /** How much news there is. */
+    String waiting() {
+        int count = stories().size();
         if (count == 0) return context.getString(R.string.no_news);
         return context.getResources().getQuantityString(
                 isSample() ? R.plurals.waiting_sample : R.plurals.waiting, count, count);
@@ -346,10 +381,7 @@ final class Radio {
             JSONArray news = new JSONArray();
             long now = System.currentTimeMillis();
             // Real ids hold app names, so the backend gets plain numbers instead.
-            for (Story story : store.recent(now)) news.put(story.toSend("n" + news.length(), now));
-            for (int i = 0; isSample() && i < sample.length() && news.length() < StoryStore.MAX_STORIES; i++) {
-                news.put(sample.get(i));
-            }
+            for (Story story : stories()) news.put(story.toSend("n" + news.length(), now));
             return news;
         } catch (JSONException e) {
             throw new IllegalStateException(e);
@@ -482,10 +514,19 @@ final class Radio {
         TaraWidget.update(context, this);
     }
 
-    private JSONArray loadSample() {
+    private List<Story> loadSample() {
         try (InputStream in = context.getAssets().open("sample-stories.json");
                 Scanner scanner = new Scanner(in, "UTF-8").useDelimiter("\\A")) {
-            return new JSONArray(scanner.next());
+            JSONArray saved = new JSONArray(scanner.next());
+            long now = System.currentTimeMillis();
+            List<Story> stories = new ArrayList<>();
+            for (int i = 0; i < saved.length(); i++) {
+                JSONObject story = saved.getJSONObject(i);
+                stories.add(new Story(
+                        story.getString("id"), "", story.getString("category"), story.getString("sender"),
+                        story.getString("text"), now - story.getLong("minutesAgo") * 60_000));
+            }
+            return stories;
         } catch (IOException | JSONException e) {
             throw new IllegalStateException("The bundled sample is broken", e);
         }

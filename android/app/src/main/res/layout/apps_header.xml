@@ -1,38 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="24dp">
+    style="@style/Page"
+    android:paddingBottom="12dp">
+    <ImageButton
+        android:id="@+id/back"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="-12dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/back"
+        android:src="@drawable/ic_back" />
     <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:accessibilityHeading="true"
-        android:fontFamily="serif"
-        android:text="@string/apps_title"
-        android:textColor="@color/ink"
-        android:textSize="28sp"
-        android:textStyle="bold" />
+        style="@style/Print.Title"
+        android:text="@string/apps_title" />
     <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:lineSpacingMultiplier="1.15"
+        style="@style/Print"
+        android:layout_marginTop="10dp"
         android:text="@string/apps_privacy"
-        android:textColor="@color/ink"
-        android:textSize="16sp" />
-    <TextView
-        android:id="@+id/access"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:textSize="17sp" />
+    <LinearLayout
+        style="@style/Card"
         android:layout_marginTop="16dp"
-        android:textColor="@color/ink"
-        android:textSize="16sp"
-        android:textStyle="bold" />
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/allow"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:minHeight="56dp" />
+        android:background="@drawable/card_dial">
+        <TextView
+            android:id="@+id/access"
+            style="@style/Print.Label" />
+        <TextView
+            android:id="@+id/restricted"
+            style="@style/Print.Soft"
+            android:layout_marginTop="6dp"
+            android:text="@string/restricted"
+            android:textColor="@color/ink" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/allow"
+            style="@style/Press"
+            android:layout_marginTop="12dp" />
+    </LinearLayout>
 </LinearLayout>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sits on a printed shadow, and presses into the paper. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <layer-list>
+            <item android:left="3dp" android:top="3dp">
+                <shape>
+                    <solid android:color="@color/dial" />
+                    <stroke android:width="2dp" android:color="@color/ink" />
+                    <corners android:radius="4dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item android:left="3dp" android:top="3dp">
+                <shape>
+                    <solid android:color="@color/ink" />
+                    <corners android:radius="4dp" />
+                </shape>
+            </item>
+            <item android:bottom="3dp" android:right="3dp">
+                <shape>
+                    <solid android:color="@color/dial" />
+                    <stroke android:width="2dp" android:color="@color/ink" />
+                    <corners android:radius="4dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

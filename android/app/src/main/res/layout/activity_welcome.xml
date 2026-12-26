@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/paper"
+    android:orientation="vertical">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp">
+        <ImageButton
+            android:id="@+id/back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_back" />
+        <!-- The needle moves along the dial, one station for each step. -->
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progress"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_weight="1"
+            app:indicatorColor="@color/body"
+            app:trackColor="@color/rule"
+            app:trackCornerRadius="0dp"
+            app:trackStopIndicatorSize="0dp"
+            app:trackThickness="6dp" />
+        <View
+            android:layout_width="48dp"
+            android:layout_height="1dp" />
+    </LinearLayout>
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+        <LinearLayout
+            android:id="@+id/step"
+            style="@style/Page"
+            android:paddingTop="0dp">
+            <app.tarang.TaraView
+                android:id="@+id/tara"
+                android:layout_width="match_parent"
+                android:layout_height="280dp"
+                android:importantForAccessibility="no"
+                app:rays="true" />
+            <TextView
+                android:id="@+id/title"
+                style="@style/Print.Title" />
+            <TextView
+                android:id="@+id/text"
+                style="@style/Print"
+                android:layout_marginTop="10dp" />
+            <EditText
+                android:id="@+id/name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/field"
+                android:fontFamily="@font/text"
+                android:imeOptions="actionDone|flagNoPersonalizedLearning"
+                android:importantForAutofill="no"
+                android:inputType="textPersonName|textCapWords"
+                android:maxLength="24"
+                android:minHeight="60dp"
+                android:paddingHorizontal="16dp"
+                android:textColor="@color/ink"
+                android:textColorHint="@color/soft"
+                android:textSize="22sp"
+                android:hint="@string/name_hint" />
+            <LinearLayout
+                android:id="@+id/choices"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp">
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/next"
+            style="@style/Press.Red"
+            android:minHeight="64dp"
+            android:textSize="24sp" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/skip"
+            style="@style/Press.Plain"
+            android:minHeight="48dp" />
+    </LinearLayout>
+</LinearLayout>

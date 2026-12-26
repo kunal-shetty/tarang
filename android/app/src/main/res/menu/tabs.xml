@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/tab_radio" android:icon="@drawable/ic_radio" android:title="@string/tab_radio" />
+    <item android:id="@+id/tab_news" android:icon="@drawable/ic_news" android:title="@string/tab_news" />
+    <item android:id="@+id/tab_studio" android:icon="@drawable/ic_mic" android:title="@string/tab_studio" />
+    <item android:id="@+id/tab_you" android:icon="@drawable/ic_person" android:title="@string/tab_you" />
+</menu>

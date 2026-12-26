@@ -1,6 +1,16 @@
 <resources>
+    <!-- The website's inks and paper. -->
     <color name="paper">#F6EAD2</color>
+    <color name="cream">#FFF7E6</color>
     <color name="ink">#2B1D14</color>
+    <color name="soft">#6B5136</color>
+    <color name="rule">#CDB78C</color>
     <color name="body">#C8452D</color>
+    <color name="red_ink">#A83621</color>
+    <color name="deep">#8F2C1B</color>
     <color name="dial">#FFD27A</color>
+    <color name="teal">#1D5F5B</color>
+    <color name="ray">#F3B84E</color>
+    <color name="ray_light">#FFD98F</color>
+    <color name="ripple">#332B1D14</color>
 </resources>

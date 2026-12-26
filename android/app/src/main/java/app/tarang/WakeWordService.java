@@ -64,6 +64,8 @@ public final class WakeWordService extends Service implements RecognitionListene
                 .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "tarang:answer");
         awake.setReferenceCounted(false);
         radio.addListener(onRadioChanged);
+        // Tells the screen that the switch is on.
+        radio.refresh();
         StorageService.unpack(this, "wake-model", "wake-model", this::onModelReady, this::onModelFailed);
     }
 

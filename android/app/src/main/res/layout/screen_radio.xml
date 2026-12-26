@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout style="@style/Page">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="true"
+            android:orientation="horizontal">
+            <TextView
+                style="@style/Print.Title"
+                android:layout_width="wrap_content"
+                android:accessibilityHeading="false"
+                android:fontFamily="@font/display_hindi"
+                android:importantForAccessibility="no"
+                android:text="@string/logo_hindi"
+                android:textColor="@color/body"
+                android:textSize="30sp" />
+            <TextView
+                style="@style/Print.Title"
+                android:layout_width="0dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="@string/app_name"
+                android:textSize="30sp" />
+            <TextView
+                android:id="@+id/date"
+                style="@style/Print.Label"
+                android:layout_width="wrap_content"
+                android:textSize="17sp" />
+        </LinearLayout>
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="7dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/masthead_rule" />
+        <TextView
+            android:id="@+id/greeting"
+            style="@style/Print.Title"
+            android:layout_marginTop="18dp"
+            android:shadowColor="@color/ray"
+            android:shadowDx="4"
+            android:shadowDy="4"
+            android:shadowRadius="0.1"
+            android:textSize="38sp" />
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="270dp"
+            android:clipChildren="false">
+            <app.tarang.TaraView
+                android:id="@+id/tara"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/tara"
+                app:rays="true" />
+            <TextView
+                android:id="@+id/slip1"
+                style="@style/Print.Soft"
+                android:layout_width="124dp"
+                android:layout_gravity="top|start"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/slip"
+                android:ellipsize="end"
+                android:importantForAccessibility="no"
+                android:maxLines="3"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="6dp"
+                android:rotation="-5"
+                android:textColor="@color/ink"
+                android:textSize="13sp" />
+            <TextView
+                android:id="@+id/slip2"
+                style="@style/Print.Soft"
+                android:layout_width="124dp"
+                android:layout_gravity="top|end"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/slip"
+                android:ellipsize="end"
+                android:importantForAccessibility="no"
+                android:maxLines="3"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="6dp"
+                android:rotation="4"
+                android:textColor="@color/ink"
+                android:textSize="13sp" />
+            <TextView
+                android:id="@+id/slip3"
+                style="@style/Print.Soft"
+                android:layout_width="124dp"
+                android:layout_gravity="bottom|end"
+                android:layout_marginEnd="6dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/slip"
+                android:ellipsize="end"
+                android:importantForAccessibility="no"
+                android:maxLines="3"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="6dp"
+                android:rotation="-4"
+                android:textColor="@color/ink"
+                android:textSize="13sp" />
+        </FrameLayout>
+        <LinearLayout style="@style/Card">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/status"
+                    style="@style/Print.Label"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:accessibilityLiveRegion="polite"
+                    android:lineSpacingMultiplier="0.8"
+                    android:textSize="22sp" />
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/language"
+                    style="@style/Press.Plain"
+                    android:layout_width="wrap_content"
+                    android:drawableEnd="@drawable/ic_down"
+                    android:drawablePadding="4dp"
+                    android:minHeight="48dp"
+                    android:paddingEnd="0dp"
+                    android:textColor="@color/ink" />
+            </LinearLayout>
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/play"
+                style="@style/Press.Red"
+                android:layout_marginTop="8dp"
+                android:minHeight="64dp"
+                android:textSize="25sp" />
+        </LinearLayout>
+        <TextView
+            android:id="@+id/sample_note"
+            style="@style/Print.Soft"
+            android:layout_marginTop="12dp"
+            android:text="@string/sample_note" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/ask"
+                style="@style/Press.Tile"
+                android:layout_width="0dp"
+                android:layout_marginEnd="12dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_mic" />
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/tell"
+                style="@style/Press.Tile.Teal"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:drawableStart="@drawable/ic_note"
+                android:drawableTint="@color/cream" />
+        </LinearLayout>
+        <TextView
+            style="@style/Print.Head"
+            android:text="@string/script_title" />
+        <TextView
+            android:id="@+id/script_empty"
+            style="@style/Print.Soft"
+            android:layout_marginTop="6dp"
+            android:text="@string/script_empty" />
+        <LinearLayout
+            android:id="@+id/script"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

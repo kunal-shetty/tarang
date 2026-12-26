@@ -86,9 +86,13 @@ Tarang is also a connector for Cowork. Paste `https://tarang.kunalshetty567.work
 
 Add the Tarang widget to see how much news is waiting and hear it with one tap, without opening the app. The bulletin keeps playing with the screen off, and its notification can pause or stop it.
 
+## Your own programme
+
+The first time you open the app, Tara asks what to call you, which language to speak and when to go on air. She then greets you by name and reminds you once a day that your bulletin is ready. Change any of it in the **You** tab. Your name and your daily time never leave the phone.
+
 ## Reading real notifications
 
-In the app, tap **Choose apps Tara may read**, turn on the apps you want, and allow notification access in Android's settings. If Android says the setting is restricted, open the app's info page, tap the three dots and choose **Allow restricted settings**.
+Tara asks for this when you first open the app. You can also do it later: in the **News** tab, tap **Choose apps Tara may read**, turn on the apps you want, and allow notification access in Android's settings. If Android says the setting is restricted, open the app's info page, tap the three dots and choose **Allow restricted settings**.
 
 - Every app starts off. Banking, payment and password apps cannot be turned on.
 - The phone drops anything that looks like a one-time code, password, card, balance or payment before saving it. It also removes links, email addresses and phone numbers. When unsure, it drops the message. No filter is perfect, so leave sensitive apps off.

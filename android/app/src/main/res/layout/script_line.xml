@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Print"
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="12dp"
+    android:textSize="19sp" />

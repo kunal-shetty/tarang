@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout style="@style/Page">
+        <TextView
+            style="@style/Print.Title"
+            android:layout_marginTop="12dp"
+            android:text="@string/studio_title" />
+        <TextView
+            style="@style/Print"
+            android:layout_marginTop="8dp"
+            android:text="@string/studio_lede" />
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="7dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/masthead_rule" />
+        <TextView
+            style="@style/Print.Head"
+            android:text="@string/talk_title" />
+        <include
+            android:id="@+id/ask"
+            layout="@layout/row" />
+        <include
+            android:id="@+id/tell"
+            layout="@layout/row" />
+        <include
+            android:id="@+id/wake"
+            layout="@layout/row" />
+        <TextView
+            style="@style/Print.Head"
+            android:text="@string/show_title" />
+        <include
+            android:id="@+id/photo"
+            layout="@layout/row" />
+        <include
+            android:id="@+id/share"
+            layout="@layout/row" />
+        <TextView
+            style="@style/Print.Soft"
+            android:layout_marginTop="20dp"
+            android:text="@string/studio_privacy" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

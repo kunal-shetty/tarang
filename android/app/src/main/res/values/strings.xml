@@ -1,8 +1,6 @@
 <resources>
     <string name="app_name">Tarang</string>
-    <string name="tagline">Your day, on air.</string>
     <string name="tara">Tara, the radio</string>
-    <string name="language">Language</string>
     <plurals name="waiting">
         <item quantity="one">%1$d story waiting</item>
         <item quantity="other">%1$d stories waiting</item>
@@ -40,7 +38,6 @@
     <string name="you">You</string>
     <string name="you_asked">You asked: %1$s</string>
     <string name="noted">Got it: %1$s</string>
-    <string name="voice_hint">Ask: “sirf family ki khabar sunao”. Tell: a reminder, and it joins the news. In any other app, tap Share and pick Tara to hear a message or photo summed up. Recordings, photos and shared text go to Sarvam and are not kept by Tarang.</string>
     <string name="show_photo">Show Tara a photo</string>
     <string name="share_to_tara">Share to Tara</string>
     <string name="only_link">Tara cannot open links yet. Share the text or a photo instead.</string>
@@ -55,4 +52,102 @@
     <string name="stop">Stop</string>
     <string name="playing_channel">Bulletin on air</string>
     <string name="widget_description">See how much news is waiting and hear it with one tap.</string>
+
+    <!-- Tabs -->
+    <string name="tab_radio">Radio</string>
+    <string name="tab_news">News</string>
+    <string name="tab_studio">Studio</string>
+    <string name="tab_you">You</string>
+
+    <!-- Radio -->
+    <string name="logo_hindi" translatable="false">तरंग</string>
+    <string name="morning">Good morning</string>
+    <string name="afternoon">Good afternoon</string>
+    <string name="evening">Good evening</string>
+    <string name="greeting">%1$s,\n%2$s.</string>
+    <string name="greeting_plain">%1$s.</string>
+    <string name="sample_note">These messages are made up. Choose your apps in the News tab to hear your own.</string>
+    <string name="script_title">What Tara said</string>
+    <string name="script_empty">Press Play. Her script is printed here, line by line, as she reads it.</string>
+
+    <!-- News -->
+    <string name="news_title">What she was given</string>
+    <string name="news_lede">The last day of messages from the apps you chose. They stay on this phone until you ask for a bulletin.</string>
+    <string name="news_sample">These messages are made up, so you can try her. Choose your apps to hear your own.</string>
+    <string name="now">now</string>
+    <string name="minutes_ago">%1$d min</string>
+    <string name="hours_ago">%1$d h</string>
+
+    <!-- Studio -->
+    <string name="studio_title">The studio</string>
+    <string name="studio_lede">Every knob Tara has.</string>
+    <string name="talk_title">Talk to her</string>
+    <string name="show_title">Give her a job</string>
+    <string name="ask_text">Say which news you want. Try “sirf family ki khabar sunao”.</string>
+    <string name="tell_text">Say a reminder. It joins the next bulletin.</string>
+    <string name="wake_row_text">Listens on this phone only, until you turn it off.</string>
+    <string name="photo_text">A notice, a circular, a bill on the fridge.</string>
+    <string name="share_text">In any app, tap Share and pick Tara. She sums up the message or photo aloud.</string>
+    <string name="studio_privacy">Recordings, photos and shared text go to Sarvam to be turned into text or speech. Tarang does not keep them.</string>
+
+    <!-- You -->
+    <string name="you_title">Your radio</string>
+    <string name="you_title_named">%1$s’s radio</string>
+    <string name="you_lede">Set it once, then leave the phone on the table.</string>
+    <string name="programme_title">Your programme</string>
+    <string name="phone_title">This phone</string>
+    <string name="about_title">About Tara</string>
+    <string name="name_row">What Tara calls you</string>
+    <string name="name_none">Not set</string>
+    <string name="language_row">Bulletin language</string>
+    <string name="reminder_row">Daily bulletin time</string>
+    <string name="access_row">Notification access</string>
+    <string name="access_row_on">On. Tara reads only the apps you chose.</string>
+    <string name="access_row_off">Off. Tara cannot read any messages yet.</string>
+    <string name="apps_none">None yet, so you hear made-up messages</string>
+    <plurals name="apps_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <string name="again_row">Meet Tara again</string>
+    <string name="again_text">Go through the welcome once more.</string>
+    <string name="you_privacy">Your name and your daily time stay on this phone.</string>
+    <string name="save">Save</string>
+
+    <!-- The daily bulletin time -->
+    <string-array name="reminder_times">
+        <item>No reminder</item>
+        <item>Morning, 8 AM</item>
+        <item>Lunch, 1 PM</item>
+        <item>Evening, 7 PM</item>
+        <item>Before bed, 10 PM</item>
+    </string-array>
+    <string name="reminder_channel">Daily bulletin</string>
+    <string name="reminder_title">Your minute of news is ready</string>
+    <string name="reminder_title_named">%1$s, your minute of news is ready</string>
+    <string name="needs_notifications">Allow notifications for Tarang in Android settings, or it cannot remind you.</string>
+
+    <!-- Welcome -->
+    <string name="back">Back</string>
+    <string name="next">Next</string>
+    <string name="skip">Skip</string>
+    <string name="later">Do this later</string>
+    <string name="welcome_start">Let’s begin</string>
+    <string name="welcome_title">I’m Tara. I read your phone, so you don’t have to.</string>
+    <string name="welcome_text">Hear what needs you today in one minute, and leave the phone on the table.</string>
+    <string name="name_ask">What should I call you?</string>
+    <string name="name_text">I’ll greet you by name. It stays on this phone.</string>
+    <string name="name_hint">Your name</string>
+    <string name="language_ask">Which language do we speak?</string>
+    <string name="language_ask_named">%1$s, which language do we speak?</string>
+    <string name="time_ask">When should I go on air?</string>
+    <string name="time_text">I’ll remind you once a day. One bulletin beats fifty peeks at the screen.</string>
+    <string name="apps_ask">What may I read?</string>
+    <string name="apps_text">Turn on the apps you check most. One-time codes, passwords and payments are dropped on the phone.</string>
+    <string name="apps_all">You can choose from all your apps later.</string>
+    <string name="access_ask">One last switch</string>
+    <string name="access_text">Android asks you to let Tara see notifications. She keeps only the apps you turned on.</string>
+    <string name="access_done">All set. I’ll collect your news from now on.</string>
+    <string name="restricted">If Android calls the setting restricted, open Tarang’s app info page, tap the three dots and choose Allow restricted settings.</string>
+    <string name="start_listening">Start listening</string>
 </resources>

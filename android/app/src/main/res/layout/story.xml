@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:background="@drawable/slip"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="12dp">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <TextView
+            android:id="@+id/story_sender"
+            style="@style/Print.Label"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/red_ink" />
+        <TextView
+            android:id="@+id/story_time"
+            style="@style/Print.Label"
+            android:layout_width="wrap_content"
+            android:layout_marginStart="12dp"
+            android:textColor="@color/soft"
+            android:textSize="17sp" />
+    </LinearLayout>
+    <TextView
+        android:id="@+id/story_text"
+        style="@style/Print"
+        android:ellipsize="end"
+        android:maxLines="6"
+        android:textSize="17sp" />
+</LinearLayout>

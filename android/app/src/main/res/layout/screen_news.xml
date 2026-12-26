@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout style="@style/Page">
+        <TextView
+            style="@style/Print.Title"
+            android:layout_marginTop="12dp"
+            android:text="@string/news_title" />
+        <TextView
+            android:id="@+id/lede"
+            style="@style/Print"
+            android:layout_marginTop="8dp"
+            android:text="@string/news_lede" />
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="7dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/masthead_rule" />
+        <LinearLayout
+            android:id="@+id/stories"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/choose_apps"
+            style="@style/Press"
+            android:layout_marginTop="24dp"
+            android:text="@string/choose_apps" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

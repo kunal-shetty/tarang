@@ -1,103 +1,77 @@
 package app.tarang;
 
 import android.Manifest;
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
-import android.widget.LinearLayout;
-import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
+import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.PickVisualMediaRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.IntentCompat;
-import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-import com.google.android.material.materialswitch.MaterialSwitch;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
-/** The radio on screen, and the place where things shared from other apps arrive. */
+/** Holds the tabs, and is where things shared from other apps arrive. */
 public final class MainActivity extends AppCompatActivity {
 
-    /** In the same order as Radio.LANGUAGES. */
-    private static final String[] LANGUAGE_NAMES = {
-        "Hinglish", "हिन्दी", "मराठी", "English", "ગુજરાતી", "বাংলা",
-        "தமிழ்", "తెలుగు", "ಕನ್ನಡ", "മലയാളം", "ਪੰਜਾਬੀ", "ଓଡ଼ିଆ"
-    };
-
     private Radio radio;
-    private final Runnable onRadioChanged = this::render;
+    private final Runnable onRadioChanged = this::drawStrip;
     private final ActivityResultLauncher<String[]> askPermission = registerForActivityResult(
             new ActivityResultContracts.RequestMultiplePermissions(), granted -> onPermissionAnswered());
     private final ActivityResultLauncher<PickVisualMediaRequest> pickPhoto = registerForActivityResult(
             new ActivityResultContracts.PickVisualMedia(), photo -> {
                 if (photo != null) radio.sharePhoto(photo);
             });
+    private final OnBackPressedCallback toRadio = new OnBackPressedCallback(false) {
+        @Override
+        public void handleOnBackPressed() {
+            tabs.setSelectedItemId(R.id.tab_radio);
+        }
+    };
 
+    /** What to do once Android's question has been answered. */
     private Runnable afterPermission;
-    private TextView status;
-    private Button play;
-    private Button ask;
-    private Button tell;
-    private Button showPhoto;
-    private MaterialSwitch wake;
-    private Spinner language;
-    private LinearLayout script;
+    private BottomNavigationView tabs;
 
     @Override
     protected void onCreate(Bundle saved) {
+        Edges.enable(this);
         super.onCreate(saved);
-        setContentView(R.layout.activity_main);
         radio = Radio.get(this);
-        status = findViewById(R.id.status);
-        play = findViewById(R.id.play);
-        ask = findViewById(R.id.ask);
-        tell = findViewById(R.id.tell);
-        showPhoto = findViewById(R.id.show_photo);
-        wake = findViewById(R.id.wake);
-        language = findViewById(R.id.language);
-        script = findViewById(R.id.script);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root), (view, insets) -> {
-            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
-            return insets;
+        boolean sharing = Intent.ACTION_SEND.equals(getIntent().getAction());
+        // Someone who shares a message wants to hear it now. The welcome can wait.
+        if (saved == null && !sharing && !new Listener(this).isWelcomed()) {
+            startActivity(new Intent(this, WelcomeActivity.class));
+            finish();
+            return;
+        }
+        setContentView(R.layout.activity_main);
+        Edges.pad(findViewById(R.id.root));
+        tabs = findViewById(R.id.tabs);
+        // The root has already made room for the system's own bar.
+        ViewCompat.setOnApplyWindowInsetsListener(tabs, (view, insets) -> insets);
+        tabs.setOnItemSelectedListener(item -> {
+            open(item.getItemId());
+            return true;
         });
-        language.setAdapter(new ArrayAdapter<>(
-                this, android.R.layout.simple_spinner_dropdown_item, LANGUAGE_NAMES));
-        language.setSelection(radio.language());
-        language.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                radio.setLanguage(position);
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {}
-        });
-        play.setOnClickListener(view -> {
-            // The service keeps a bulletin going after the screen is off.
-            if (radio.isIdle()) PlaybackService.play(this);
-            else radio.press();
-        });
-        ask.setOnClickListener(view -> withMicrophone(() -> radio.listen(false)));
-        tell.setOnClickListener(view -> withMicrophone(() -> radio.listen(true)));
-        showPhoto.setOnClickListener(view -> pickPhoto.launch(new PickVisualMediaRequest.Builder()
-                .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
-                .build()));
-        findViewById(R.id.choose_apps).setOnClickListener(
-                view -> startActivity(new Intent(this, AppsActivity.class)));
-        wake.setOnClickListener(view -> onWakeTapped());
-        radio.addListener(onRadioChanged);
-        render();
-        if (saved == null) receive(getIntent());
+        tabs.setOnItemReselectedListener(item -> {});
+        findViewById(R.id.strip_button).setOnClickListener(view -> play());
+        getOnBackPressedDispatcher().addCallback(this, toRadio);
+        if (saved == null) {
+            open(R.id.tab_radio);
+            receive(getIntent());
+        }
     }
 
     @Override
@@ -106,11 +80,37 @@ public final class MainActivity extends AppCompatActivity {
         receive(intent);
     }
 
+    private void open(int tab) {
+        Screen screen = tab == R.id.tab_news ? new NewsScreen()
+                : tab == R.id.tab_studio ? new StudioScreen()
+                : tab == R.id.tab_you ? new YouScreen()
+                : new RadioScreen();
+        getSupportFragmentManager().beginTransaction()
+                .setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out)
+                .replace(R.id.stage, screen)
+                .commit();
+        drawStrip(tab);
+    }
+
+    private void drawStrip() {
+        drawStrip(tabs.getSelectedItemId());
+    }
+
+    /** The front page shows what she is doing. On the other tabs, a strip above the bar does. */
+    private void drawStrip(int tab) {
+        toRadio.setEnabled(tab != R.id.tab_radio);
+        boolean quiet = radio.state() == Radio.State.WAITING || radio.state() == Radio.State.FINISHED;
+        findViewById(R.id.strip).setVisibility(quiet || tab == R.id.tab_radio ? View.GONE : View.VISIBLE);
+        this.<TextView>findViewById(R.id.strip_status).setText(radio.status());
+        this.<Button>findViewById(R.id.strip_button).setText(radio.button());
+    }
+
     /** "Share to Tara": text or a photo from any app. */
     private void receive(Intent intent) {
         // Reopening from the recent apps list delivers the old share again.
         boolean old = (intent.getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0;
         if (old || !Intent.ACTION_SEND.equals(intent.getAction())) return;
+        tabs.setSelectedItemId(R.id.tab_radio);
         String type = intent.getType();
         if (type != null && type.startsWith("image/")) {
             Uri photo = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri.class);
@@ -124,15 +124,74 @@ public final class MainActivity extends AppCompatActivity {
         radio.shareText(subject == null || body.contains(subject) ? body : subject + "\n" + body);
     }
 
+    // What the tabs ask for
+
+    void play() {
+        // The service keeps a bulletin going after the screen is off.
+        if (radio.isIdle()) PlaybackService.play(this);
+        else radio.press();
+    }
+
+    void talk(boolean telling) {
+        withMicrophone(() -> radio.listen(telling));
+    }
+
+    void showPhoto() {
+        pickPhoto.launch(new PickVisualMediaRequest.Builder()
+                .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                .build());
+    }
+
+    void pickLanguage() {
+        Picker.open(this, R.string.language_ask, Radio.LANGUAGE_NAMES, 3, radio.language(), index -> {
+            radio.setLanguage(index);
+            radio.refresh();
+        });
+    }
+
+    void setReminder(int index) {
+        new Listener(this).setReminder(index);
+        Reminder.schedule(this);
+        radio.refresh();
+        if (index == 0 || mayNotify(this)) return;
+        ask(() -> {
+            if (!mayNotify(this)) Toast.makeText(this, R.string.needs_notifications, Toast.LENGTH_LONG).show();
+        }, Manifest.permission.POST_NOTIFICATIONS);
+    }
+
+    void toggleWakeWord() {
+        if (WakeWordService.isRunning()) {
+            stopService(WakeWordService.intent(this));
+            return;
+        }
+        String[] notifications = Build.VERSION.SDK_INT >= 33
+                ? new String[] {Manifest.permission.POST_NOTIFICATIONS}
+                : new String[0];
+        withMicrophone(
+                () -> ContextCompat.startForegroundService(this, WakeWordService.intent(this)), notifications);
+    }
+
+    static boolean mayNotify(Context context) {
+        // Before Android 13 nobody asks, so a refusal can only be undone in the settings.
+        return Build.VERSION.SDK_INT < 33 || NotificationManagerCompat.from(context).areNotificationsEnabled();
+    }
+
     private void withMicrophone(Runnable action, String... alsoAsk) {
         if (hasMicrophone()) {
             action.run();
             return;
         }
-        afterPermission = action;
         String[] permissions = new String[alsoAsk.length + 1];
         permissions[0] = Manifest.permission.RECORD_AUDIO;
         System.arraycopy(alsoAsk, 0, permissions, 1, alsoAsk.length);
+        ask(() -> {
+            if (hasMicrophone()) action.run();
+            else Toast.makeText(this, R.string.needs_mic, Toast.LENGTH_LONG).show();
+        }, permissions);
+    }
+
+    private void ask(Runnable then, String... permissions) {
+        afterPermission = then;
         askPermission.launch(permissions);
     }
 
@@ -141,56 +200,17 @@ public final class MainActivity extends AppCompatActivity {
     }
 
     private void onPermissionAnswered() {
-        Runnable action = afterPermission;
+        Runnable then = afterPermission;
         afterPermission = null;
-        if (hasMicrophone() && action != null) {
-            action.run();
-            return;
-        }
-        render();
-        status.setText(R.string.needs_mic);
+        if (then != null) then.run();
     }
 
-    private void onWakeTapped() {
-        if (!wake.isChecked()) {
-            stopService(WakeWordService.intent(this));
-            return;
-        }
-        String[] notifications = Build.VERSION.SDK_INT >= 33
-                ? new String[] {Manifest.permission.POST_NOTIFICATIONS}
-                : new String[0];
-        withMicrophone(() -> {
-            ContextCompat.startForegroundService(this, WakeWordService.intent(this));
-            wake.setChecked(true);
-        }, notifications);
-    }
-
-    private void render() {
-        Radio.State state = radio.state();
-        boolean idle = radio.isIdle();
-        boolean listening = state == Radio.State.LISTENING;
-        boolean telling = radio.isTelling();
-        language.setEnabled(idle);
-        if (language.getSelectedItemPosition() != radio.language()) {
-            language.setSelection(radio.language());
-        }
-        ask.setEnabled(idle || (listening && !telling));
-        tell.setEnabled(idle || (listening && telling));
-        showPhoto.setEnabled(idle);
-        ask.setText(listening && !telling ? R.string.done : R.string.ask);
-        tell.setText(listening && telling ? R.string.done : R.string.tell);
-        wake.setChecked(WakeWordService.isRunning());
-        status.setText(radio.status());
-        play.setText(radio.button());
-        script.removeAllViews();
-        for (String line : radio.lines()) {
-            TextView view = new TextView(this);
-            view.setText(line);
-            view.setTextSize(18);
-            view.setTextColor(getColor(R.color.ink));
-            view.setPadding(0, 16, 0, 16);
-            script.addView(view);
-        }
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (tabs == null) return; // On the way to the welcome.
+        radio.addListener(onRadioChanged);
+        drawStrip();
     }
 
     @Override
@@ -203,15 +223,17 @@ public final class MainActivity extends AppCompatActivity {
     @Override
     protected void onStop() {
         super.onStop();
+        radio.removeListener(onRadioChanged);
         // A tapped recording ends when Tara leaves the screen. One she was called for goes on.
         if (radio.state() == Radio.State.LISTENING && !radio.isHandsFree()) radio.cancel();
     }
 
     @Override
     protected void onDestroy() {
-        radio.removeListener(onRadioChanged);
         // A bulletin goes on without the screen, like any radio. Its notification can stop it.
-        if (isFinishing() && !WakeWordService.isRunning() && !PlaybackService.isRunning()) radio.cancel();
+        if (tabs != null && isFinishing() && !WakeWordService.isRunning() && !PlaybackService.isRunning()) {
+            radio.cancel();
+        }
         super.onDestroy();
     }
 }

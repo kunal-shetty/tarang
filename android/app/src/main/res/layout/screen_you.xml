@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+    <LinearLayout style="@style/Page">
+        <TextView
+            android:id="@+id/title"
+            style="@style/Print.Title"
+            android:layout_marginTop="12dp" />
+        <TextView
+            style="@style/Print"
+            android:layout_marginTop="8dp"
+            android:text="@string/you_lede" />
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="7dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/masthead_rule" />
+        <TextView
+            style="@style/Print.Head"
+            android:text="@string/programme_title" />
+        <include
+            android:id="@+id/name"
+            layout="@layout/row" />
+        <include
+            android:id="@+id/language"
+            layout="@layout/row" />
+        <include
+            android:id="@+id/reminder"
+            layout="@layout/row" />
+        <TextView
+            style="@style/Print.Head"
+            android:text="@string/phone_title" />
+        <include
+            android:id="@+id/apps"
+            layout="@layout/row" />
+        <include
+            android:id="@+id/access"
+            layout="@layout/row" />
+        <TextView
+            style="@style/Print.Head"
+            android:text="@string/about_title" />
+        <include
+            android:id="@+id/again"
+            layout="@layout/row" />
+        <TextView
+            style="@style/Print.Soft"
+            android:layout_marginTop="20dp"
+            android:text="@string/you_privacy" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -29,13 +29,14 @@
             android:maxLines="2"
             android:textColor="@color/ink"
             android:textSize="16sp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/label" />
     </LinearLayout>
     <Button
         android:id="@+id/widget_play"
         android:layout_width="wrap_content"
         android:layout_height="48dp"
-        android:background="@drawable/widget_button"
+        android:background="@drawable/button_red"
+        android:fontFamily="@font/label"
         android:minWidth="80dp"
         android:paddingHorizontal="16dp"
         android:stateListAnimator="@null"

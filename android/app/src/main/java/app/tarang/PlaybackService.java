@@ -52,6 +52,7 @@ public final class PlaybackService extends Service {
     public void onCreate() {
         super.onCreate();
         running = true;
+        Reminder.clear(this);
         radio = Radio.get(this);
         getSystemService(NotificationManager.class).createNotificationChannel(new NotificationChannel(
                 CHANNEL, getString(R.string.playing_channel), NotificationManager.IMPORTANCE_LOW));

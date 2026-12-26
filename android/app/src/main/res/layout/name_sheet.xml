@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Page"
+    android:background="@drawable/sheet"
+    android:paddingTop="24dp">
+    <TextView
+        style="@style/Print.Title"
+        android:layout_marginBottom="16dp"
+        android:text="@string/name_ask"
+        android:textSize="30sp" />
+    <EditText
+        android:id="@+id/name_field"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/field"
+        android:fontFamily="@font/text"
+        android:imeOptions="actionDone|flagNoPersonalizedLearning"
+        android:importantForAutofill="no"
+        android:inputType="textPersonName|textCapWords"
+        android:maxLength="24"
+        android:minHeight="60dp"
+        android:paddingHorizontal="16dp"
+        android:textColor="@color/ink"
+        android:textColorHint="@color/soft"
+        android:textSize="22sp"
+        android:hint="@string/name_hint" />
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/name_save"
+        style="@style/Press.Red"
+        android:layout_marginTop="16dp"
+        android:text="@string/save" />
+</LinearLayout>
