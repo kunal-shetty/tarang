@@ -1902,27 +1902,6 @@ dialog output {
 	}
 }
 
-/* Moving to another page turns the whole sheet, then the next one is laid down. */
-.turning body {
-	transform-origin: 0 var(--middle, 50%);
-	animation: turn 0.5s cubic-bezier(0.5, 0, 0.7, 0.6) forwards;
-	box-shadow: 0 0 60px rgb(43 29 20 / 45%);
-	pointer-events: none;
-}
-main {
-	animation: arrive 0.35s var(--out);
-}
-@keyframes turn {
-	to {
-		transform: perspective(2400px) rotateY(-92deg);
-	}
-}
-@keyframes arrive {
-	from {
-		opacity: 0;
-	}
-}
-
 html[data-still] *,
 html[data-still] *::before {
 	animation: none !important;

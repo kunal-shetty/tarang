@@ -1,4 +1,4 @@
-/* Small things every page shares: the date, the turning paper, the curtain and copying. */
+/* Small things every page shares: the date, the book of memories, the curtain and copying. */
 const byId = (id) => document.getElementById(id);
 const root = document.documentElement;
 
@@ -44,6 +44,7 @@ function otherPage(target) {
 	return elsewhere ? null : link.href;
 }
 
+/** Pages are fetched when a link is pointed at, so they open at once. */
 const fetched = new Set();
 document.addEventListener("pointerover", ({ target }) => {
 	const page = otherPage(target);
@@ -55,22 +56,6 @@ document.addEventListener("pointerover", ({ target }) => {
 		document.head.append(hint);
 	}
 });
-
-/** Moving to another page turns the paper, unless movement is off. */
-const TURN_MS = 480;
-document.addEventListener("click", (event) => {
-	const page = otherPage(event.target);
-	const plain = event.button === 0 && !(event.ctrlKey || event.metaKey || event.shiftKey);
-	if (!page || !plain || event.altKey || event.defaultPrevented || !moves()) {
-		return;
-	}
-	event.preventDefault();
-	root.style.setProperty("--middle", `${scrollY + innerHeight / 2}px`);
-	root.classList.add("turning");
-	setTimeout(() => location.assign(page), TURN_MS);
-});
-// The Back button can bring a page back exactly as it was left.
-addEventListener("pageshow", () => root.classList.remove("turning"));
 
 const curtain = byId("curtain");
 const openCurtain = () => root.classList.remove("show");
