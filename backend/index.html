@@ -13,7 +13,7 @@
 			// The curtain opens once per visit, and never for people who prefer less movement.
 			try {
 				const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-				if (!calm && localStorage.still !== "yes" && !sessionStorage.opened) {
+				if (!calm && !sessionStorage.opened) {
 					sessionStorage.opened = "yes";
 					document.documentElement.classList.add("show");
 				}

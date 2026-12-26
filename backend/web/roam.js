@@ -1,5 +1,6 @@
-/* Tara walks around the page. A perch is a place where she may stand: she hops to the one
-   nearest the reader, wanders along it, and can be picked up with a mouse. */
+/* Tara walks around the page. A perch is a place where she may stand. She travels from perch to
+   perch with the scroll wheel, hops onto the nearest when it stops, wanders along it, and can
+   be picked up with a mouse. */
 import { moves } from "./site.js";
 
 const root = document.documentElement;
@@ -7,14 +8,23 @@ const roamer = document.getElementById("roamer");
 const hello = roamer.querySelector(".hello");
 const bubble = roamer.querySelector(".bubble");
 const tara = roamer.querySelector(".tara");
+// She can also stand on the line above a heading.
+for (const head of document.querySelectorAll("main .head")) {
+	if (!head.closest("section")?.previousElementSibling?.matches(".floor")) {
+		const ledge = document.createElement("div");
+		ledge.className = "perch ledge";
+		ledge.dataset.size = "96";
+		head.append(ledge);
+	}
+}
 const perches = [...document.querySelectorAll(".perch")];
 /** Her height for a width of 1, from the drawing. */
 const TALL = 80 / 84;
 const GREETINGS = ["Namaste!", "Wheee!", "Careful, I’m vintage.", "Tune in?", "That tickles."];
 
 let home = null;
-/** Where she stands along her perch, from 0 to 1. */
-let along = 0.5;
+/** Where she stands along each perch, from 0 to 1. */
+const shares = new Map();
 let at = { x: 0, y: 0 };
 let trip = null;
 let held = false;
@@ -41,11 +51,19 @@ function spot(perch, share) {
 	return { x: left + (width - size) * share, y: top + height - size * TALL, size };
 }
 
-function stand({ x, y }) {
+function stand({ x, y }, lean = 0) {
 	at = { x, y };
-	roamer.style.transform = `translate(${x}px, ${y}px)`;
+	roamer.style.transform = `translate(${x}px, ${y}px) rotate(${lean}deg)`;
 	const middle = x + roamer.offsetWidth / 2;
 	bubble.dataset.side = middle < 190 ? "left" : middle > root.clientWidth - 190 ? "right" : "";
+}
+
+function shareOf(perch) {
+	if (!shares.has(perch)) {
+		const fixed = "stay" in perch.dataset || perch.offsetWidth < 340;
+		shares.set(perch, fixed ? 0.5 : 0.15 + Math.random() * 0.7);
+	}
+	return shares.get(perch);
 }
 
 /** Stops her where she is, even in the middle of a jump. */
@@ -85,15 +103,16 @@ async function travel(to, frames, options) {
 	return true;
 }
 
-function leap(to) {
+async function leap(to) {
 	halt();
+	roamer.classList.add("aside"); // In the air she must not catch clicks.
 	// If she is far off the screen, she comes in from its edge.
 	const from = {
 		x: at.x,
 		y: Math.max(scrollY - 260, Math.min(at.y, scrollY + innerHeight + 40)),
 	};
 	const far = Math.hypot(to.x - from.x, to.y - from.y);
-	const height = Math.min(170, 50 + far * 0.18);
+	const height = Math.min(130, 16 + far * 0.2);
 	const spin = Math.sign(to.x - from.x || 1) * Math.min(14, far / 40);
 	const frames = Array.from({ length: 25 }, (_, step) => {
 		const t = step / 24;
@@ -101,7 +120,14 @@ function leap(to) {
 		const y = from.y + (to.y - from.y) * t - Math.sin(Math.PI * t) * height;
 		return { transform: `translate(${x}px, ${y}px) rotate(${Math.sin(Math.PI * t) * spin}deg)` };
 	});
-	return travel(to, frames, { duration: Math.min(1300, 520 + far * 0.7), easing: "ease-in-out" });
+	const there = await travel(to, frames, {
+		duration: Math.min(620, 280 + far * 0.5),
+		easing: "ease-out",
+	});
+	if (there) {
+		roamer.classList.toggle("aside", !home);
+	}
+	return there;
 }
 
 function land() {
@@ -110,27 +136,43 @@ function land() {
 	hello.classList.add("land");
 }
 
+/** Out of the way, for when no perch is on the screen. */
+function corner() {
+	const size = 64;
+	return {
+		x: root.clientWidth - size - 4,
+		y: scrollY + innerHeight - size * TALL - 14,
+		size,
+	};
+}
+
+const inView = ({ y, size }) =>
+	y + size * TALL * 0.6 > scrollY && y + size * TALL * 0.4 < scrollY + innerHeight;
+
 async function moveTo(perch) {
-	home = perch;
-	along = "stay" in perch.dataset || perch.offsetWidth < 340 ? 0.5 : 0.15 + Math.random() * 0.7;
-	const to = spot(perch, along);
-	const known = roamer.classList.contains("here");
+	const there = spot(perch, shareOf(perch));
+	const seen = inView(there);
+	const to = seen ? there : corner();
+	const arrived = seen && perch !== home;
+	home = seen ? perch : null;
 	roamer.style.setProperty("--size", `${to.size}px`);
-	if (!known) {
+	if (!roamer.classList.contains("here")) {
 		stand({ x: to.x, y: scrollY - 300 });
 		roamer.classList.add("here");
 	}
 	if (!moves()) {
 		halt();
 		stand(to);
+		roamer.classList.toggle("aside", !seen);
 		return;
 	}
-	if (root.dataset.state !== "air") {
+	const chatty = arrived && root.dataset.state !== "air";
+	if (chatty) {
 		say("");
 	}
 	if (await leap(to)) {
 		land();
-		if (root.dataset.state !== "air") {
+		if (chatty) {
 			say(perch.dataset.say ?? "");
 		}
 	}
@@ -148,29 +190,90 @@ function nearest() {
 
 function follow() {
 	if (!held) {
-		const perch = nearest();
-		if (perch !== home) {
-			void moveTo(perch);
-		}
+		void moveTo(nearest());
 	}
+}
+
+/** The way down the page: every perch in order, measured when a ride begins. */
+let route = null;
+function plan() {
+	const stops = perches.map((perch) => {
+		const { top, height } = place(perch);
+		return { ...spot(perch, shareOf(perch)), middle: top + height / 2 };
+	});
+	return stops.toSorted((a, b) => a.middle - b.middle);
+}
+
+/** Where she belongs while the page is moving: on the way between two perches, in view. */
+function onTheWay() {
+	const middle = scrollY + innerHeight * 0.52;
+	const next = route.findIndex((stop) => stop.middle > middle);
+	if (next < 1) {
+		const end = next === 0 ? route[0] : route.at(-1);
+		return inView(end) ? end : corner();
+	}
+	const [from, to] = [route[next - 1], route[next]];
+	const part = (middle - from.middle) / (to.middle - from.middle);
+	const eased = part * part * (3 - 2 * part);
+	const between = (key) => from[key] + (to[key] - from[key]) * eased;
+	const size = between("size");
+	const y = Math.max(
+		scrollY + 24,
+		Math.min(between("y"), scrollY + innerHeight - size * TALL - 16),
+	);
+	return { x: between("x"), y, size };
+}
+
+let riding = 0;
+let lastFrame = 0;
+let width = 0;
+function ride(now) {
+	const goal = onTheWay();
+	const pull = 1 - Math.exp(-Math.min(now - lastFrame, 50) / 55);
+	lastFrame = now;
+	width += (goal.size - width) * pull;
+	const x = at.x + (goal.x - at.x) * pull;
+	const y = at.y + (goal.y - at.y) * pull;
+	const lean = Math.max(-12, Math.min(12, (x - at.x) * 0.8));
+	roamer.style.setProperty("--size", `${width}px`);
+	// However fast the page goes, she keeps up with it.
+	const lowest = scrollY + innerHeight - width * TALL * 0.7;
+	stand({ x, y: Math.max(scrollY - width * 0.2, Math.min(y, lowest)) }, lean);
+	riding = requestAnimationFrame(ride);
+}
+
+function arrive() {
+	cancelAnimationFrame(riding);
+	riding = 0;
+	route = null;
+	roamer.classList.remove("riding");
+	follow();
 }
 
 let settle = 0;
 function onScroll() {
 	clearTimeout(settle);
-	settle = setTimeout(follow, 110);
+	settle = setTimeout(arrive, 90);
+	if (!riding && !held && moves()) {
+		width = roamer.offsetWidth;
+		halt();
+		route = plan();
+		roamer.classList.add("riding");
+		lastFrame = performance.now();
+		riding = requestAnimationFrame(ride);
+	}
 }
 
 /** Every few seconds she strolls to another spot, unless she is busy. */
 function wander() {
 	const busy = ["air", "tuning", "listening"].includes(root.dataset.state);
 	const seen = at.y > scrollY - 200 && at.y < scrollY + innerHeight;
-	if (home && !trip && !held && !busy && seen && !document.hidden && moves()) {
+	if (home && !trip && !riding && !held && !busy && seen && !document.hidden && moves()) {
 		const share = "stay" in home.dataset ? 0.5 : Math.random();
 		const to = spot(home, share);
 		const steps = Math.abs(to.x - at.x);
 		if (steps > 24) {
-			along = share;
+			shares.set(home, share);
 			if (Math.random() < 0.3) {
 				void leap(to).then((there) => there && land());
 			} else {
@@ -185,9 +288,13 @@ function wander() {
 
 /** The page changed shape, so her perch may have moved. */
 function replace() {
-	if (home && !held && home.offsetWidth) {
+	if (riding) {
+		route = plan();
+	} else if (!home && roamer.classList.contains("here")) {
+		follow();
+	} else if (home && !held && home.offsetWidth) {
 		halt();
-		const to = spot(home, along);
+		const to = spot(home, shareOf(home));
 		roamer.style.setProperty("--size", `${to.size}px`);
 		stand(to);
 	}
@@ -270,6 +377,7 @@ if (perches.length > 0) {
 	setTimeout(() => {
 		follow();
 		addEventListener("scroll", onScroll, { passive: true });
+		addEventListener("resize", replace);
 		new ResizeObserver(replace).observe(document.body);
 		setTimeout(wander, 5200);
 	}, wait);

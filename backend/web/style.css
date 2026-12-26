@@ -342,6 +342,24 @@ button:disabled {
 	position: absolute;
 	inset: 8% 0 6%;
 }
+.head {
+	position: relative;
+}
+.ledge {
+	position: absolute;
+	inset: auto 0 calc(100% + 3px);
+	height: clamp(52px, 6vw, 84px);
+	min-height: 0;
+	pointer-events: none;
+}
+/* On the torn edge of the footer */
+.edge {
+	position: absolute;
+	inset: auto var(--side) calc(100% + 10px);
+	height: 84px;
+	min-height: 0;
+	pointer-events: none;
+}
 .floor {
 	height: 150px;
 	border-bottom: 3px solid var(--ink);
@@ -362,6 +380,19 @@ button:disabled {
 	visibility: hidden;
 	pointer-events: none;
 	transition: width 0.8s var(--out);
+}
+/* On her way down the page she must not catch clicks meant for what is behind her. */
+.riding {
+	transition: none;
+	will-change: transform;
+}
+.waves,
+.riding .hello,
+.aside .hello {
+	pointer-events: none;
+}
+.riding .walk {
+	animation: waddle 0.34s ease-in-out infinite;
 }
 .roamer.here {
 	visibility: visible;
@@ -1567,11 +1598,6 @@ dialog output {
 }
 .foot-end {
 	grid-column: 1 / -1;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 16px;
-	justify-content: space-between;
-	align-items: center;
 	max-width: none;
 	margin: 0;
 	padding-top: 20px;
@@ -1902,11 +1928,6 @@ dialog output {
 	}
 }
 
-html[data-still] *,
-html[data-still] *::before {
-	animation: none !important;
-	transition: none !important;
-}
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;

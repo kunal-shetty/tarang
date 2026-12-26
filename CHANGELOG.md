@@ -4,7 +4,7 @@
 
 - Redesigned the website as an old Indian radio paper, with a studio, radio days, app guide, questions, about, privacy and terms
 - A book of radio memories turns its pages, and Tara blinks, looks around and hops
-- Tara left her box: she hops down the page as you read, strolls about and can be picked up
+- Tara left her box: she travels down the page with the scroll wheel, strolls about and can be picked up
 - A curtain opens the website, the background is real paper, and the front page is longer
 - Added a new demo video
 - Added a connector, skill and setup guide for Sarvam Cowork

@@ -9,33 +9,8 @@ byId("today").textContent = new Date().toLocaleDateString("en-IN", {
 	year: "numeric",
 });
 
-/** Remembers a choice, if the browser allows it. */
-function remember(key, value) {
-	try {
-		if (value === undefined) {
-			return localStorage.getItem(key);
-		}
-		localStorage.setItem(key, value);
-	} catch {
-		// Storage can be blocked. The choice then lasts until the next page.
-	}
-	return null;
-}
-
-const still = byId("still");
-function setStill(on) {
-	root.toggleAttribute("data-still", on);
-	still.setAttribute("aria-pressed", String(on));
-}
-setStill(remember("still") === "yes");
-still.addEventListener("click", () => {
-	const on = !root.hasAttribute("data-still");
-	setStill(on);
-	remember("still", on ? "yes" : "no");
-});
-
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-export const moves = () => !calm.matches && !root.hasAttribute("data-still");
+export const moves = () => !calm.matches;
 
 /** The address of another page of this site, if that is where a link goes. */
 function otherPage(target) {
