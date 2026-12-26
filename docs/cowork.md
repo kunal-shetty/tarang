@@ -53,6 +53,8 @@ Open **Scheduled tasks** and choose **New task**. Pick the agent, **Daily** and 
 Good morning, Tara. Give me today's bulletin and my to-do list in Hinglish.
 ```
 
+To move a schedule to another agent, make a new task. On 26 December 2026, editing the agent of an existing task said "updated" but kept the old one.
+
 ## Try it without Cowork
 
 This costs nothing, because it only lists the tools:
