@@ -6,6 +6,7 @@
 - A book of radio memories turns its pages, and Tara blinks, looks around and hops
 - Tara left her box: she travels down the page with the scroll wheel, strolls about and can be picked up
 - A curtain opens the website, the background is real paper, and the front page is longer
+- On phones the menu slides in from the side
 - Added a new demo video
 - Added a connector, skill and setup guide for Sarvam Cowork
 - Added evals, a report card, deploy checks and automatic checks on GitHub

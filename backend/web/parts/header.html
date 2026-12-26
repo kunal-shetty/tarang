@@ -5,7 +5,13 @@
 		><span lang="hi" aria-hidden="true">तरंग</span><span aria-hidden="true">Tarang</span></a
 	>
 	<p class="ear">Price: one minute<br />Printed in India</p>
-	<nav aria-label="Main">
+	<button class="menu" type="button" popovertarget="menu" aria-label="Open the menu">
+		<i></i><i></i><i></i>
+	</button>
+	<nav id="menu" aria-label="Main" popover>
+		<button class="shut" type="button" popovertarget="menu" popovertargetaction="hide">
+			Close
+		</button>
 		<a href="/" data-page="/">Front page</a>
 		<a href="/studio" data-page="/studio">Studio</a>
 		<a href="/how-it-works" data-page="/how-it-works">How it works</a>

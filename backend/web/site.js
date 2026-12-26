@@ -32,6 +32,9 @@ document.addEventListener("pointerover", ({ target }) => {
 	}
 });
 
+// The Back button can bring a page back exactly as it was left, so shut the phone menu.
+addEventListener("pagehide", () => byId("menu").hidePopover());
+
 const curtain = byId("curtain");
 const openCurtain = () => root.classList.remove("show");
 curtain?.addEventListener("click", openCurtain);

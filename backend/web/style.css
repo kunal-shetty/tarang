@@ -206,12 +206,21 @@ small {
 	color: var(--body);
 }
 .masthead nav {
+	/* A popover is hidden and floats by default. On wide screens this is a plain bar. */
+	position: static;
+	width: auto;
+	height: auto;
+	padding: 0;
+	overflow: visible;
+	background: none;
+	color: inherit;
+	border: 0;
 	grid-column: 1 / -1;
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
 	gap: 0 clamp(16px, 3vw, 44px);
-	margin-top: 6px;
+	margin: 6px 0 0;
 	border-block: 1px solid var(--ink);
 	box-shadow:
 		0 -4px 0 -1px var(--paper),
@@ -286,6 +295,11 @@ button:disabled {
 	cursor: default;
 	translate: none;
 	box-shadow: 3px 3px 0 var(--ink);
+}
+/* These two buttons are for phones, where the nav is a side menu. */
+.menu,
+.shut {
+	display: none;
 }
 .cta {
 	display: flex;
@@ -1636,14 +1650,86 @@ dialog output {
 }
 @media (max-width: 680px) {
 	.masthead {
-		grid-template-columns: 1fr;
-		justify-items: center;
+		grid-template-columns: 1fr auto;
+		padding-top: 10px;
+	}
+	/* The double rule under the name */
+	.masthead::after {
+		content: "";
+		grid-column: 1 / -1;
+		height: 7px;
+		margin-top: 8px;
+		border: solid var(--ink);
+		border-width: 3px 0 1px;
 	}
 	.ear {
 		display: none;
 	}
+	.menu {
+		display: grid;
+		gap: 5px;
+		align-content: center;
+		justify-content: stretch;
+		justify-items: stretch;
+		width: 48px;
+		padding: 0 10px;
+	}
+	.menu i {
+		height: 3px;
+		background: var(--ink);
+	}
+	/* The menu is a sheet of paper pulled in from the right. */
 	.masthead nav {
-		width: 100%;
+		position: fixed;
+		inset: 0 0 0 auto;
+		display: none;
+		flex-flow: column;
+		justify-content: flex-start;
+		gap: 0;
+		width: min(80vw, 320px);
+		height: 100dvh;
+		margin: 0;
+		padding: 12px 24px 24px;
+		overflow-y: auto;
+		background: var(--tooth) var(--paper);
+		border: 0;
+		border-left: 3px solid var(--ink);
+		box-shadow: none;
+		translate: 100%;
+		transition:
+			translate 0.32s var(--out),
+			display 0.32s allow-discrete,
+			overlay 0.32s allow-discrete;
+	}
+	.masthead nav:popover-open {
+		display: flex;
+		translate: none;
+	}
+	@starting-style {
+		.masthead nav:popover-open {
+			translate: 100%;
+		}
+	}
+	.masthead nav::backdrop {
+		background: rgb(43 29 20 / 60%);
+	}
+	html:has(#menu:popover-open) {
+		overflow: hidden;
+	}
+	.shut {
+		display: inline-flex;
+		align-self: flex-end;
+		flex: none;
+		margin-bottom: 16px;
+	}
+	.masthead nav a {
+		flex: none;
+		min-height: 60px;
+		border-bottom: 1px solid var(--rule);
+		font: 400 1.7rem/1.1 var(--display);
+	}
+	.masthead nav a::after {
+		inset: auto 0 -2px;
 	}
 	.pair,
 	.matchboxes,
