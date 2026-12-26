@@ -1,7 +1,7 @@
 /* Records the voices for the demo video. Everything is saved in demo/voice and never recorded twice,
-   so running it again costs nothing. New lines cost about ₹2 for every 1,000 characters.
-     node --env-file=backend/.env demo/record.mjs          the guide
-     node --env-file=backend/.env demo/record.mjs --live   also one real request and to-do list */
+   so running it again costs nothing. A new clip costs credits.
+     node --env-file=backend/.env demo/record.mjs          the listener's request
+     node --env-file=backend/.env demo/record.mjs --live   also a real answer and to-do list */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const SITE = "https://tarang.kunalshetty567.workers.dev";
@@ -44,11 +44,7 @@ async function speak(name, text, speaker, language) {
 	return text.length;
 }
 
-let characters = 0;
-for (const [name, text] of Object.entries(read("narration.json"))) {
-	characters += await speak(`guide-${name}.mp3`, text, "shubh_en_narration", "en-IN");
-}
-characters += await speak("request.mp3", "सिर्फ family की खबर सुनाओ", "sunny_hi_reels", "hi-IN");
+const characters = await speak("request.mp3", "सिर्फ family की खबर सुनाओ", "sunny_hi_reels", "hi-IN");
 console.log(`Spoke ${characters} new characters, about ₹${(characters / 500).toFixed(2)}.`);
 
 async function makeList() {

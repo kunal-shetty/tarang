@@ -1,6 +1,6 @@
 /* Draws the video frame by frame in Chrome on the graphics card, and encodes it on the card too.
      node render.mjs still 3,20.5     pictures of those seconds, in build/
-     node render.mjs                  the whole video. WORKERS and FPS change the speed */
+     node render.mjs                  the whole video. WORKERS changes the speed */
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { readFile } from "node:fs/promises";
@@ -8,7 +8,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { chromium } from "playwright-core";
 
-const FPS = Number(process.env.FPS ?? 60);
+/** Drawn at twice the final rate, then blended in pairs, which gives motion blur. */
+const FPS = 120;
 const WORKERS = Number(process.env.WORKERS ?? 3);
 const TYPES = { js: "text/javascript", html: "text/html", json: "application/json", png: "image/png" };
 process.chdir(import.meta.dirname);
@@ -79,7 +80,7 @@ if (process.argv[2] === "still") {
 		const encoder = await run("ffmpeg", [
 			..."-v error -y -f image2pipe -c:v mjpeg -framerate".split(" "),
 			String(FPS),
-			..."-i - -vf scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p".split(" "),
+			..."-i - -vf tmix=frames=2,fps=60,scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p".split(" "),
 			..."-c:v h264_nvenc -preset p6 -rc vbr -cq 21 -b:v 0 -g 120 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv".split(" "),
 			`build/part${index}.mp4`,
 		]);
