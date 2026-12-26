@@ -26,7 +26,7 @@ Built for the Sarvam Year-End Hackathon, December 2026. The website plays live b
 | Document AI | Reads photos of notices | [`photo.ts`](backend/src/photo.ts) |
 | Content Studio voice cloning | Reads the bulletin in your own voice | [`voice.ts`](backend/src/voice.ts) |
 | Voice Agents | "Talk to Tara live", a spoken conversation about your news ([how the agent is set up](docs/voice-agent.md)) | [`talk.ts`](backend/src/talk.ts) |
-| Cowork (Managed Agents) | "Make my to-do list": an agent on 105B finds what the news asks you to do, and Prism checks each task | [`agents.ts`](backend/src/agents.ts), [`todo.json`](backend/agent/todo.json) |
+| Cowork (Managed Agents) | "Make my to-do list": `tara-todo`, our agent in Cowork, runs on 105B and finds what the news asks you to do, and Prism checks each task | [`agents.ts`](backend/src/agents.ts), [`todo.json`](backend/agent/todo.json) |
 
 ## How a bulletin is made
 
@@ -93,7 +93,7 @@ To try everything without a key or credits, run `npm run dev:fake` in `backend`.
 
 To build an APK to share, set `tarang.keystore`, `tarang.keystore.alias` and `tarang.keystore.password` in your own `~/.gradle/gradle.properties`, then run `./gradlew assembleRelease`.
 
-The to-do agent is kept in `backend/agent/todo.json`. To make your own, run `npm run agent` in `backend` and put the id it prints in `TODO_AGENT` in `cloudflare.config.ts`. To update it later, run `npm run agent -- <id>`.
+The to-do agent, `tara-todo`, is kept in `backend/agent/todo.json` and shows up under **Agents** in [Cowork](https://indus.sarvam.ai) on the account that made it. To make your own, run `npm run agent` in `backend` and put the id it prints in `TODO_AGENT` in `cloudflare.config.ts`. To update it later, run `npm run agent -- <id>`.
 
 Backend checks: `npm run check` and `npm test`. App checks: `./gradlew testDebugUnitTest lintDebug`.
 
