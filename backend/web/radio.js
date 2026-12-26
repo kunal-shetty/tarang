@@ -20,7 +20,8 @@ const LANGUAGES = {
 	odia: "ଓଡ଼ିଆ",
 };
 export const byId = (id) => document.getElementById(id);
-const radio = byId("radio");
+/** The state sits on the whole page, because Tara walks around it. */
+const radio = document.documentElement;
 const status = byId("status");
 const script = byId("script");
 export const play = byId("play");
@@ -111,8 +112,16 @@ for (const story of stories) {
 	addToInbox(story);
 }
 
+/** Puts words in the bubble above Tara. */
+function say(words) {
+	document.dispatchEvent(new CustomEvent("tara:say", { detail: words }));
+}
+
 export function show(state, message, button) {
 	radio.dataset.state = state;
+	if (state !== "air") {
+		say("");
+	}
 	status.textContent = message;
 	play.textContent = button;
 }
@@ -242,6 +251,7 @@ export async function start(request = "", only = null) {
 			show("air", "On air", "Pause");
 			const item = addLine(line);
 			item.classList.add("now");
+			say(line.text);
 			await playClip(blob, signal);
 			item.classList.remove("now");
 		}
@@ -282,11 +292,4 @@ play.addEventListener("click", () => {
 	}
 	player.pause();
 	return show("paused", "Paused", "Resume");
-});
-
-byId("hear")?.addEventListener("click", () => {
-	radio.scrollIntoView({ block: "center" });
-	if (!state.run && !play.disabled) {
-		play.click();
-	}
 });

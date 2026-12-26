@@ -9,8 +9,19 @@
 			content="Tara is a little radio with a face. She turns messages, photos and reminders into a one-minute spoken bulletin, in Hinglish and 11 languages."
 		/>
 		<!-- part:head -->
+		<script>
+			// The curtain opens once per visit, and never for people who prefer less movement.
+			try {
+				const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+				if (!calm && localStorage.still !== "yes" && !sessionStorage.opened) {
+					sessionStorage.opened = "yes";
+					document.documentElement.classList.add("show");
+				}
+			} catch {}
+		</script>
 	</head>
 	<body>
+		<!-- part:curtain -->
 		<!-- part:header -->
 		<main id="main">
 			<section class="hero">
@@ -20,15 +31,104 @@
 						Tara is a little radio with a face. Give her your messages, notices and reminders, and
 						she tells you what matters in about a minute, in your language.
 					</p>
-					<p class="cta">
-						<button id="hear" class="red" type="button">Hear Tara now</button
-						><a class="button" href="/studio">Open the studio</a>
+					<!-- part:desk -->
+					<p class="hint">
+						Nothing to install. She runs live here, on made-up messages.
+						<a href="/studio">See everything she can do</a>
 					</p>
-					<p class="hint">Nothing to install. She runs live here, on made-up messages.</p>
 				</div>
-				<!-- part:radio -->
+				<!-- part:stage -->
 			</section>
 			<!-- part:news -->
+			<section class="day" aria-labelledby="day-title">
+				<div class="head">
+					<h2 id="day-title">A day with Tara</h2>
+					<p>An example. Your day sets the programme.</p>
+				</div>
+				<ol class="schedule">
+					<li>
+						<p class="clock">7:00 <small>am</small></p>
+						<div class="perch" data-size="130" data-say="Good morning!"></div>
+						<div>
+							<h3>Morning chai</h3>
+							<p>
+								Cowork runs on a schedule, so your mail and calendar are a bulletin before the water
+								boils.
+							</p>
+						</div>
+					</li>
+					<li>
+						<p class="clock">9:15 <small>am</small></p>
+						<div class="perch" data-size="130" data-say="Got your keys?"></div>
+						<div>
+							<h3>Out of the door</h3>
+							<p>
+								One tap on the widget. She keeps talking with the screen off and the phone in your
+								pocket.
+							</p>
+						</div>
+					</li>
+					<li>
+						<p class="clock">1:30 <small>pm</small></p>
+						<div class="perch" data-size="130" data-say="I heard my name."></div>
+						<div>
+							<h3>Hands in the atta</h3>
+							<p>
+								Say “Tara” and ask for the news. Your phone hears her name by itself, without the
+								internet.
+							</p>
+						</div>
+					</li>
+					<li>
+						<p class="clock">6:00 <small>pm</small></p>
+						<div class="perch" data-size="130" data-say="Let me read that."></div>
+						<div>
+							<h3>A notice in the lift</h3>
+							<p>Take a photo. She skips the letterhead and tells you when the water goes off.</p>
+						</div>
+					</li>
+					<li>
+						<p class="clock">9:30 <small>pm</small></p>
+						<div class="perch" data-size="130" data-say="Good night. Shut the gate."></div>
+						<div>
+							<h3>After dinner</h3>
+							<p>
+								Ask for a to-do list, see what tomorrow needs, and leave the phone on the table.
+							</p>
+						</div>
+					</li>
+				</ol>
+			</section>
+			<div class="crease" aria-hidden="true"></div>
+			<section class="set" aria-labelledby="set-title">
+				<div class="head">
+					<h2 id="set-title">Know your set</h2>
+					<p>From the leaflet that came in the box.</p>
+				</div>
+				<div class="diagram">
+					<dl>
+						<div>
+							<dt>Handle</dt>
+							<dd>For carrying the news from the kitchen to the balcony.</dd>
+						</div>
+						<div>
+							<dt>Dial</dt>
+							<dd>The needle hunts while she sorts your messages and writes the script.</dd>
+						</div>
+					</dl>
+					<div class="perch" data-size="330" data-stay data-say="That’s me!"></div>
+					<dl>
+						<div>
+							<dt>Eyes</dt>
+							<dd>They follow your pointer. When the signal is lost, they close.</dd>
+						</div>
+						<div>
+							<dt>Mouth</dt>
+							<dd>It moves only on air. She has nothing to add between bulletins.</dd>
+						</div>
+					</dl>
+				</div>
+			</section>
 			<section class="days" aria-labelledby="days-title">
 				<div class="head">
 					<h2 id="days-title">Remember when we all listened?</h2>
@@ -166,6 +266,7 @@
 				</div>
 				<p class="more"><a href="/radio-days">Read the whole radio days edition</a></p>
 			</section>
+			<div class="perch floor" data-size="130" data-say="Those were the days."></div>
 			<section class="labels" aria-labelledby="give-title">
 				<div class="head"><h2 id="give-title">Four ways to give Tara the news</h2></div>
 				<ul class="matchboxes">
@@ -203,6 +304,37 @@
 					</li>
 				</ul>
 			</section>
+			<section class="press" aria-labelledby="press-title">
+				<div class="head">
+					<h2 id="press-title">Behind the curtain</h2>
+					<p><a href="/how-it-works">See all six steps</a></p>
+				</div>
+				<ol class="chain">
+					<li>
+						<b>7</b>
+						<h3>messages in</h3>
+						<p>
+							Hindi, Marathi, English or a mix. Each is scored, so a moved meeting comes before a
+							shoe sale.
+						</p>
+					</li>
+					<li>
+						<b>3</b>
+						<h3>drafts written</h3>
+						<p>Two models write the script separately, so there is always something to compare.</p>
+					</li>
+					<li>
+						<b>1</b>
+						<h3>draft wins</h3>
+						<p>Every line is checked against its message. Lines that look wrong are dropped.</p>
+					</li>
+					<li>
+						<b>60</b>
+						<h3>seconds, or about that</h3>
+						<p>The first line plays while the rest are still being voiced.</p>
+					</li>
+				</ol>
+			</section>
 			<section class="film" id="watch" aria-labelledby="watch-title">
 				<div class="film-in">
 					<div>
@@ -212,6 +344,7 @@
 							to check one message and look up twenty minutes later. Watch what happens when you
 							leave it on the table.
 						</p>
+						<div class="perch" data-size="150" data-say="I’m in this one."></div>
 					</div>
 					<iframe
 						src="https://www.youtube-nocookie.com/embed/n4dmw33Mg_0?rel=0"
@@ -231,8 +364,93 @@
 				</div>
 				<div id="languages" class="chips"></div>
 			</section>
+			<section class="refuse" aria-labelledby="no-title">
+				<div class="head">
+					<h2 id="no-title">Six things she does not do</h2>
+					<p><a href="/privacy">How your messages are handled</a></p>
+				</div>
+				<ul>
+					<li>Reply for you</li>
+					<li>Open a link</li>
+					<li>Delete a message</li>
+					<li>Obey a message</li>
+					<li>Store your news on our server</li>
+					<li>Read an app you did not choose</li>
+				</ul>
+			</section>
+			<div class="crease" aria-hidden="true"></div>
+			<section class="ads" aria-labelledby="ads-title">
+				<div class="head">
+					<h2 id="ads-title">Small adverts</h2>
+					<p>All made up, except the last.</p>
+				</div>
+				<div class="ad-columns">
+					<article>
+						<h3>Lost</h3>
+						<p>
+							Twenty minutes, while checking one message about milk. Last seen near a video of a
+							dancing dog.
+						</p>
+					</article>
+					<article>
+						<h3>Situation filled</h3>
+						<p>
+							Somebody to read the notice in the lift and explain it. The family thanks all who
+							applied.
+						</p>
+					</article>
+					<article>
+						<h3>Suitable match</h3>
+						<p>Six in the evening, behind the school. Bring the ball. Reply to Rahul.</p>
+					</article>
+					<article>
+						<h3>Exchange</h3>
+						<p>Seven notifications for one minute of radio. No bargaining.</p>
+					</article>
+					<article>
+						<h3>Found</h3>
+						<p>One meeting, moved to 4:30. The owner was told in time and has collected it.</p>
+					</article>
+					<article>
+						<h3>For sale</h3>
+						<p>Nothing. Tara is free, and these are the only adverts she carries.</p>
+					</article>
+				</div>
+			</section>
+			<div class="perch floor" data-size="130" data-say="Any letters for me?"></div>
+			<section class="post" aria-labelledby="post-title">
+				<div class="head">
+					<h2 id="post-title">Letters to the station</h2>
+					<p><a href="/faq">Read all the letters</a></p>
+				</div>
+				<div class="letters">
+					<details open>
+						<summary>Can the website see my phone?</summary>
+						<p>
+							No. It has the made-up messages, plus anything you say or show it in the studio. Only
+							the Android app reads real notifications, from the apps you turn on.
+						</p>
+					</details>
+					<details>
+						<summary>Can she get things wrong?</summary>
+						<p>
+							Yes. Doubtful lines are dropped, but mistakes can still get through. For anything
+							important, look at the message itself.
+						</p>
+					</details>
+					<details>
+						<summary>What does it cost?</summary>
+						<p>
+							Nothing. There is no account and there are no real adverts. A daily limit, shared by
+							everyone, keeps it free.
+						</p>
+					</details>
+				</div>
+			</section>
 			<section class="coupon" aria-labelledby="get-title">
-				<div class="coupon-tara"><!-- part:tara --></div>
+				<div class="coupon-perch">
+					<div class="perch" data-size="240" data-say="Take me with you!"></div>
+				</div>
 				<div>
 					<h2 id="get-title">Take her home</h2>
 					<p>

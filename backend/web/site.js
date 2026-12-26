@@ -1,4 +1,4 @@
-/* Small things every page shares: the date, Tara's manners, the turning paper and copying. */
+/* Small things every page shares: the date, the turning paper, the curtain and copying. */
 const byId = (id) => document.getElementById(id);
 const root = document.documentElement;
 
@@ -35,7 +35,7 @@ still.addEventListener("click", () => {
 });
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
-const moves = () => !calm.matches && !root.hasAttribute("data-still");
+export const moves = () => !calm.matches && !root.hasAttribute("data-still");
 
 /** The address of another page of this site, if that is where a link goes. */
 function otherPage(target) {
@@ -72,42 +72,15 @@ document.addEventListener("click", (event) => {
 // The Back button can bring a page back exactly as it was left.
 addEventListener("pageshow", () => root.classList.remove("turning"));
 
-/** Tara's eyes follow the pointer, a little. */
-const taras = [...document.querySelectorAll(".tara")];
-let looking = 0;
-addEventListener(
-	"pointermove",
-	({ clientX, clientY }) => {
-		if (looking || !moves()) {
-			return;
-		}
-		looking = requestAnimationFrame(() => {
-			looking = 0;
-			for (const tara of taras) {
-				const box = tara.getBoundingClientRect();
-				const x = clientX - (box.left + box.width / 2);
-				const y = clientY - (box.top + box.height * 0.6);
-				const far = Math.max(Math.hypot(x, y), 160);
-				tara.style.setProperty("--look-x", `${(x / far) * 3}px`);
-				tara.style.setProperty("--look-y", `${(y / far) * 2.4}px`);
-			}
-		});
-	},
-	{ passive: true },
-);
-
-for (const hello of document.querySelectorAll(".hello")) {
-	hello.addEventListener("click", () => {
-		hello.classList.remove("hop");
-		void hello.offsetWidth; // Starts the hop again if she is still in the air.
-		hello.classList.add("hop");
-	});
-	hello.addEventListener("animationend", ({ animationName }) => {
-		if (animationName === "hop") {
-			hello.classList.remove("hop");
-		}
-	});
-}
+const curtain = byId("curtain");
+const openCurtain = () => root.classList.remove("show");
+curtain?.addEventListener("click", openCurtain);
+curtain?.addEventListener("animationend", ({ target }) => {
+	if (target === curtain) {
+		openCurtain();
+	}
+});
+addEventListener("keydown", openCurtain, { once: true });
 
 /** The paper of memories: the dial turns its leaves. */
 const book = byId("book");
