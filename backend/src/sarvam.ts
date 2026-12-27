@@ -139,6 +139,18 @@ async function complete(key: string, model: string, prompt: Prompt): Promise<unk
 	}
 }
 
+/** One answer from 105B, or from the Token Factory model if 105B cannot give one. */
+export async function write(key: string, prompt: Prompt): Promise<unknown> {
+	try {
+		return await complete(key, SCRIPT_MODEL, prompt);
+	} catch (error) {
+		if (error instanceof ApiError && ["credits_exhausted", "bad_api_key"].includes(error.code)) {
+			throw error;
+		}
+		return complete(key, GUEST_MODEL, prompt);
+	}
+}
+
 /** 105B writes this many drafts, and the Token Factory model writes one more. */
 const OWN_DRAFTS = 2;
 /** How long a finished 105B draft waits for the other writer. */

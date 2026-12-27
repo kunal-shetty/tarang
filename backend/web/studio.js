@@ -1,6 +1,7 @@
 /* The studio: everything else Tara can do. */
 import "./clip.js";
 import { micTrouble, record } from "./mic.js";
+import { shrink } from "./photo.js";
 import {
 	addStory,
 	addTask,
@@ -25,8 +26,6 @@ const MIN_VOICE_MS = 5000;
 const VOICE_RATE = 16_000;
 /** A live talk costs credits by the minute. */
 const MAX_TALK_MS = 3 * 60_000;
-/** Large enough for small print, small enough to send quickly. */
-const MAX_PHOTO_SIDE = 2000;
 const script = byId("script");
 const ask = byId("ask");
 const tell = byId("tell");
@@ -128,18 +127,6 @@ tell.addEventListener("click", () => {
 	});
 });
 
-async function shrink(file) {
-	const image = await createImageBitmap(file);
-	const scale = Math.min(1, MAX_PHOTO_SIDE / Math.max(image.width, image.height));
-	const canvas = document.createElement("canvas");
-	canvas.width = Math.round(image.width * scale);
-	canvas.height = Math.round(image.height * scale);
-	canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
-	return new Promise((resolve) => {
-		canvas.toBlob(resolve, "image/jpeg", 0.85);
-	});
-}
-
 /** Reads a photo, sums it up at once and keeps it for the next bulletin. */
 async function readPhoto(file) {
 	setInputs(false);
@@ -147,9 +134,7 @@ async function readPhoto(file) {
 	clearRequest();
 	show("tuning", "Reading your photo", "Play");
 	try {
-		const image = await shrink(file).catch(() => {
-			throw new Error("Tara could not open that photo.");
-		});
+		const image = await shrink(file);
 		const { text } = await (await call("/read", image)).json();
 		play.disabled = false;
 		await start({ only: addStory("photo", "Photo", text) });

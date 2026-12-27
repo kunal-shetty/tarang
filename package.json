@@ -17,6 +17,7 @@
 		"eval:mock": "node scripts/eval-mock.mjs",
 		"eval:live": "node --no-warnings --env-file=backend/.env --import ./evals/register.mjs evals/bulletins.mjs",
 		"demo:record": "node --no-warnings --env-file=backend/.env --import ./evals/register.mjs scripts/record-demo.mjs",
+		"actions:record": "node --no-warnings --env-file=backend/.env --import ./evals/register.mjs scripts/record-actions.mjs",
 		"checks:record": "node --no-warnings --env-file=backend/.env --import ./evals/register.mjs scripts/record-checks.mjs",
 		"report": "node scripts/report.mjs",
 		"deploy": "bash deploy/deploy.sh"

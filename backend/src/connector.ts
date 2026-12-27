@@ -1,4 +1,6 @@
 import { env } from "cloudflare:workers";
+import { getReady } from "./act.ts";
+import type { Action } from "./act.ts";
 import sample from "../../shared/sample-stories.json";
 import type { Spend } from "./budget.ts";
 import {
@@ -15,6 +17,7 @@ import { isRecord } from "./guards.ts";
 import { isLanguage, LANGUAGES } from "./languages.ts";
 import type { Language } from "./languages.ts";
 import { makeTodo } from "./todo.ts";
+import type { Task } from "./todo.ts";
 
 /** Tarang's connector for Sarvam Cowork: an MCP server over Streamable HTTP. See docs/cowork.md. */
 
@@ -25,6 +28,8 @@ export interface Tools {
 
 const VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26"];
 const MAX_BYTES = 128 * 1024;
+/** Replies are written for this many messages at most, the most urgent first. */
+const MAX_ACTIONS = 5;
 
 const languageField = {
 	type: "string",
@@ -69,7 +74,7 @@ const TOOLS = [
 		name: "get_todo_list",
 		title: "To-do list from the news",
 		description:
-			"Finds what the messages ask the listener to do, most urgent first, with the time and who asked. It can take up to a minute.",
+			"Finds what the messages ask the listener to do, most urgent first, with the time and who asked. For the most urgent ones it also drafts a reply and a calendar entry. Nothing is sent or saved: show the drafts to the listener. It can take up to a minute.",
 		inputSchema: newsFields,
 		annotations: { readOnlyHint: true, openWorldHint: false },
 	},
@@ -119,6 +124,35 @@ export function readMessages(value: unknown): { stories: Array<Story>; isSample:
 
 const SAMPLE_NOTE = "These are Tarang's made-up sample messages, not the listener's own.";
 
+/** Replies and calendar entries for the tasks. The list is still useful without them. */
+async function getActions(
+	tasks: Array<Task>,
+	stories: Array<Story>,
+	charge: Tools["charge"],
+): Promise<Map<string, Action>> {
+	const wanted = new Set(tasks.map((task) => task.storyId));
+	const chosen = [...wanted]
+		.slice(0, MAX_ACTIONS)
+		.flatMap((id) => stories.filter((story) => story.id === id));
+	const made = await Promise.allSettled(
+		chosen.map(async (story): Promise<[string, Action]> => {
+			await charge("actions", 1);
+			return [story.id, await getReady(env.SARVAM_API_KEY, story)];
+		}),
+	);
+	return new Map(made.flatMap((one) => (one.status === "fulfilled" ? [one.value] : [])));
+}
+
+function describeAction({ reply, event }: Action): Array<string> {
+	const lines = reply ? [`  Reply, not sent: ${reply}`] : [];
+	if (event) {
+		const place = event.place ? `, ${event.place}` : "";
+		const time = event.time ? ` at ${event.time}` : "";
+		lines.push(`  Calendar, not saved: ${event.title}, ${event.day}${time}${place}`);
+	}
+	return lines;
+}
+
 async function runTool(
 	name: string,
 	input: Record<string, unknown>,
@@ -146,12 +180,16 @@ async function runTool(
 		await charge("todos", 1);
 		const tasks = await makeTodo(key, stories, language, afterwards);
 		const senders = new Map(stories.map((story) => [story.id, story.sender]));
-		lines.push(
-			...tasks.map(({ text, when, storyId }) => {
-				const time = when ? ` (${when})` : "";
-				return `- ${text}${time}, from ${senders.get(storyId) ?? "a message"}`;
-			}),
-		);
+		const actions = await getActions(tasks, stories, charge);
+		for (const { text, when, storyId } of tasks) {
+			const time = when ? ` (${when})` : "";
+			lines.push(`- ${text}${time}, from ${senders.get(storyId) ?? "a message"}`);
+			const action = actions.get(storyId);
+			if (action) {
+				lines.push(...describeAction(action));
+				actions.delete(storyId); // One message can give two tasks, but needs one reply.
+			}
+		}
 		if (tasks.length === 0) {
 			lines.push("Nothing to do.");
 		}

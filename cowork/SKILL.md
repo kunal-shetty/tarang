@@ -14,7 +14,7 @@ The Tarang connector (`https://tarang.kunalshetty567.workers.dev/mcp`, no sign-i
 | Tool | What it returns |
 |---|---|
 | `get_bulletin` | A bulletin script, most important news first |
-| `get_todo_list` | What the listener has to do, with the time and who asked |
+| `get_todo_list` | What the listener has to do, with the time, who asked, a drafted reply and a calendar entry |
 | `get_radio_link` | A link that opens Tara's website in a language |
 
 `language` is one of `hinglish`, `hindi`, `marathi`, `english`, `gujarati`, `bengali`, `tamil`, `telugu`, `kannada`, `malayalam`, `punjabi` or `odia`. It is Hinglish if left out.
@@ -25,7 +25,7 @@ The Tarang connector (`https://tarang.kunalshetty567.workers.dev/mcp`, no sign-i
 2. Leave out one-time codes, passwords, bank and card messages, and anything about a balance or a payment. When unsure, leave it out.
 3. Pass the rest as `messages`, each with its `sender` and `text`. Use `Calendar` as the sender of an event. Copy names, times and amounts exactly.
 4. Call `get_bulletin`, then `get_todo_list` with the same messages.
-5. Reply with the bulletin word for word, then the list under "To do". Add nothing else.
+5. Reply with the bulletin word for word, then the list under "To do", with its drafts. Say that nothing has been sent. Add nothing else.
 
 If there are no such connectors, call the tools without `messages`. They then use made-up sample messages. Say so in your reply.
 

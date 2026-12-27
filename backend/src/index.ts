@@ -1,4 +1,5 @@
 import { env } from "cloudflare:workers";
+import { getReady } from "./act.ts";
 import {
 	addMeanings,
 	checkLine,
@@ -112,6 +113,17 @@ async function check(request: Request, ctx: ExecutionContext): Promise<Response>
 	await charge(ctx, "checks", 1);
 	const faithful = await checkLine(env.SARVAM_API_KEY, text, story);
 	return Response.json({ faithful, passed: faithful >= MIN_FAITHFUL });
+}
+
+/** "Do it for me": a reply and a calendar entry for one message, ready for the listener to send. */
+async function act(request: Request, ctx: ExecutionContext): Promise<Response> {
+	const body = await readJson(request);
+	const [story] = parseStories([body["story"]]);
+	if (!story) {
+		throw new ApiError(400, "bad_stories", "Tara needs a message.");
+	}
+	await charge(ctx, "actions", 1);
+	return Response.json(await getReady(env.SARVAM_API_KEY, story));
 }
 
 /** "Make my to-do list": a Managed Agent finds what the stories ask the listener to do. */
@@ -241,6 +253,7 @@ const ROUTES: Record<string, (request: Request, ctx: ExecutionContext) => Promis
 	"/tell": tell,
 	"/read": read,
 	"/todo": todo,
+	"/act": act,
 	"/check": check,
 	"/mcp": mcp,
 };

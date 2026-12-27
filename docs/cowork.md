@@ -12,7 +12,7 @@ The connector is at `https://tarang.kunalshetty567.workers.dev/mcp` and needs no
 | Tool | Input | Result |
 |---|---|---|
 | `get_bulletin` | `language`, `messages` | A bulletin script. Prism ranks the news, 105B and Gemma write it, and Prism checks each line against its message |
-| `get_todo_list` | `language`, `messages` | Tasks with a time and who asked, found by `tara-todo` and checked by Prism |
+| `get_todo_list` | `language`, `messages` | Tasks with a time and who asked, found by `tara-todo` and checked by Prism. The five most urgent messages also get a drafted reply and a calendar entry, which are never sent or saved |
 | `get_radio_link` | `language` | A link that opens the website in that language |
 
 Every input is optional. Without `messages`, Tara uses the made-up sample and says so. Each message is a `sender` and a `text`, with `minutes_ago` if known, and there can be 30 at most.

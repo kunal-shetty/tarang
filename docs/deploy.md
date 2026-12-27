@@ -40,4 +40,4 @@ cd android
 ./gradlew assembleRelease -Ptarang.backend=https://your-worker.workers.dev
 ```
 
-The [README](../README.md#run-it) explains how to sign it.
+The [developer guide](development.md) explains how to sign it.

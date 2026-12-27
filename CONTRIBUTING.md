@@ -8,7 +8,7 @@ cp backend/.env.example backend/.env
 npm run dev:mock   # a pretend Sarvam: no key, no credits
 ```
 
-The [README](README.md#run-it) covers the Android app and using a real key.
+The [developer guide](docs/development.md) covers the Android app and using a real key.
 
 ## Before you push
 

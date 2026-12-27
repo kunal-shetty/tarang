@@ -2,6 +2,7 @@
 import sample from "../../shared/sample-stories.json";
 /** A finished bulletin in every language, made by `npm run demo:record`. Playing one is free. */
 import saved from "./demo.json";
+import { savedAction, showAction } from "./act.js";
 import { beginGuide, endGuide, guideOn, guideTo } from "./guide.js";
 
 export const stories = [...sample];
@@ -342,6 +343,37 @@ async function findBulletin({ request, only, again }, signal) {
 	}
 }
 
+/** Shows what Tara got ready for a task, or a button that asks her to. */
+function addHelp(item, story) {
+	const ready = savedAction(story);
+	if (ready) {
+		item.append(showAction(ready, story));
+		return;
+	}
+	const ask = document.createElement("button");
+	ask.type = "button";
+	ask.textContent = "Do it for me";
+	const help = async () => {
+		ask.disabled = true;
+		ask.textContent = "One moment";
+		try {
+			const action = await (await call("/act", { story })).json();
+			if (!action.reply && !action.event) {
+				ask.textContent = "Nothing to send for this one";
+				return;
+			}
+			ask.replaceWith(showAction(action, story));
+		} catch (error) {
+			ask.disabled = false;
+			ask.textContent = error.message;
+		}
+	};
+	ask.addEventListener("click", () => {
+		void help();
+	});
+	item.append(ask);
+}
+
 /** One thing to do, with a box to tick and the sender it came from. */
 export function addTask(list, { storyId, text, when }) {
 	const item = document.createElement("li");
@@ -351,10 +383,14 @@ export function addTask(list, { storyId, text, when }) {
 	const words = document.createElement("span");
 	words.textContent = when ? `${text} (${when})` : text;
 	const source = document.createElement("small");
-	source.textContent = `From: ${stories.find((story) => story.id === storyId)?.sender ?? ""}`;
+	const story = stories.find(({ id }) => id === storyId);
+	source.textContent = `From: ${story?.sender ?? ""}`;
 	words.append(source);
 	label.append(box, words);
 	item.append(label);
+	if (story) {
+		addHelp(item, story);
+	}
 	list.append(item);
 }
 

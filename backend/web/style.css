@@ -823,6 +823,54 @@ textarea {
 	margin: 0;
 	line-height: 1.35;
 }
+/* What Tara got ready: a slip for the reply and one for the calendar */
+.ready {
+	display: grid;
+	gap: 10px;
+	margin: 4px 0 8px;
+}
+.tasks .ready {
+	margin-left: 44px;
+}
+.ready > div {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 2px 18px;
+	align-items: center;
+	padding: 10px 14px;
+	border-left: 5px solid var(--teal);
+	background: var(--tooth) var(--paper);
+}
+.ready b {
+	font: 600 1.1rem/1.2 var(--label);
+	color: var(--teal);
+}
+.ready p {
+	grid-column: 1;
+	margin: 0;
+	line-height: 1.4;
+}
+.ready .button {
+	grid-area: 1 / 2 / 3 / 3;
+	min-height: 44px;
+	padding-inline: 14px;
+	font-size: 1.1rem;
+}
+.telegram .ready > div {
+	grid-template-columns: minmax(0, 1fr);
+	background: var(--cream);
+}
+.telegram .ready .button {
+	grid-area: auto;
+	justify-self: start;
+	margin-top: 8px;
+}
+.telegram h3 {
+	margin-top: 18px;
+}
+.telegram > h3:first-child {
+	margin-top: 0;
+}
 .fool blockquote b {
 	display: block;
 	font: 600 1.2rem/1.3 var(--label);
@@ -1941,6 +1989,7 @@ dialog output {
 	.masthead nav a::after {
 		inset: auto 0 -2px;
 	}
+	.ready > div,
 	.pair,
 	.matchboxes,
 	.coupon,
@@ -1951,6 +2000,14 @@ dialog output {
 	}
 	.stories article:nth-child(even) figure {
 		order: 0;
+	}
+	.tasks .ready {
+		margin-left: 0;
+	}
+	.ready .button {
+		grid-area: auto;
+		justify-self: start;
+		margin-top: 6px;
 	}
 	.clip.said {
 		padding-left: 0;

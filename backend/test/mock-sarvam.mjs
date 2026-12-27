@@ -57,10 +57,27 @@ const replies = {
 	}),
 	"/v2/chat/completions": ({ messages, response_format: format }) => {
 		const input = JSON.parse(messages[1].content);
+		if (format.json_schema.name === "action") {
+			const action = {
+				reply: /[\u0900-\u097F]/.test(input.message)
+					? "नमूना जवाब: हाँ, मैं आ जाऊँगा।"
+					: "Sample reply: yes, sure.",
+				event_title: `Sample: ${input.from}`,
+				event_day: "tomorrow",
+				event_time: "",
+				event_place: "",
+			};
+			return { choices: [{ message: { content: JSON.stringify(action) } }] };
+		}
 		const line = (key) => {
 			const news = key === "roundup" ? input.others : [input[key]];
 			return news[0]
-				? news.map((story) => `नमूना खबर ${story.sender} से: ${story.text}`).join(" ")
+				? news
+						.map(
+							(story) =>
+								`नमूना खबर ${story.sender} से आई है, और सुनने वाले के लिए ज़रूरी है: ${story.text.slice(0, 40)}`,
+						)
+						.join(" ")
 				: "नमस्ते, यह नमूना बुलेटिन है।";
 		};
 		const keys = format.json_schema.schema.required;

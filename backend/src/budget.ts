@@ -10,6 +10,8 @@ export const DAILY_LIMITS = {
 	clonedCharacters: 4000,
 	talks: 4,
 	todos: 10,
+	/** Replies and calendar entries, one message at a time. */
+	actions: 100,
 	/** Lines from "Try to fool Tara". One Prism question each, the cheapest call there is. */
 	checks: 100,
 	/** Calls from Cowork. Each one also counts as a bulletin or a to-do list. */

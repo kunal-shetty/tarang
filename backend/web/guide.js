@@ -8,10 +8,10 @@ const bar = byId("guide");
 const STOPS = {
 	gist: ["7 messages went in. This is what needs you.", "#show-box", "#gist"],
 	script: ["Every line comes from one of the messages. Compare them.", "#demo", "#script .now"],
-	tasks: ["Here is your to-do list. Tick things off as you go.", "#needs"],
+	tasks: ["The replies are written and the calendar is filled in. You only press send.", "#needs"],
 	how: ["Three drafts are written, and the most faithful one wins.", ".press", ".chain"],
 	proof: ["96 of 96 facts came through right, and nothing is stored.", ".proof"],
-	yours: ["Your turn. Tap a message, or write your own, and she reads it live.", "#yours"],
+	yours: ["Your turn. Give her a message, an email or a photo, and she gets it done.", "#yours"],
 };
 const NAMES = Object.keys(STOPS);
 /** The stops after Tara has finished speaking, each long enough to read. */

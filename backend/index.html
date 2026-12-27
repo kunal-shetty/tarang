@@ -6,7 +6,7 @@
 		<title>Tarang: your day, on air</title>
 		<meta
 			name="description"
-			content="Tara is a little radio with a face. She turns messages, photos and reminders into a one-minute spoken bulletin, in Hinglish and 11 languages."
+			content="Tara is a little radio with a face. She reads you your messages and mail in a minute, then writes the replies and fills in the calendar, in Hinglish and 11 languages."
 		/>
 		<!-- part:head -->
 		<script>
@@ -28,8 +28,8 @@
 				<div class="pitch">
 					<h1>Your day, <br />on air.</h1>
 					<p class="lede">
-						Too many notifications? Tara, a little radio with a face, reads them and tells you what
-						needs you.
+						Messages, mail and notices, all wanting something. Tara reads them to you in a minute,
+						then writes your replies and fills in your calendar.
 					</p>
 					<div class="desk big" id="radio" role="group" aria-label="Tara, the radio">
 						<button id="play" class="red" type="button">Play the demo</button>
@@ -47,8 +47,11 @@
 			</section>
 			<section class="yours" id="yours" aria-labelledby="yours-title">
 				<div>
-					<h2 id="yours-title">Now put your own message on air</h2>
-					<p>Tap one, or write your own. Tara reads it live, in the language you chose above.</p>
+					<h2 id="yours-title">Now give her anything</h2>
+					<p>
+						A message, an email, a photo of a notice. She reads it to you live, and gets the reply
+						and the calendar entry ready.
+					</p>
 					<div class="chips" id="yours-samples">
 						<button
 							type="button"
@@ -59,10 +62,10 @@
 						</button>
 						<button
 							type="button"
-							data-from="Bank Manager"
-							data-text="Your loan papers are ready. Come before 4 PM on Monday with your PAN card."
+							data-from="Priya, HR"
+							data-text="Subject: Your offer letter&#10;&#10;Hi, congratulations once again! Please sign the attached offer letter and mail it back to us by 5 January. Your joining date is 12 January, 10 AM, at our Powai office. Carry one photo and your degree certificate.&#10;&#10;Regards,&#10;Priya"
 						>
-							Loan papers
+							An email from HR
 						</button>
 						<button
 							type="button"
@@ -78,14 +81,16 @@
 						<label for="yours-text">What does it say?</label>
 						<textarea
 							id="yours-text"
-							maxlength="300"
-							rows="3"
+							maxlength="2000"
+							rows="4"
 							required
-							placeholder="Any language, or a mix"
+							placeholder="Paste a message or an email, in any language"
 						></textarea>
 						<p class="cta">
-							<button id="yours-send" class="red" type="submit">Put it on air</button>
-							<button id="yours-mic" type="button">Say it instead</button>
+							<button id="yours-send" class="red" type="submit">Give it to Tara</button>
+							<button id="yours-photo-button" type="button">Use a photo</button>
+							<button id="yours-mic" type="button">Say it</button>
+							<input id="yours-photo" type="file" accept="image/*" hidden />
 						</p>
 					</form>
 					<output id="yours-note" aria-live="polite"></output>
@@ -94,23 +99,27 @@
 				<div class="yours-side">
 					<div class="perch" data-size="200" data-say="Go on, send me one."></div>
 					<div class="telegram" id="yours-result" hidden>
-						<h3>What Tara wrote</h3>
-						<blockquote id="yours-line"></blockquote>
-						<dl>
-							<div>
-								<dt id="yours-rank"></dt>
-								<dd>how much it matters, beside three other messages</dd>
-							</div>
-							<div>
-								<dt id="yours-faithful"></dt>
-								<dd>Prism’s score for matching your message</dd>
-							</div>
-							<div>
-								<dt id="yours-seconds"></dt>
-								<dd>to rank, write three drafts and check them</dd>
-							</div>
-						</dl>
-						<button type="button" data-clip>Make a clip to share</button>
+						<h3>What she got done</h3>
+						<div id="yours-ready" aria-live="polite"></div>
+						<div id="yours-told" hidden>
+							<h3>What she tells you</h3>
+							<blockquote id="yours-line"></blockquote>
+							<dl>
+								<div>
+									<dt id="yours-rank"></dt>
+									<dd>how much it matters, beside three other messages</dd>
+								</div>
+								<div>
+									<dt id="yours-faithful"></dt>
+									<dd>Prism’s score for matching your message</dd>
+								</div>
+								<div>
+									<dt id="yours-seconds"></dt>
+									<dd>to rank, write three drafts and check them</dd>
+								</div>
+							</dl>
+							<button type="button" data-clip>Make a clip to share</button>
+						</div>
 					</div>
 				</div>
 			</section>

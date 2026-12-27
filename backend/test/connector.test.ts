@@ -59,16 +59,47 @@ describe("Cowork connector", () => {
 				structuredOutput: { tasks: [{ story_id: "m1", task: "Bring milk", when: "7 PM" }] },
 			},
 			"/v1/conversations/c1": {},
-			"/v2/systemone": { answers: { t0: { type: "noul", noul: 0.9 } } },
+			"/v2/systemone": {
+				answers: {
+					t0: { type: "noul", noul: 0.9 },
+					reply_0: { type: "noul", noul: 0.9 },
+					event_0: { type: "noul", noul: 0.9 },
+				},
+			},
+			"/v2/chat/completions": {
+				choices: [
+					{
+						message: {
+							content: JSON.stringify({
+								reply: "Sure, milk by 7.",
+								event_title: "Bring milk",
+								event_day: "today",
+								event_time: "19:00",
+								event_place: "",
+							}),
+						},
+					},
+				],
+			},
 		});
 		const response = await rpc("tools/call", {
 			name: "get_todo_list",
 			arguments: { language: "english", messages: [{ sender: "Aai", text: "Bring milk by 7" }] },
 		});
 		expect(await response.json()).toMatchObject({
-			result: { content: [{ text: "- Bring milk (7 PM), from Aai" }] },
+			result: {
+				content: [
+					{
+						text: [
+							"- Bring milk (7 PM), from Aai",
+							"  Reply, not sent: Sure, milk by 7.",
+							"  Calendar, not saved: Bring milk, today at 19:00",
+						].join("\n"),
+					},
+				],
+			},
 		});
-		expect(spent).toEqual(["connector", "todos"]);
+		expect(spent).toEqual(["connector", "todos", "actions"]);
 	});
 	it("explains a bad language and gives links for free", async () => {
 		spent.length = 0;
