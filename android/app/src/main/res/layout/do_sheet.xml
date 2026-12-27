@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <LinearLayout
+        style="@style/Page"
+        android:background="@drawable/sheet"
+        android:paddingTop="24dp">
+        <TextView
+            style="@style/Print.Title"
+            android:layout_marginBottom="8dp"
+            android:text="@string/do_title"
+            android:textSize="30sp" />
+        <TextView
+            android:id="@+id/do_status"
+            style="@style/Print.Soft"
+            android:accessibilityLiveRegion="polite"
+            android:text="@string/do_working" />
+        <TextView
+            android:id="@+id/do_reply_text"
+            style="@style/Print"
+            android:layout_marginTop="20dp"
+            android:textIsSelectable="true"
+            android:visibility="gone" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/do_reply"
+            style="@style/Press.Red"
+            android:layout_marginTop="10dp"
+            android:text="@string/do_reply"
+            android:visibility="gone" />
+        <TextView
+            android:id="@+id/do_event_text"
+            style="@style/Print"
+            android:layout_marginTop="20dp"
+            android:textIsSelectable="true"
+            android:visibility="gone" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/do_alarm"
+            style="@style/Press.Red"
+            android:layout_marginTop="10dp"
+            android:text="@string/do_alarm_plain"
+            android:visibility="gone" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/do_calendar"
+            style="@style/Press"
+            android:layout_marginTop="10dp"
+            android:text="@string/do_calendar"
+            android:visibility="gone" />
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/do_directions"
+            style="@style/Press"
+            android:layout_marginTop="10dp"
+            android:text="@string/do_directions"
+            android:visibility="gone" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

@@ -18,6 +18,15 @@ const ready = byId("yours-ready");
 
 inputs.push(byId("yours-send"), mic, photoButton);
 
+/** Browsers without field-sizing need help to show the whole message. */
+function fit() {
+	if (!CSS.supports("field-sizing", "content")) {
+		text.style.height = "auto";
+		text.style.height = `${text.scrollHeight + 4}px`;
+	}
+}
+text.addEventListener("input", fit);
+
 const percent = (share) => `${Math.round(share * 100)}%`;
 
 /** Shows the line as soon as it is written, while its voice is still being made. */
@@ -85,6 +94,7 @@ for (const sample of byId("yours-samples").children) {
 	sample.addEventListener("click", () => {
 		from.value = sample.dataset.from;
 		text.value = sample.dataset.text;
+		fit();
 		if (!state.run && !state.recording) {
 			void putOnAir();
 		}
@@ -97,6 +107,7 @@ async function readPhoto(file) {
 	note.textContent = "Reading your photo.";
 	try {
 		({ text: text.value } = await (await call("/read", await shrink(file))).json());
+		fit();
 		from.value ||= "Photo";
 		note.textContent = "Change anything you like, then give it to her.";
 	} catch (error) {
@@ -126,6 +137,7 @@ async function sayIt() {
 		mic.disabled = true;
 		note.textContent = "One moment.";
 		({ text: text.value } = await (await call("/tell", audio)).json());
+		fit();
 		note.textContent = "Change anything you like, then give it to her.";
 	} catch (error) {
 		note.textContent = micTrouble(error);

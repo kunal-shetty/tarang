@@ -4,6 +4,8 @@ import saved from "./actions.json";
 
 const WEEK = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 const HOUR_MS = 3_600_000;
+/** An event without a time gets its alert at 8 the evening before. */
+const EVENING = 20;
 /** Where the made-up messages came from. */
 const MAILS = new Set(["s3"]);
 
@@ -36,13 +38,68 @@ const two = (number) => String(number).padStart(2, "0");
 const stamp = (date) => `${date.getFullYear()}${two(date.getMonth() + 1)}${two(date.getDate())}`;
 const clock = (date) => `T${two(date.getHours())}${two(date.getMinutes())}00`;
 
-/** Google Calendar's own "new event" page, filled in. */
-function calendarLink({ title, day, time, place }, story) {
+/** When it starts, as a date with the time in it. */
+function startOf({ day, time }) {
 	const start = dateOf(day);
+	if (time) {
+		start.setHours(...time.split(":").map(Number));
+	}
+	return start;
+}
+
+/** An hour before, or the evening before if there is no time. Null if that has already passed. */
+export function alertAt(event, now = new Date()) {
+	const alert = startOf(event);
+	if (event.time) {
+		alert.setTime(alert.getTime() - HOUR_MS);
+	} else {
+		alert.setDate(alert.getDate() - 1);
+		alert.setHours(EVENING);
+	}
+	return alert > now ? alert : null;
+}
+
+const clean = (text) => text.replaceAll(/[\\;,]/g, String.raw`\$&`).replaceAll(/\s+/g, " ");
+const utc = (date) => date.toISOString().replaceAll(/[-:]|\.\d+/g, "");
+
+/** A calendar file that rings. Phones and computers open it in their own calendar. */
+function alertFile(event, alert) {
+	const start = startOf(event);
+	const next = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1);
+	const times = event.time
+		? [`DTSTART:${utc(start)}`, `DTEND:${utc(new Date(start.getTime() + HOUR_MS))}`]
+		: [`DTSTART;VALUE=DATE:${stamp(start)}`, `DTEND;VALUE=DATE:${stamp(next)}`];
+	const lines = [
+		"BEGIN:VCALENDAR",
+		"VERSION:2.0",
+		"PRODID:-//Tarang//EN",
+		"BEGIN:VEVENT",
+		`UID:${crypto.randomUUID()}@tarang`,
+		`DTSTAMP:${utc(new Date())}`,
+		...times,
+		`SUMMARY:${clean(event.title)}`,
+		...(event.place ? [`LOCATION:${clean(event.place)}`] : []),
+		"BEGIN:VALARM",
+		"ACTION:DISPLAY",
+		`DESCRIPTION:${clean(event.title)}`,
+		`TRIGGER;VALUE=DATE-TIME:${utc(alert)}`,
+		"END:VALARM",
+		"END:VEVENT",
+		"END:VCALENDAR",
+		"",
+	];
+	return new Blob([lines.join("\r\n")], { type: "text/calendar" });
+}
+
+const directionsLink = (place) =>
+	`https://www.google.com/maps/dir/?${new URLSearchParams({ api: "1", destination: place })}`;
+
+/** Google Calendar's own "new event" page, filled in. */
+function calendarLink(event, story) {
+	const { title, time, place } = event;
+	const start = startOf(event);
 	let dates;
 	if (time) {
-		const [hour, minute] = time.split(":").map(Number);
-		start.setHours(hour, minute);
 		const end = new Date(start.getTime() + HOUR_MS);
 		dates = `${stamp(start)}${clock(start)}/${stamp(end)}${clock(end)}`;
 	} else {
@@ -66,20 +123,15 @@ function replyLink(reply, story) {
 	return `mailto:${to}?subject=${encodeURIComponent(`Re: ${subject}`)}&body=${encodeURIComponent(reply)}`;
 }
 
-function whenOf({ day, time }) {
-	const date = dateOf(day);
+const timeOf = (date) => date.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
+
+function whenOf(date, withTime) {
 	const words = date.toLocaleDateString("en-IN", {
 		weekday: "short",
 		day: "numeric",
 		month: "short",
 	});
-	if (!time) {
-		return words;
-	}
-	const [hour, minute] = time.split(":").map(Number);
-	date.setHours(hour, minute);
-	const at = date.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
-	return `${words}, ${at}`;
+	return withTime ? `${words}, ${timeOf(date)}` : words;
 }
 
 function button(words, href) {
@@ -92,27 +144,46 @@ function button(words, href) {
 	return link;
 }
 
-function row(kind, words, link) {
+function row(kind, words, links) {
 	const item = document.createElement("div");
 	const label = document.createElement("b");
 	label.textContent = kind;
 	const text = document.createElement("p");
 	text.textContent = words;
-	item.append(label, text, link);
+	const buttons = document.createElement("div");
+	buttons.className = "do";
+	buttons.append(...links);
+	item.append(label, text, buttons);
 	return item;
 }
 
-/** The two things she got ready, each with the button that opens it. */
+function eventRow(event, story) {
+	const alert = alertAt(event);
+	const links = [button("Add to calendar", calendarLink(event, story))];
+	let words = `${event.title}, ${whenOf(startOf(event), Boolean(event.time))}`;
+	if (alert) {
+		const link = button("Set an alert", URL.createObjectURL(alertFile(event, alert)));
+		link.removeAttribute("target");
+		link.download = "tara-alert.ics";
+		links.push(link);
+		words += `. Alert ${event.time ? `at ${timeOf(alert)}` : `on ${whenOf(alert, true)}`}`;
+	}
+	if (event.place) {
+		links.push(button("Directions", directionsLink(event.place)));
+	}
+	return row("Your calendar", words, links);
+}
+
+/** What she got ready, each with the buttons that open it. */
 export function showAction({ reply, event }, story) {
 	const box = document.createElement("div");
 	box.className = "ready";
 	if (reply) {
 		const words = isMail(story) ? "Reply by email" : "Reply on WhatsApp";
-		box.append(row("Your reply", reply, button(words, replyLink(reply, story))));
+		box.append(row("Your reply", reply, [button(words, replyLink(reply, story))]));
 	}
 	if (event) {
-		const words = `${event.title}, ${whenOf(event)}`;
-		box.append(row("Your calendar", words, button("Add to calendar", calendarLink(event, story))));
+		box.append(eventRow(event, story));
 	}
 	return box;
 }

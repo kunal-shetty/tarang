@@ -4,6 +4,9 @@
 
 - Tara gets things done: a reply in the sender's language and a calendar entry for every message that needs one, each a button away from WhatsApp, mail or Google Calendar
 - Give her anything: a pasted email or a photo of a notice, as well as a message
+- Set an alert an hour before, and get directions if the message names a place
+- App 1.2: "Do it for me" on every message, with real alarms
+- The box for your own message grows to show all of it
 - The Cowork connector's to-do list now comes with drafted replies and calendar entries
 - A shorter README, with guides for the app and for developers
 - Play a saved demo in all 12 languages with one click, and a guide that shows you round the page

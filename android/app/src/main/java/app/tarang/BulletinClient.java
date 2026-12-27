@@ -67,6 +67,13 @@ final class BulletinClient {
         }
     }
 
+    /** A reply and a calendar entry for one story. */
+    JSONObject act(JSONObject story) throws IOException, JSONException {
+        try (Response response = post("/act", new JSONObject().put("story", story))) {
+            return new JSONObject(response.body().string());
+        }
+    }
+
     /** Sends a recording to /ask or /tell. */
     JSONObject listen(String path, File recording) throws IOException, JSONException {
         try (Response response = post(path, RequestBody.create(recording, AUDIO))) {

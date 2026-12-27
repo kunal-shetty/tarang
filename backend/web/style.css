@@ -779,6 +779,11 @@ textarea {
 	font: 1.15rem/1.45 var(--text);
 	resize: vertical;
 }
+/* The box grows with the message, so all of it can be read */
+textarea {
+	min-height: 130px;
+	field-sizing: content;
+}
 ::placeholder {
 	color: var(--soft);
 	opacity: 1;
@@ -832,6 +837,12 @@ textarea {
 .tasks .ready {
 	margin-left: 44px;
 }
+.ready .do {
+	display: flex;
+	flex-wrap: wrap;
+	grid-area: 1 / 2 / 3 / 3;
+	gap: 10px;
+}
 .ready > div {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) auto;
@@ -851,7 +862,6 @@ textarea {
 	line-height: 1.4;
 }
 .ready .button {
-	grid-area: 1 / 2 / 3 / 3;
 	min-height: 44px;
 	padding-inline: 14px;
 	font-size: 1.1rem;
@@ -860,9 +870,8 @@ textarea {
 	grid-template-columns: minmax(0, 1fr);
 	background: var(--cream);
 }
-.telegram .ready .button {
+.telegram .ready .do {
 	grid-area: auto;
-	justify-self: start;
 	margin-top: 8px;
 }
 .telegram h3 {
@@ -2004,9 +2013,8 @@ dialog output {
 	.tasks .ready {
 		margin-left: 0;
 	}
-	.ready .button {
+	.ready .do {
 		grid-area: auto;
-		justify-self: start;
 		margin-top: 6px;
 	}
 	.clip.said {

@@ -40,6 +40,7 @@ public final class Reminder extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         // Android forgets alarms when the phone restarts or the app is updated, so this sets it again.
         if (REMIND.equals(intent.getAction())) remind(context);
+        else Alarms.setAgain(context);
         schedule(context);
     }
 

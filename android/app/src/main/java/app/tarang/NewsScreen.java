@@ -37,6 +37,7 @@ public final class NewsScreen extends Screen {
             slip.<TextView>findViewById(R.id.story_sender).setText(story.sender());
             slip.<TextView>findViewById(R.id.story_time).setText(Print.ago(requireContext(), story.time()));
             slip.<TextView>findViewById(R.id.story_text).setText(story.text());
+            slip.findViewById(R.id.story_do).setOnClickListener(view -> DoSheet.open(host(), story));
             list.addView(slip);
         }
     }

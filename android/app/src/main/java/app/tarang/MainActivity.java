@@ -179,9 +179,17 @@ public final class MainActivity extends AppCompatActivity {
         new Listener(this).setReminder(index);
         Reminder.schedule(this);
         radio.refresh();
-        if (index == 0 || mayNotify(this)) return;
+        if (index > 0) withNotifications(() -> {});
+    }
+
+    void withNotifications(Runnable action) {
+        if (mayNotify(this)) {
+            action.run();
+            return;
+        }
         ask(() -> {
-            if (!mayNotify(this)) Toast.makeText(this, R.string.needs_notifications, Toast.LENGTH_LONG).show();
+            if (mayNotify(this)) action.run();
+            else Toast.makeText(this, R.string.needs_notifications, Toast.LENGTH_LONG).show();
         }, Manifest.permission.POST_NOTIFICATIONS);
     }
 

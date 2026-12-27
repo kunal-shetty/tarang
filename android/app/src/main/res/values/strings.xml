@@ -69,6 +69,23 @@
     <string name="todo_done">Done</string>
     <string name="todo_not_done">Not done</string>
 
+    <!-- Do it for me -->
+    <string name="do_it">Do it for me</string>
+    <string name="do_title">Let me do it</string>
+    <string name="do_working">Writing your reply and finding the time…</string>
+    <string name="do_ready">All ready. Nothing is sent until you press send.</string>
+    <string name="do_nothing">Nothing to answer or remember here, so I left it alone.</string>
+    <string name="do_reply">Reply</string>
+    <string name="do_event">%1$s\n%2$s</string>
+    <string name="do_alarm_plain">Set an alarm</string>
+    <string name="do_alarm">Set an alarm: %1$s</string>
+    <string name="do_alarm_set">Alarm set</string>
+    <string name="do_calendar">Add to calendar</string>
+    <string name="do_directions">Directions</string>
+    <string name="do_no_app">No app on this phone can do that.</string>
+    <string name="alarm_channel">Alarms</string>
+    <string name="alarm_text">Tara set this alarm for you.</string>
+
     <!-- Tabs -->
     <string name="tab_radio">Radio</string>
     <string name="tab_news">News</string>

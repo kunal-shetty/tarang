@@ -2,7 +2,7 @@
   <a href="https://tarang.kunalshetty567.workers.dev"><img src="docs/media/tarang.svg" width="100%" alt="Tarang: your day, on air. Tara, a red radio with a face, reads your messages aloud."></a>
 </h1>
 
-<p align="center"><strong>She reads your messages and mail to you, then writes the replies and fills in the calendar. You press send.</strong></p>
+<p align="center"><strong>She reads your messages and mail to you, then writes the replies, fills in the calendar and sets the alarms. You press send.</strong></p>
 
 <p align="center">
   <a href="https://tarang.kunalshetty567.workers.dev"><strong>Listen live</strong></a> &nbsp;·&nbsp;
@@ -34,13 +34,13 @@ Those are real answers from Sarvam 105B. She replies in the language of the mess
 Open [the demo](https://tarang.kunalshetty567.workers.dev) and press **Play the demo**. There is no sign-in and nothing to install.
 
 1. Seven made-up messages go in. Tara reads you what matters, in any of 12 Indian languages.
-2. Each thing to do comes with its reply written and its calendar entry filled in. Press a button to open it in WhatsApp, mail or Google Calendar.
+2. Each thing to do comes with its reply written and its calendar entry filled in. Buttons open it in WhatsApp, mail or Google Calendar, set an alert and show the way there.
 3. **Give her anything:** paste a message or an email, or use a photo of a notice. She does the same with it, live.
 4. **Try to fool her:** change a time in one of her lines and see whether Prism lets it on air.
 
 ## Your real messages and mail
 
-- **On your phone:** the [Android app](docs/app.md) reads notifications from the apps you choose, mail included, and keeps a to-do list on the home screen. The reply and calendar buttons are on the website so far.
+- **On your phone:** the [Android app](docs/app.md) reads notifications from the apps you choose, mail included, and keeps a to-do list on the home screen. From version 1.2, **Do it for me** on any message also writes the reply, sets a real alarm, fills in the calendar and opens directions.
 - **In Sarvam Cowork:** connect Gmail or a calendar there, add [Tarang's connector](docs/cowork.md), and an agent can bring you a bulletin, a to-do list and drafted replies every morning.
 
 ## The proof
