@@ -6,6 +6,9 @@
 - Put your own message on air: type it, say it or tap a sample, and Tara reads it live
 - Try to fool Tara: change one of her lines and see whether Prism lets it on air
 - Make a clip to share: a tall MP4 of Tara reading your news, made in the browser
+- Measured 24 real bulletins: 96 of 96 facts were right
+- The first run found Tara passing on a hidden order without a warning in 5 of 12 bulletins. She now says that it may not be true, and a second run found 0 of 12
+- Raised the daily limit to 60 live bulletins
 
 ## 26 December 2026
 

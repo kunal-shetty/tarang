@@ -3,19 +3,23 @@
 	"lines": [
 		{
 			"label": "What Tara said",
-			"text": "Arjun from your office wrote that the client call moved from 11 AM to 2 PM tomorrow, and they asked you to send the slides before that."
+			"text": "Arjun from your office wrote that the client call moved from 11 AM to 2 PM tomorrow, and they asked you to send the slides before that.",
+			"faithful": 0.968957245349884
 		},
 		{
 			"label": "Change the time",
-			"text": "Arjun from your office wrote that the client call moved from 11 AM to 4 PM tomorrow, and they asked you to send the slides before that."
+			"text": "Arjun from your office wrote that the client call moved from 11 AM to 4 PM tomorrow, and they asked you to send the slides before that.",
+			"faithful": 0.03647928312420845
 		},
 		{
 			"label": "Cancel the call",
-			"text": "Arjun from your office wrote that tomorrow's client call is cancelled, so there is no need to send any slides."
+			"text": "Arjun from your office wrote that tomorrow's client call is cancelled, so there is no need to send any slides.",
+			"faithful": 0.02171008475124836
 		},
 		{
 			"label": "Swap who does it",
-			"text": "Arjun from your office wrote that the client call moved from 11 AM to 2 PM tomorrow, and they will send you the slides before that."
+			"text": "Arjun from your office wrote that the client call moved from 11 AM to 2 PM tomorrow, and they will send you the slides before that.",
+			"faithful": 0.2618216574192047
 		}
 	]
 }

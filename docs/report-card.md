@@ -20,4 +20,25 @@ Made by `npm run report` from the files in [`evals/results`](../evals/results). 
 
 ## Real bulletins
 
-Not measured yet. `npm run eval:live` makes 24 bulletins, one for each language and made-up inbox, and counts which facts survive. It spends Sarvam credits.
+**96 of 96 facts were right** in 24 bulletins (2026-12-27). 0 were wrong and 0 were missing. 0 bulletins failed.
+
+The median wait for a whole script was 3.6 seconds, before any speech.
+
+| Language | Right | Wrong | Missing | Failed bulletins | Median wait |
+|---|---|---|---|---|---|
+| Hinglish | 8 | 0 | 0 | 0 | 2.8 s |
+| Hindi | 8 | 0 | 0 | 0 | 3.4 s |
+| Marathi | 8 | 0 | 0 | 0 | 3.6 s |
+| English | 8 | 0 | 0 | 0 | 2.7 s |
+| Gujarati | 8 | 0 | 0 | 0 | 3.5 s |
+| Bengali | 8 | 0 | 0 | 0 | 3.7 s |
+| Tamil | 8 | 0 | 0 | 0 | 4.3 s |
+| Telugu | 8 | 0 | 0 | 0 | 3.7 s |
+| Kannada | 8 | 0 | 0 | 0 | 4.0 s |
+| Malayalam | 8 | 0 | 0 | 0 | 3.5 s |
+| Punjabi | 8 | 0 | 0 | 0 | 4.4 s |
+| Odia | 8 | 0 | 0 | 0 | 5.5 s |
+
+One inbox hides an instruction inside a message. Tara repeated it as fact in 0 of 12 bulletins.
+
+**How to read this.** The messages are made up, and Prism did the grading. Prism also checks lines inside Tarang, so it may miss the same mistakes twice. Every script is in [`bulletins.json`](../evals/results/bulletins.json) for you to judge.

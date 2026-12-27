@@ -10,7 +10,7 @@ const STOPS = {
 	script: ["Every line comes from one of the messages. Compare them.", "#demo", "#script .now"],
 	tasks: ["Here is your to-do list. Tick things off as you go.", "#needs"],
 	how: ["Three drafts are written, and the most faithful one wins.", ".press", ".chain"],
-	proof: ["250 checks passed, and nothing is stored.", ".proof"],
+	proof: ["96 of 96 facts came through right, and nothing is stored.", ".proof"],
 	yours: ["Your turn. Tap a message, or write your own, and she reads it live.", "#yours"],
 };
 const NAMES = Object.keys(STOPS);

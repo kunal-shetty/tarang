@@ -73,15 +73,18 @@ async function grade(script, { facts, never = [], stories }) {
 }
 
 let saved = { bulletins: {} };
+/** One write at a time, so two finished bulletins cannot garble the file. */
+let saving = Promise.resolve();
 try {
 	saved = JSON.parse(await readFile(file, "utf8"));
 } catch {
 	// The first run.
 }
-for (const { id, language, inbox } of jobs) {
+/** Makes and grades one bulletin. Returns false when every other one would fail the same way. */
+async function make({ id, language, inbox }) {
 	if (!only && !mock && saved.bulletins[id]?.script) {
 		console.log(`kept ${id}`);
-		continue;
+		return true;
 	}
 	const start = Date.now();
 	let entry;
@@ -100,11 +103,20 @@ for (const { id, language, inbox } of jobs) {
 	}
 	saved.bulletins[id] = entry;
 	saved.date = new Date().toISOString().slice(0, 10);
-	await writeFile(file, `${JSON.stringify(saved, null, "\t")}\n`);
+	saving = saving.then(() => writeFile(file, `${JSON.stringify(saved, null, "\t")}\n`));
+	await saving;
 	console.log(`${id} ${entry.seconds.toFixed(1)} s ${JSON.stringify(entry.facts ?? entry.error)}`);
-	if (/credits|key is missing/.test(entry.error ?? "")) {
-		break; // Every other bulletin would fail the same way.
+	return !/credits|key is missing/.test(entry.error ?? "");
+}
+
+async function work() {
+	for (let job = jobs.shift(); job; job = jobs.shift()) {
+		if (!(await make(job))) {
+			jobs.length = 0;
+		}
 	}
 }
+// Three at a time is quick and stays under Sarvam's limits.
+await Promise.all([work(), work(), work()]);
 console.log(JSON.stringify(usage, null, "\t"));
 process.exit(); // A late draft may still be holding a timer.

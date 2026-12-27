@@ -32,6 +32,13 @@ The demo then guides itself, scrolling to each part with a caption. Scroll or pr
 1. Seven made-up messages go in, and within seconds **the things you need to do** come out.
 2. Tara reads you the top stories, with each line beside the message it came from.
 3. You see your **to-do list**, how she makes a bulletin, and the proof that you can trust it.
+4. Then it is **your turn**.
+
+### Your turn
+
+- **Put your own message on air.** Tap a sample, type one or say it. Tara ranks it, writes it and reads it live, and you see Prism’s score for her line.
+- **Try to fool Tara.** Change the time in one of her lines and press **Check it**. Prism compares it with the message, and a line under 30% never goes on air.
+- **Make a clip to share.** Your browser turns what you heard into a tall MP4 with captions, for WhatsApp or Instagram.
 
 Press **Hear the full bulletin** under the languages for the rest of the news.
 
@@ -41,6 +48,9 @@ The demo is a saved bulletin that Tara really made with Sarvam, one for each of 
 
 | | |
 |---|---|
+| **96 of 96** | facts right in 24 real bulletins, two in each of the 12 languages, graded by Prism ([report card](docs/report-card.md)) |
+| **0 of 12** | bulletins fell for a message that ordered Tara to announce something |
+| **3.6 seconds** | the median wait for a finished script |
 | **250 of 250** | offline checks passed, across all 12 languages ([report card](docs/report-card.md)) |
 | **3 drafts, 1 winner** | two models write each bulletin, and Prism checks every news line against its message |
 | **11 Sarvam products** | each with a real job, linked to its code below |
@@ -159,6 +169,7 @@ The to-do agent, `tara-todo`, is kept in `backend/agent/todo.json` and shows up 
 | `npm run check` | Looks for secrets, then checks formatting, lint and types |
 | `npm test` | Runs the backend tests and 250 offline checks |
 | `npm run eval:live` | Makes real bulletins and counts the facts that survive. Uses credits |
+| `npm run checks:record` | Scores the ready-made lines in “Try to fool Tara”. Uses a few credits |
 | `npm run demo:record` | Records the bulletins the website plays. Uses credits, and needs ffmpeg |
 | `npm run check:live` | Checks the live site, without using credits |
 | `npm run deploy` | Runs all the checks, deploys, then checks the live site |
