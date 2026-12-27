@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://tarang.kunalshetty567.workers.dev"><strong>Listen live</strong></a> &nbsp;·&nbsp;
-  <a href="https://youtu.be/n4dmw33Mg_0"><strong>Watch the demo</strong></a> &nbsp;·&nbsp;
+  <a href="https://youtu.be/SloAy8u5Ww8"><strong>Watch the demo</strong></a> &nbsp;·&nbsp;
   <a href="https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk"><strong>Get the Android app</strong></a> &nbsp;·&nbsp;
   <a href="docs/report-card.md"><strong>Report card</strong></a> &nbsp;·&nbsp;
   <a href="docs/development.md"><strong>Run it</strong></a>
@@ -15,8 +15,8 @@
 <p align="center"><sub>Sarvam Year-End Hackathon 2026 · Track: Stop Procrastinating</sub></p>
 
 <p align="center">
-  <a href="https://youtu.be/n4dmw33Mg_0"><img src="docs/media/demo.webp" width="760" alt="Moments from the demo video: notifications rush past, dots gather into Tara's face, and she reads the news."></a>
-  <br><sub>Click to watch the whole demo, 98 seconds with sound</sub>
+  <a href="https://youtu.be/SloAy8u5Ww8"><img src="docs/media/demo.webp" width="760" alt="Moments from the demo video: unanswered messages rush past, then Tara writes the replies and fills in the calendar."></a>
+  <br><sub>Click to watch the whole demo, 80 seconds with sound</sub>
 </p>
 
 **Tarang is an agent for the small things you keep putting off.** The reply you owe, the date you meant to note, the notice on the fridge. Tara, a little radio with a face, goes through your messages, mail and photos, tells you in a minute what needs you, and has each one almost done.
