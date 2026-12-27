@@ -23,14 +23,26 @@
 
 "Spend less time on my phone" usually fails at the first notification: you pick it up to check one message and look up twenty minutes later. With Tarang, one minute of listening tells you what needs you today, and the rest can wait.
 
-## Try it in a minute
+## Try it with one click
 
-1. Open the [live radio](https://tarang.kunalshetty567.workers.dev), choose a language and press **Play**. There is nothing to install.
-2. Compare **What Tara said** with **What she was given** beside it.
-3. In the [studio](https://tarang.kunalshetty567.workers.dev/studio), press **Ask Tara** and say “sirf family ki khabar sunao”.
-4. Press **Make my to-do list** to see what the messages ask of you.
+Open the [demo](https://tarang.kunalshetty567.workers.dev) and press **Play the demo**, or tap a language. There is no sign-in and nothing to install.
 
-The website uses made-up messages and has a daily limit. The [Android app](https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk) (Android 8 or newer) does the same until you choose which apps Tara may read. Then she reads your real ones.
+1. Seven made-up messages go in, and within seconds **the things you need to do** come out.
+2. Tara reads you the top stories meanwhile. Press **Hear the full bulletin** for the rest.
+3. Compare **What Tara said** with **What she was given**, line by line.
+
+The demo is a saved bulletin that Tara really made with Sarvam, one for each of the 12 languages, so it always plays. To try her live, open the [studio](https://tarang.kunalshetty567.workers.dev/studio), press **Ask Tara** and say “sirf family ki khabar sunao”. Live turns have a daily limit.
+
+## The proof
+
+| | |
+|---|---|
+| **250 of 250** | offline checks passed, across all 12 languages ([report card](docs/report-card.md)) |
+| **3 drafts, 1 winner** | two models write each bulletin, and Prism checks every news line against its message |
+| **11 Sarvam products** | each with a real job, linked to its code below |
+| **0 messages stored** | on our server, along with 0 photos and 0 recordings |
+
+The [Android app](https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk) (Android 8 or newer) does the same until you choose which apps Tara may read. Then she reads your real ones.
 
 ## Sarvam inside
 
@@ -65,7 +77,7 @@ A newsreader that gets your meeting time wrong is worse than none.
 
 - **Three drafts, one winner.** Two models write the script. Prism scores every news line against its source, the most faithful draft wins, and lines that still look wrong are dropped.
 - **Messages cannot give orders.** If one says "ignore your rules", Tara is told to report it as a message and never follow it.
-- **250 offline checks** cover the rules behind this in all 12 languages. See the [report card](docs/report-card.md) and [how the evals work](evals/README.md).
+- **Checked offline** in all 12 languages. See the [report card](docs/report-card.md) and [how the evals work](evals/README.md).
 
 ## Talking to Tara
 
@@ -143,6 +155,7 @@ The to-do agent, `tara-todo`, is kept in `backend/agent/todo.json` and shows up 
 | `npm run check` | Looks for secrets, then checks formatting, lint and types |
 | `npm test` | Runs the backend tests and 250 offline checks |
 | `npm run eval:live` | Makes real bulletins and counts the facts that survive. Uses credits |
+| `npm run demo:record` | Records the bulletins the website plays. Uses credits, and needs ffmpeg |
 | `npm run check:live` | Checks the live site, without using credits |
 | `npm run deploy` | Runs all the checks, deploys, then checks the live site |
 

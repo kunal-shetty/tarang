@@ -16,6 +16,7 @@
 		"eval": "node --no-warnings --import ./evals/register.mjs evals/offline.mjs",
 		"eval:mock": "node scripts/eval-mock.mjs",
 		"eval:live": "node --no-warnings --env-file=backend/.env --import ./evals/register.mjs evals/bulletins.mjs",
+		"demo:record": "node --no-warnings --env-file=backend/.env --import ./evals/register.mjs scripts/record-demo.mjs",
 		"report": "node scripts/report.mjs",
 		"deploy": "bash deploy/deploy.sh"
 	},

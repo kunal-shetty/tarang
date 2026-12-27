@@ -28,105 +28,152 @@
 				<div class="pitch">
 					<h1>Your day, <br />on air.</h1>
 					<p class="lede">
-						Tara is a little radio with a face. Give her your messages, notices and reminders, and
-						she tells you what matters in about a minute, in your language.
+						Too many notifications? Tara, a little radio with a face, reads them and tells you what
+						needs you.
 					</p>
-					<!-- part:desk -->
-					<p class="hint">
-						Nothing to install. She runs live here, on made-up messages.
-						<a href="/studio">See everything she can do</a>
-					</p>
+					<div class="desk big" id="radio" role="group" aria-label="Tara, the radio">
+						<button id="play" class="red" type="button">Play the demo</button>
+						<output id="status" aria-live="polite">7 messages waiting</output>
+					</div>
+					<p class="pick" id="pick">Or tap your language</p>
+					<div id="languages" class="chips" role="group" aria-labelledby="pick"></div>
+					<button id="full" type="button" hidden>Hear the full bulletin</button>
+					<select id="language" aria-label="Language" hidden></select>
 				</div>
-				<!-- part:stage -->
+				<div class="show-box" id="show-box">
+					<!-- part:stage -->
+					<ul class="gist" id="gist" aria-label="What needs you" hidden></ul>
+				</div>
 			</section>
 			<!-- part:news -->
-			<section class="day" aria-labelledby="day-title">
+			<section class="press" aria-labelledby="press-title">
 				<div class="head">
-					<h2 id="day-title">A day with Tara</h2>
-					<p>An example. Your day sets the programme.</p>
+					<h2 id="press-title">How she does it</h2>
+					<p><a href="/how-it-works">See all six steps</a></p>
 				</div>
-				<ol class="schedule">
+				<ol class="chain">
 					<li>
-						<p class="clock">7:00 <small>am</small></p>
-						<div class="perch" data-size="130" data-say="Good morning!"></div>
-						<div>
-							<h3>Morning chai</h3>
-							<p>
-								Cowork runs on a schedule, so your mail and calendar are a bulletin before the water
-								boils.
-							</p>
-						</div>
+						<b>7</b>
+						<h3>messages in</h3>
+						<p>
+							Hindi, Marathi, English or a mix. Each is scored, so a moved meeting comes before a
+							shoe sale.
+						</p>
 					</li>
 					<li>
-						<p class="clock">9:15 <small>am</small></p>
-						<div class="perch" data-size="130" data-say="Got your keys?"></div>
-						<div>
-							<h3>Out of the door</h3>
-							<p>
-								One tap on the widget. She keeps talking with the screen off and the phone in your
-								pocket.
-							</p>
-						</div>
+						<b>3</b>
+						<h3>drafts written</h3>
+						<p>Two models write the script separately, so there is always something to compare.</p>
 					</li>
 					<li>
-						<p class="clock">1:30 <small>pm</small></p>
-						<div class="perch" data-size="130" data-say="I heard my name."></div>
-						<div>
-							<h3>Hands in the atta</h3>
-							<p>
-								Say “Tara” and ask for the news. Your phone hears her name by itself, without the
-								internet.
-							</p>
-						</div>
+						<b>1</b>
+						<h3>draft wins</h3>
+						<p>Every line is checked against its message. Lines that look wrong are dropped.</p>
 					</li>
 					<li>
-						<p class="clock">6:00 <small>pm</small></p>
-						<div class="perch" data-size="130" data-say="Let me read that."></div>
-						<div>
-							<h3>A notice in the lift</h3>
-							<p>Take a photo. She skips the letterhead and tells you when the water goes off.</p>
-						</div>
-					</li>
-					<li>
-						<p class="clock">9:30 <small>pm</small></p>
-						<div class="perch" data-size="130" data-say="Good night. Shut the gate."></div>
-						<div>
-							<h3>After dinner</h3>
-							<p>
-								Ask for a to-do list, see what tomorrow needs, and leave the phone on the table.
-							</p>
-						</div>
+						<b>60</b>
+						<h3>seconds, or about that</h3>
+						<p>The first line plays while the rest are still being voiced.</p>
 					</li>
 				</ol>
 			</section>
-			<div class="crease" aria-hidden="true"></div>
-			<section class="set" aria-labelledby="set-title">
+			<section aria-labelledby="proof-title">
 				<div class="head">
-					<h2 id="set-title">Know your set</h2>
-					<p>From the leaflet that came in the box.</p>
+					<h2 id="proof-title">Can you trust her?</h2>
+					<p>
+						<a href="https://github.com/kunal-shetty/tarang/blob/main/docs/report-card.md"
+							>Read the report card</a
+						>
+					</p>
 				</div>
-				<div class="diagram">
-					<dl>
-						<div>
-							<dt>Handle</dt>
-							<dd>For carrying the news from the kitchen to the balcony.</dd>
-						</div>
-						<div>
-							<dt>Dial</dt>
-							<dd>The needle hunts while she sorts your messages and writes the script.</dd>
-						</div>
-					</dl>
-					<div class="perch" data-size="330" data-stay data-say="That’s me!"></div>
-					<dl>
-						<div>
-							<dt>Eyes</dt>
-							<dd>They follow your pointer. When the signal is lost, they close.</dd>
-						</div>
-						<div>
-							<dt>Mouth</dt>
-							<dd>It moves only on air. She has nothing to add between bulletins.</dd>
-						</div>
-					</dl>
+				<ul class="figures">
+					<li>
+						<b>250</b>
+						<p>offline checks passed, in all 12 languages</p>
+					</li>
+					<li>
+						<b>11</b>
+						<p>Sarvam products, each with a real job</p>
+					</li>
+					<li>
+						<b>0</b>
+						<p>messages, photos or recordings stored on our server</p>
+					</li>
+				</ul>
+			</section>
+			<section class="film" id="watch" aria-labelledby="watch-title">
+				<div class="film-in">
+					<div>
+						<h2 id="watch-title">Now showing: Tara, in 98 seconds</h2>
+						<p>
+							“Spend less time on my phone” usually fails at the first notification. Watch what
+							happens when you leave it on the table.
+						</p>
+						<div class="perch" data-size="150" data-say="I’m in this one."></div>
+					</div>
+					<iframe
+						src="https://www.youtube-nocookie.com/embed/n4dmw33Mg_0?rel=0"
+						title="Tarang demo video"
+						loading="lazy"
+						allow="encrypted-media; picture-in-picture; fullscreen"
+						allowfullscreen
+					></iframe>
+				</div>
+			</section>
+			<section class="labels" aria-labelledby="give-title">
+				<div class="head"><h2 id="give-title">Four ways to give Tara the news</h2></div>
+				<ul class="matchboxes">
+					<li class="teal">
+						<!-- part:art-share -->
+						<h3>Share it</h3>
+						<p>
+							Tap Share in any app and pick Tara. She sums it up aloud and keeps it for your next
+							bulletin.
+						</p>
+						<small>Android app</small>
+					</li>
+					<li class="red">
+						<!-- part:art-photo -->
+						<h3>Show it</h3>
+						<p>
+							Take a photo of the notice in the lift or the school circular. She reads you the part
+							you need.
+						</p>
+						<small>Studio and app</small>
+					</li>
+					<li class="gold">
+						<!-- part:art-say -->
+						<h3>Say it</h3>
+						<p>Speak a reminder the way you would to a friend. The “umm”s are left out.</p>
+						<small>Studio and app</small>
+					</li>
+					<li class="maroon">
+						<!-- part:art-collect -->
+						<h3>Let her collect it</h3>
+						<p>
+							Choose which apps she may read, and she gathers their notifications through the day.
+						</p>
+						<small>Android app</small>
+					</li>
+				</ul>
+			</section>
+			<section class="coupon" aria-labelledby="get-title">
+				<div class="coupon-perch">
+					<div class="perch" data-size="240" data-say="Take me with you!"></div>
+				</div>
+				<div>
+					<h2 id="get-title">Take her home</h2>
+					<p>
+						On an Android phone, Tara sits on your home screen. One tap and she is on air, even with
+						the screen off.
+					</p>
+					<p class="cta">
+						<a
+							class="button red"
+							href="https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk"
+							>Download for Android</a
+						><a class="button" href="/get-the-app">See how to set it up</a>
+					</p>
 				</div>
 			</section>
 			<section class="days" aria-labelledby="days-title">
@@ -265,206 +312,6 @@
 					<button type="button" id="next" aria-label="Next page">Next</button>
 				</div>
 				<p class="more"><a href="/radio-days">Read the whole radio days edition</a></p>
-			</section>
-			<div class="perch floor" data-size="130" data-say="Those were the days."></div>
-			<section class="labels" aria-labelledby="give-title">
-				<div class="head"><h2 id="give-title">Four ways to give Tara the news</h2></div>
-				<ul class="matchboxes">
-					<li class="teal">
-						<!-- part:art-share -->
-						<h3>Share it</h3>
-						<p>
-							Tap Share in any app and pick Tara. She sums it up aloud and keeps it for your next
-							bulletin.
-						</p>
-						<small>Android app</small>
-					</li>
-					<li class="red">
-						<!-- part:art-photo -->
-						<h3>Show it</h3>
-						<p>
-							Take a photo of the notice in the lift or the school circular. She reads you the part
-							you need.
-						</p>
-						<small>Studio and app</small>
-					</li>
-					<li class="gold">
-						<!-- part:art-say -->
-						<h3>Say it</h3>
-						<p>Speak a reminder the way you would to a friend. The “umm”s are left out.</p>
-						<small>Studio and app</small>
-					</li>
-					<li class="maroon">
-						<!-- part:art-collect -->
-						<h3>Let her collect it</h3>
-						<p>
-							Choose which apps she may read, and she gathers their notifications through the day.
-						</p>
-						<small>Android app</small>
-					</li>
-				</ul>
-			</section>
-			<section class="press" aria-labelledby="press-title">
-				<div class="head">
-					<h2 id="press-title">Behind the curtain</h2>
-					<p><a href="/how-it-works">See all six steps</a></p>
-				</div>
-				<ol class="chain">
-					<li>
-						<b>7</b>
-						<h3>messages in</h3>
-						<p>
-							Hindi, Marathi, English or a mix. Each is scored, so a moved meeting comes before a
-							shoe sale.
-						</p>
-					</li>
-					<li>
-						<b>3</b>
-						<h3>drafts written</h3>
-						<p>Two models write the script separately, so there is always something to compare.</p>
-					</li>
-					<li>
-						<b>1</b>
-						<h3>draft wins</h3>
-						<p>Every line is checked against its message. Lines that look wrong are dropped.</p>
-					</li>
-					<li>
-						<b>60</b>
-						<h3>seconds, or about that</h3>
-						<p>The first line plays while the rest are still being voiced.</p>
-					</li>
-				</ol>
-			</section>
-			<section class="film" id="watch" aria-labelledby="watch-title">
-				<div class="film-in">
-					<div>
-						<h2 id="watch-title">Now showing: Tara, in 98 seconds</h2>
-						<p>
-							“Spend less time on my phone” usually fails at the first notification. You pick it up
-							to check one message and look up twenty minutes later. Watch what happens when you
-							leave it on the table.
-						</p>
-						<div class="perch" data-size="150" data-say="I’m in this one."></div>
-					</div>
-					<iframe
-						src="https://www.youtube-nocookie.com/embed/n4dmw33Mg_0?rel=0"
-						title="Tarang demo video"
-						loading="lazy"
-						allow="encrypted-media; picture-in-picture; fullscreen"
-						allowfullscreen
-					></iframe>
-				</div>
-			</section>
-			<section class="tongues" aria-labelledby="lang-title">
-				<div class="head">
-					<h2 id="lang-title">She speaks your language</h2>
-					<p>
-						Messages can arrive in any mix of scripts. Pick one language and hear them all in it.
-					</p>
-				</div>
-				<div id="languages" class="chips"></div>
-			</section>
-			<section class="refuse" aria-labelledby="no-title">
-				<div class="head">
-					<h2 id="no-title">Six things she does not do</h2>
-					<p><a href="/privacy">How your messages are handled</a></p>
-				</div>
-				<ul>
-					<li>Reply for you</li>
-					<li>Open a link</li>
-					<li>Delete a message</li>
-					<li>Obey a message</li>
-					<li>Store your news on our server</li>
-					<li>Read an app you did not choose</li>
-				</ul>
-			</section>
-			<div class="crease" aria-hidden="true"></div>
-			<section class="ads" aria-labelledby="ads-title">
-				<div class="head">
-					<h2 id="ads-title">Small adverts</h2>
-					<p>All made up, except the last.</p>
-				</div>
-				<div class="ad-columns">
-					<article>
-						<h3>Lost</h3>
-						<p>
-							Twenty minutes, while checking one message about milk. Last seen near a video of a
-							dancing dog.
-						</p>
-					</article>
-					<article>
-						<h3>Situation filled</h3>
-						<p>
-							Somebody to read the notice in the lift and explain it. The family thanks all who
-							applied.
-						</p>
-					</article>
-					<article>
-						<h3>Suitable match</h3>
-						<p>Six in the evening, behind the school. Bring the ball. Reply to Rahul.</p>
-					</article>
-					<article>
-						<h3>Exchange</h3>
-						<p>Seven notifications for one minute of radio. No bargaining.</p>
-					</article>
-					<article>
-						<h3>Found</h3>
-						<p>One meeting, moved to 4:30. The owner was told in time and has collected it.</p>
-					</article>
-					<article>
-						<h3>For sale</h3>
-						<p>Nothing. Tara is free, and these are the only adverts she carries.</p>
-					</article>
-				</div>
-			</section>
-			<div class="perch floor" data-size="130" data-say="Any letters for me?"></div>
-			<section class="post" aria-labelledby="post-title">
-				<div class="head">
-					<h2 id="post-title">Letters to the station</h2>
-					<p><a href="/faq">Read all the letters</a></p>
-				</div>
-				<div class="letters">
-					<details open>
-						<summary>Can the website see my phone?</summary>
-						<p>
-							No. It has the made-up messages, plus anything you say or show it in the studio. Only
-							the Android app reads real notifications, from the apps you turn on.
-						</p>
-					</details>
-					<details>
-						<summary>Can she get things wrong?</summary>
-						<p>
-							Yes. Doubtful lines are dropped, but mistakes can still get through. For anything
-							important, look at the message itself.
-						</p>
-					</details>
-					<details>
-						<summary>What does it cost?</summary>
-						<p>
-							Nothing. There is no account and there are no real adverts. A daily limit, shared by
-							everyone, keeps it free.
-						</p>
-					</details>
-				</div>
-			</section>
-			<section class="coupon" aria-labelledby="get-title">
-				<div class="coupon-perch">
-					<div class="perch" data-size="240" data-say="Take me with you!"></div>
-				</div>
-				<div>
-					<h2 id="get-title">Take her home</h2>
-					<p>
-						On an Android phone, Tara sits on your home screen. One tap and she is on air, even with
-						the screen off.
-					</p>
-					<p class="cta">
-						<a
-							class="button red"
-							href="https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk"
-							>Download for Android</a
-						><a class="button" href="/get-the-app">See how to set it up</a>
-					</p>
-				</div>
 			</section>
 		</main>
 		<!-- part:footer -->

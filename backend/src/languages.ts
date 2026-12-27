@@ -106,6 +106,13 @@ export function isLanguage(value: unknown): value is Language {
 
 /** Whether text is written in the language's own alphabet. Names and brands may stay in Latin. */
 export function usesOwnScript(text: string, language: Language): boolean {
+	// The writers sometimes slip one Bengali word into a Telugu line, and Tara cannot say it.
+	const strays = text
+		.replaceAll(LANGUAGES[language].letters, "")
+		.replaceAll(/[\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/gu, "");
+	if (/\p{L}|\p{M}/u.test(strays)) {
+		return false;
+	}
 	const total = text.match(/\p{L}|\p{M}/gu)?.length ?? 0;
 	const own = text.match(LANGUAGES[language].letters)?.length ?? 0;
 	// Hinglish may use both alphabets, but a line with next to no Hindi is just English.

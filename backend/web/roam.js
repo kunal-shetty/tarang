@@ -8,6 +8,12 @@ const roamer = document.getElementById("roamer");
 const hello = roamer.querySelector(".hello");
 const bubble = roamer.querySelector(".bubble");
 const tara = roamer.querySelector(".tara");
+/** The Play button, on pages that have a radio. */
+const play = document.getElementById("play");
+if (play) {
+	hello.setAttribute("aria-label", "Play or pause Tara");
+	hello.classList.add("plays");
+}
 // She can also stand on the line above a heading.
 for (const head of document.querySelectorAll("main .head")) {
 	if (!head.closest("section")?.previousElementSibling?.matches(".floor")) {
@@ -297,6 +303,7 @@ function replace() {
 		const to = spot(home, shareOf(home));
 		roamer.style.setProperty("--size", `${to.size}px`);
 		stand(to);
+		roamer.classList.remove("aside"); // The jump this cut short would have done it.
 	}
 }
 
@@ -361,7 +368,9 @@ hello.addEventListener("click", () => {
 	hello.classList.remove("hop", "land");
 	void hello.offsetWidth; // Starts the hop again if she is still in the air.
 	hello.classList.add("hop");
-	if (root.dataset.state !== "air") {
+	if (play) {
+		play.click(); // Where there is a radio, she is its biggest button.
+	} else {
 		say(GREETINGS[greeting++ % GREETINGS.length]);
 	}
 });

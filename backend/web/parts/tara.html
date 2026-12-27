@@ -1,9 +1,15 @@
-<!-- The same drawing as ic_tara.xml in the app. Only its movement lives in the CSS. -->
+<!-- The drawing in the app, ic_tara.xml, with a knob that turns her on. Its movement is in the CSS. -->
 <svg class="tara" viewBox="12 13 84 80" stroke="#2b1d14" aria-hidden="true">
 	<path fill="none" stroke-width="5" d="M36 30V18H72V30" />
 	<rect x="14" y="30" width="80" height="60" rx="8" fill="#c8452d" stroke-width="3" />
-	<rect x="22" y="37" width="64" height="11" fill="#ffd27a" stroke-width="2" />
-	<rect class="needle" x="42" y="38" width="2" height="9" fill="#c8452d" stroke="none" />
+	<rect class="glass" x="22" y="37" width="41" height="11" fill="#ffd27a" stroke-width="2" />
+	<rect class="needle" x="36" y="38" width="2" height="9" fill="#c8452d" stroke="none" />
+	<g class="knob-turn">
+		<circle cx="77" cy="42" r="9.6" fill="#8f2c1b" stroke="none" />
+		<circle cx="77" cy="42" r="8" fill="#f3b84e" stroke-width="2" />
+		<circle cx="77" cy="42" r="4.8" fill="#ffd27a" stroke-width="1" />
+		<path fill="none" stroke-width="2.4" stroke-linecap="round" d="M77 41V35.4" />
+	</g>
 	<rect x="22" y="53" width="64" height="30" fill="#fff7e6" stroke-width="2" />
 	<g fill="#2b1d14" stroke="none">
 		<circle class="eye" cx="39" cy="63" r="5" />

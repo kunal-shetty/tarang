@@ -19,6 +19,10 @@ const checks = {
 	"The website loads": async () => (await (await get("/")).text()).includes("Your day, on air"),
 	"The demo video is on the page": async () =>
 		(await (await get("/")).text()).includes("youtube-nocookie.com/embed/"),
+	"The saved demo plays": async () => {
+		const clip = await get("/demo/hinglish/0.mp3");
+		return clip.ok && clip.headers.get("content-type")?.startsWith("audio/") === true;
+	},
 	"Every page opens": async () => {
 		const pages = ["studio", "how-it-works", "radio-days", "get-the-app", "about", "faq"];
 		const answers = await Promise.all([...pages, "privacy", "terms"].map((page) => get(`/${page}`)));

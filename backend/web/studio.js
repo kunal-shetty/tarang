@@ -1,6 +1,7 @@
 /* The studio: everything else Tara can do. */
 import {
 	addStory,
+	addTask,
 	byId,
 	call,
 	chooseLanguage,
@@ -41,21 +42,6 @@ let agentIds = null;
 
 inputs.push(ask, tell, showTara, todo, talk, voice);
 
-function addTask({ storyId, text, when }) {
-	const item = document.createElement("li");
-	const label = document.createElement("label");
-	const box = document.createElement("input");
-	box.type = "checkbox";
-	const words = document.createElement("span");
-	words.textContent = when ? `${text} (${when})` : text;
-	const source = document.createElement("small");
-	source.textContent = `From: ${stories.find((story) => story.id === storyId)?.sender ?? ""}`;
-	words.append(source);
-	label.append(box, words);
-	item.append(label);
-	byId("tasks").append(item);
-}
-
 /** Asks the to-do agent what the news needs the listener to do. */
 async function makeList() {
 	const current = new AbortController();
@@ -68,7 +54,7 @@ async function makeList() {
 		const { tasks } = await (await call("/todo", body, signal)).json();
 		byId("tasks").replaceChildren();
 		for (const task of tasks) {
-			addTask(task);
+			addTask(byId("tasks"), task);
 		}
 		byId("todo-box").hidden = tasks.length === 0;
 		if (tasks.length === 0) {
@@ -79,7 +65,7 @@ async function makeList() {
 		byId("todo-box").scrollIntoView({ block: "nearest" });
 	} catch (error) {
 		if (signal.aborted) {
-			show("waiting", `${stories.length} stories waiting`, "Play");
+			show("waiting", `${stories.length} messages waiting`, "Play");
 		} else {
 			show("problem", error.message, "Play");
 		}
@@ -167,7 +153,7 @@ ask.addEventListener("click", () => {
 tell.addEventListener("click", () => {
 	void listen(tell, "/tell", async ({ text }) => {
 		addStory("note", "You", text);
-		show("waiting", `Got it. ${stories.length} stories waiting`, "Play");
+		show("waiting", `Got it. ${stories.length} messages waiting`, "Play");
 	});
 });
 

@@ -1,13 +1,6 @@
-/* Small things every page shares: the date, the book of memories, the curtain and copying. */
+/* Small things every page shares: the book of memories, the curtain and copying. */
 const byId = (id) => document.getElementById(id);
 const root = document.documentElement;
-
-byId("today").textContent = new Date().toLocaleDateString("en-IN", {
-	weekday: "long",
-	day: "numeric",
-	month: "long",
-	year: "numeric",
-});
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 export const moves = () => !calm.matches;

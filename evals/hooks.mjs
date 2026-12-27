@@ -12,8 +12,12 @@ export function resolve(specifier, context, next) {
 
 export async function load(url, context, next) {
 	if (url === WORKERS) {
-		// The few settings that ranking, writing and checking a bulletin need.
-		const source = `export const env = { SARVAM_URL: process.env.SARVAM_URL ?? "https://api.sarvam.ai" };`;
+		// The few settings that making a bulletin and a to-do list need.
+		const source = `export const env = {
+			SARVAM_URL: process.env.SARVAM_URL ?? "https://api.sarvam.ai",
+			MANAGED_AGENTS_URL: process.env.MANAGED_AGENTS_URL,
+			TODO_AGENT: process.env.TODO_AGENT,
+		};`;
 		return { format: "module", source, shortCircuit: true };
 	}
 	if (url.startsWith("file:") && url.endsWith(".ts")) {

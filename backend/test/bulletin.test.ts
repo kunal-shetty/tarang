@@ -83,6 +83,9 @@ describe("alphabet check", () => {
 	it("rejects a message quoted in its original language", () => {
 		expect(usesOwnScript("Aai ಅವರು: घरी येताना दूध आणि कोथिंबीर घेऊन ये", "kannada")).toBe(false);
 		expect(usesOwnScript("Namaskara, naanu ತಾರಾ. neevu ಕೇಳುತ್ತಿದ್ದೀರಿ", "kannada")).toBe(false);
+		// One Bengali word in a Telugu line, as Sarvam once wrote it.
+		const stray = "డిజైన్ టీమ్ నుండి ప్రియ জানিয়েছেন. రివ్యూ మీటింగ్ సమయం 3 గంటల నుండి 4:30 గంటలకు మారింది.";
+		expect(usesOwnScript(stray, "telugu")).toBe(false);
 	});
 });
 

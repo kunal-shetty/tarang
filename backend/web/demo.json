@@ -1,0 +1,740 @@
+{
+	"english": {
+		"lines": [
+			{
+				"text": "Hello! I am Tara and you are listening to Tarang.",
+				"sourceIds": [],
+				"seconds": 3.1
+			},
+			{
+				"text": "Arjun from your office wrote that the client call moved from 11 AM to 2 PM tomorrow, and they asked you to send the slides before that.",
+				"sourceIds": ["s3"],
+				"seconds": 9
+			},
+			{
+				"text": "Baba wrote that they have to go to the doctor tomorrow at 9 AM, and they asked you to take their report with you.",
+				"sourceIds": ["s2"],
+				"seconds": 6.5
+			},
+			{
+				"text": "The School Group wrote that there is a picnic on Friday, and they asked you to send the kids with caps and water bottles.",
+				"sourceIds": ["s5"],
+				"seconds": 7
+			},
+			{
+				"text": "Simran wrote that there is a party on the 31st at 8 at night, and they are asking you to bring the speaker. TiffinBox wrote that your dinner is arriving between 8 PM and 8:30 PM. ReelGali wrote that Kabir and 22 others liked your reel. GadgetGali wrote that there is a New Year sale with earphones at 40% off.",
+				"sourceIds": ["s1", "s4", "s6", "s7"],
+				"seconds": 21.6
+			},
+			{
+				"text": "Take care, and I will be back.",
+				"sourceIds": [],
+				"seconds": 2.2
+			}
+		],
+		"tasks": [
+			{
+				"storyId": "s2",
+				"text": "Take Baba's report to the doctor",
+				"when": "9 AM tomorrow"
+			},
+			{
+				"storyId": "s3",
+				"text": "Send Arjun the slides",
+				"when": "before 2 PM tomorrow"
+			},
+			{
+				"storyId": "s1",
+				"text": "Bring the speaker to Simran's party",
+				"when": "8 PM on the 31st"
+			},
+			{
+				"storyId": "s5",
+				"text": "Send the kids with caps and water bottles",
+				"when": "Friday"
+			}
+		]
+	},
+	"hindi": {
+		"lines": [
+			{
+				"text": "नमस्ते! मैं तारा हूँ और आप सुन रहे हैं तरंग।",
+				"sourceIds": [],
+				"seconds": 4,
+				"english": "Namaste! I am Tara and you are listening to Tarang."
+			},
+			{
+				"text": "Arjun ने बताया कि क्लाइंट कॉल कल सुबह 11 बजे से 2 बजे कर दी गई है। वे चाहते हैं कि स्लाइड उससे पहले भेज दिए जाएँ।",
+				"sourceIds": ["s3"],
+				"seconds": 8.1,
+				"english": "Arjun wrote from the office that tomorrow's client call has moved from 11 AM to 2 PM. They would like the slides before that."
+			},
+			{
+				"text": "बाबा ने कहा कि उन्हें कल सुबह 9 बजे डॉक्टर के पास जाना है। वे चाहते हैं कि उनकी रिपोर्ट साथ ले जाया जाए।",
+				"sourceIds": ["s2"],
+				"seconds": 7.2,
+				"english": "Baba has to go to the doctor tomorrow at 9 AM and asked you to take the report along."
+			},
+			{
+				"text": "स्कूल ग्रुप ने बताया कि शुक्रवार को पिकनिक है। बच्चों को टोपी और पानी की बोतलें साथ भेजने के लिए कहा गया है।",
+				"sourceIds": ["s5"],
+				"seconds": 7.3,
+				"english": "The School Group says there is a picnic on Friday. Please send the children with caps and water bottles."
+			},
+			{
+				"text": "सिमरन ने बताया कि 31 तारीख को रात 8 बजे पार्टी है और स्पीकर लाने के लिए कहा गया है। टिफ़नबॉक्स ने बताया कि रात 8 से 8:30 बजे के बीच डिनर आएगा। रीलगली ने बताया कि कबीर और 22 अन्य लोगों ने आपकी रील पसंद की है। गैजेटगली ने बताया कि ईयरबड्स पर 40 प्रतिशत की छूट मिल रही है।",
+				"sourceIds": ["s1", "s4", "s6", "s7"],
+				"seconds": 20.7,
+				"english": "Simran has a party on the 31st at 8 PM and asked you to bring the speaker. Your TiffinBox dinner will arrive between 8 and 8:30 PM. On ReelGali, Kabir and 22 others liked your reel. GadgetGali has 40% off earbuds."
+			},
+			{
+				"text": "धन्यवाद, फिर मिलेंगे।",
+				"sourceIds": [],
+				"seconds": 1.8,
+				"english": "Thank you, we'll see you later."
+			}
+		],
+		"tasks": [
+			{
+				"storyId": "s2",
+				"text": "बाबा की रिपोर्ट डॉक्टर के पास ले जाइए",
+				"when": "कल सुबह 9 बजे"
+			},
+			{
+				"storyId": "s3",
+				"text": "अर्जुन को स्लाइड भेज दीजिए",
+				"when": "कल 2 बजे से पहले"
+			},
+			{
+				"storyId": "s1",
+				"text": "सिमरन की पार्टी के लिए स्पीकर ले आइए",
+				"when": "31 को रात 8 बजे"
+			},
+			{
+				"storyId": "s5",
+				"text": "स्कूल ग्रुप के लिए बच्चों को कैप और पानी की बोतल के साथ भेज दीजिए",
+				"when": "शुक्रवार"
+			}
+		]
+	},
+	"hinglish": {
+		"lines": [
+			{
+				"text": "Namaste, aap Tarang sun rahe hain aur main hoon तारा.",
+				"sourceIds": [],
+				"seconds": 4.1,
+				"english": "Namaste, you are listening to Tarang, and I am Tara."
+			},
+			{
+				"text": "Arjun ने office से message किया है कि कल client call 11 AM से 2 PM पर shift हो गई है, और उन्होंने slides पहले भेजने को कहा है।",
+				"sourceIds": ["s3"],
+				"seconds": 8.1,
+				"english": "Arjun wrote from the office that tomorrow's client call has moved from 11 AM to 2 PM. They would like the slides before that."
+			},
+			{
+				"text": "Baba ने कहा है कि उन्हें कल सुबह 9 AM को doctor के पास जाना है और वे चाहते हैं कि आप उनका report साथ ले जाएं।",
+				"sourceIds": ["s2"],
+				"seconds": 8.4,
+				"english": "Baba has to go to the doctor tomorrow at 9 AM and asked you to take the report along."
+			},
+			{
+				"text": "School Group ने बताया है कि Friday को picnic है, और बच्चों को caps और water bottles के साथ भेजने को कहा है।",
+				"sourceIds": ["s5"],
+				"seconds": 7.7,
+				"english": "The School Group says there is a picnic on Friday. Please send the children with caps and water bottles."
+			},
+			{
+				"text": "Simran ने party की बात 31 को रात 8 baje बताई है, और speaker लाने को कहा है। TiffinBox ने dinner 8 PM से 8:30 PM के बीच आने की सूचना दी है। ReelGali ने बताया है कि Kabir और 22 others ने आपकी reel like की है। GadgetGali ने New Year sale की खबर दी है जिसमें earphones 40% off पर हैं।",
+				"sourceIds": ["s1", "s4", "s6", "s7"],
+				"seconds": 22.5,
+				"english": "Simran has a party on the 31st at 8 PM and asked you to bring the speaker. Your TiffinBox dinner will arrive between 8 and 8:30 PM. On ReelGali, Kabir and 22 others liked your reel. GadgetGali has 40% off earphones in its New Year sale."
+			},
+			{
+				"text": "Abhi ke liye इतना ही, अपना ख्याल रखिए।",
+				"sourceIds": [],
+				"seconds": 2.9,
+				"english": "That is all for now. Take care of yourself."
+			}
+		],
+		"tasks": [
+			{
+				"storyId": "s2",
+				"text": "Baba की report doctor के पास ले जाएं",
+				"when": "कल सुबह 9 बजे"
+			},
+			{
+				"storyId": "s3",
+				"text": "Arjun (Office) को slides भेजें",
+				"when": "before कल 2 बजे"
+			},
+			{
+				"storyId": "s1",
+				"text": "Simran के लिए speaker ले आएं",
+				"when": "31 को रात 8 बजे"
+			},
+			{
+				"storyId": "s5",
+				"text": "School Group को kids caps और water bottles के साथ भेजें",
+				"when": "Friday"
+			}
+		]
+	},
+	"marathi": {
+		"lines": [
+			{
+				"text": "नमस्कार, मी तारा आणि तुम्ही ऐकत आहात तरंग. तुमच्या वेळेचा आदर करत, आजच्या नोटिफिकेशन्सचा हा वेगवान आढावा.",
+				"sourceIds": [],
+				"seconds": 9.3,
+				"english": "Hello, I am Tara and you are listening to Tarang. A quick overview of today's notifications, respecting your time."
+			},
+			{
+				"text": "अर्जुन ऑफिसमधून कळवत आहेत की, उद्याची क्लायंट कॉलची वेळ सकाळी ११ ऐवजी आता दुपारी २ झाली आहे. तसेच, त्यांनी त्याआधी स्लाईड्स पाठवण्यास सांगितले आहे.",
+				"sourceIds": ["s3"],
+				"seconds": 10.5,
+				"english": "Arjun wrote from the office that tomorrow's client call has moved from 11 AM to 2 PM. They would like the slides before that."
+			},
+			{
+				"text": "बाबांनी निरोप दिला आहे की, त्यांना उद्या सकाळी ९ वाजता डॉक्टरांकडे जायचे आहे आणि तुम्ही त्यांचा रिपोर्ट सोबत घेऊन यावे.",
+				"sourceIds": ["s2"],
+				"seconds": 7.4,
+				"english": "Baba has to go to the doctor tomorrow at 9 AM and asked you to take the report along."
+			},
+			{
+				"text": "स्कूल ग्रुपकडून सूचना आहे की, शुक्रवारी सहल आहे. मुलांना टोपी आणि पाण्याची बाटली देऊन पाठवा.",
+				"sourceIds": ["s5"],
+				"seconds": 7.1,
+				"english": "The School Group says there is a picnic on Friday. Please send the children with caps and water bottles."
+			},
+			{
+				"text": "सिमरनने ३१ तारखेला रात्री ८ वाजता पार्टी ठेवली असून तुम्हाला स्पीकर आणायला सांगितले आहे. टिफिनबॉक्स तुमचे रात्रीचे जेवण ८ ते ८:३० च्या दरम्यान पोहोचवत आहे. रीलगलीवर कबीर आणि इतर २२ लोकांनी तुमची रील आवडली आहे आणि गॅजेटगलीवर इअरफोन्सवर ४० टक्के सूट आहे.",
+				"sourceIds": ["s1", "s4", "s6", "s7"],
+				"seconds": 19.1,
+				"english": "Simran has a party on the 31st at 8 PM and asked you to bring the speaker. Your TiffinBox dinner will arrive between 8 and 8:30 PM. On ReelGali, Kabir and 22 others liked your reel. GadgetGali has 40% off earphones."
+			},
+			{
+				"text": "बाकी सर्व ठीक आहे. पुन्हा भेटूया, तोपर्यंत काळजी घ्या!",
+				"sourceIds": [],
+				"seconds": 5,
+				"english": "Everything else is fine. See you again, take care!"
+			}
+		],
+		"tasks": [
+			{
+				"storyId": "s2",
+				"text": "बाबांचा report डॉक्टरांकडे घेऊन जा",
+				"when": "उद्या सकाळी 9 वाजता"
+			},
+			{
+				"storyId": "s3",
+				"text": "अर्जुनला slides पाठवा",
+				"when": "उद्या 2 वाजताच्या आधी"
+			},
+			{
+				"storyId": "s1",
+				"text": "पार्टीसाठी speaker घेऊन जा",
+				"when": "31 ला रात्री 8 वाजता"
+			},
+			{
+				"storyId": "s5",
+				"text": "मुलांना picnic ला caps आणि water bottles सोबत पाठवा",
+				"when": "शुक्रवारी"
+			}
+		]
+	},
+	"gujarati": {
+		"lines": [
+			{
+				"text": "નમસ્કાર, હું છું તારા અને તમે સાંભળી રહ્યા છો તરંગ. ચાલો, ઝડપથી તમારા નોટિફિકેશન્સ પર નજર કરીએ.",
+				"sourceIds": [],
+				"seconds": 7.4,
+				"english": "Hello, I am Tara and you are listening to Tarang. Let's quickly go through your notifications."
+			},
+			{
+				"text": "ઓફિસથી અર્જુનનો સંદેશ છે કે આવતીકાલે ક્લાયન્ટ કોલનો સમય ૧૧ વાગ્યાને બદલે હવે ૨ વાગ્યે રાખવામાં આવ્યો છે. તેઓએ તમને તે પહેલાં સ્લાઇડ્સ મોકલવા કહ્યું છે.",
+				"sourceIds": ["s3"],
+				"seconds": 10.6,
+				"english": "Arjun wrote from the office that tomorrow's client call has moved from 11 AM to 2 PM. They would like the slides before that."
+			},
+			{
+				"text": "બાબાએ જણાવ્યું છે કે તેમને આવતીકાલે સવારે ૯ વાગ્યે ડોક્ટર પાસે જવાનું છે, તેથી તમે તેમનો રિપોર્ટ સાથે રાખજો.",
+				"sourceIds": ["s2"],
+				"seconds": 7.9,
+				"english": "Baba has to go to the doctor tomorrow at 9 AM and asked you to take the report along."
+			},
+			{
+				"text": "સ્કૂલ ગ્રુપ તરફથી જાણકારી છે કે શુક્રવારે પિકનિક છે, તો બાળકોને ટોપી અને પાણીની બોટલ સાથે મોકલવા વિનંતી છે.",
+				"sourceIds": ["s5"],
+				"seconds": 8.2,
+				"english": "The School Group says there is a picnic on Friday. Please send the children with caps and water bottles."
+			},
+			{
+				"text": "સિમરને ૩૧ તારીખે રાત્રે ૮ વાગ્યે પાર્ટી રાખી છે અને તમને સ્પીકર લાવવા કહ્યું છે. ટિફિનબોક્સ તરફથી તમારું ડિનર રાત્રે ૮ થી ૮:૩૦ ની વચ્ચે આવશે. રીલગલી પર કબીર અને બીજા ૨૨ લોકોએ તમારી રીલ પસંદ કરી છે અને ગેજેટગલી પર નવા વર્ષની સેલમાં ઇયરફોન પર ૪૦ ટકા ડિસ્કાઉન્ટ છે.",
+				"sourceIds": ["s1", "s4", "s6", "s7"],
+				"seconds": 22.5,
+				"english": "Simran has a party on the 31st at 8 PM and asked you to bring the speaker. Your TiffinBox dinner will arrive between 8 and 8:30 PM. On ReelGali, Kabir and 22 others liked your reel. GadgetGali has 40% off earphones in its New Year sale."
+			},
+			{
+				"text": "બસ, આટલું જ હતું. હવે તમે તમારા કામ પર ધ્યાન આપો. આવજો!",
+				"sourceIds": [],
+				"seconds": 5.2,
+				"english": "That was all. Now you can get on with your work. Goodbye!"
+			}
+		],
+		"tasks": [
+			{
+				"storyId": "s2",
+				"text": "બાબાનો રિપોર્ટ ડૉક્ટર પાસે લઈ જાઓ",
+				"when": "કાલે સવારે 9 વાગ્યે"
+			},
+			{
+				"storyId": "s3",
+				"text": "આર્જુનની ઓફિસ માટે સ્લાઇડ્સ મોકલો",
+				"when": "કાલે બપોરે 2 વાગ્યા પહેલાં"
+			},
+			{
+				"storyId": "s1",
+				"text": "સિમરણની પાર્ટી માટે સ્પીકર લે આવો",
+				"when": "31 કો રાત્રે 8 વાગ્યે"
+			},
+			{
+				"storyId": "s5",
+				"text": "બાળકોને શુક્રવારે ટોપી અને પાણીની બોટલ સાથે મોકલો",
+				"when": "શુક્રવારે"
+			}
+		]
+	},
+	"bengali": {
+		"lines": [
+			{
+				"text": "নমস্কার, আমি তারা। আপনি শুনছেন তরঙ্গ। আপনার ফোনের সব খবরাখবর নিয়ে আমি হাজির।",
+				"sourceIds": [],
+				"seconds": 7,
+				"english": "Hello, I am Tara. You are listening to Tarang. I am here with all the news from your phone."
+			},
+			{
+				"text": "অফিস থেকে অর্জুন জানিয়েছেন, আগামীকাল ক্লায়েন্ট কলের সময় বদলে গিয়েছে। আগে ছিল সকাল ১১টায়, এখন হবে দুপুর ২টোয়। তার আগে স্লাইডগুলো পাঠিয়ে দিতে বলেছেন তিনি।",
+				"sourceIds": ["s3"],
+				"seconds": 11.2,
+				"english": "Arjun wrote from the office that tomorrow's client call has moved from 11 AM to 2 PM. They would like the slides before that."
+			},
+			{
+				"text": "বাবা জানিয়েছেন যে আগামীকাল সকাল ৯টায় তাঁর ডাক্তারের কাছে যেতে হবে। সাথে করে তাঁর রিপোর্টটি নিয়ে যেতে বলেছেন তিনি।",
+				"sourceIds": ["s2"],
+				"seconds": 7.7,
+				"english": "Baba has to go to the doctor tomorrow at 9 AM and asked you to take the report along."
+			},
+			{
+				"text": "স্কুল গ্রুপ থেকে জানানো হয়েছে যে শুক্রবার পিকনিক। বাচ্চাদের সাথে টুপি এবং জলের বোতল পাঠাতে অনুরোধ করা হয়েছে।",
+				"sourceIds": ["s5"],
+				"seconds": 8.1,
+				"english": "The School Group says there is a picnic on Friday. Please send the children with caps and water bottles."
+			},
+			{
+				"text": "সিমরান জানিয়েছেন ৩১ তারিখ রাত ৮টায় পার্টি, আপনাকে স্পিকার নিয়ে যেতে হবে। টিফিনবক্স থেকে খবর যে আপনার রাতের খাবার রাত ৮টা থেকে ৮:৩০টের মধ্যে পৌঁছে যাবে। রিলগালি জানাচ্ছে কবির এবং আরও ২২ জন আপনার রিল পছন্দ করেছেন আর গ্যাজেটগালি-তে ইয়ারফোনে ৪০ শতাংশ ছাড় চলছে।",
+				"sourceIds": ["s1", "s4", "s6", "s7"],
+				"seconds": 21.2,
+				"english": "Simran has a party on the 31st at 8 PM and asked you to bring the speaker. Your TiffinBox dinner will arrive between 8 and 8:30 PM. On ReelGali, Kabir and 22 others liked your reel. GadgetGali has 40% off earphones."
+			},
+			{
+				"text": "আজকের মতো এটুকুই। আপনার সময় খুব মূল্যবান, তাই আমি বিদায় নিচ্ছি। ভালো থাকবেন!",
+				"sourceIds": [],
+				"seconds": 5.8,
+				"english": "That is all for today. Your time is precious, so I will say goodbye. Take care!"
+			}
+		],
+		"tasks": [
+			{
+				"storyId": "s2",
+				"text": "বাবার রিপোর্টটি ডাক্তারের কাছে নিয়ে যান।",
+				"when": "আগামীকাল সকাল 9 টায়"
+			},
+			{
+				"storyId": "s3",
+				"text": "আর্জুনের কলের আগে স্লাইডগুলো পাঠিয়ে দিন।",
+				"when": "আগামীকাল দুপুর 2 টার আগে"
+			},
+			{
+				"storyId": "s5",
+				"text": "শুক্রবার পিকনিকে বাচ্চাদের ক্যাপ এবং জলের বোতল দিয়ে পাঠান।",
+				"when": "শুক্রবার"
+			},
+			{
+				"storyId": "s1",
+				"text": "স্পিকারটি সিমরানের পার্টিতে নিয়ে আসুন।",
+				"when": "31 তারিখে রাত 8 টায়"
+			}
+		]
+	},
+	"tamil": {
+		"lines": [
+			{
+				"text": "வணக்கம். நான் தாரா. நீங்கள் இப்போது தரங் கேட்டுக்கொண்டிருக்கிறீர்கள்.",
+				"sourceIds": [],
+				"seconds": 5,
+				"english": "Hello. I am Tara. You are listening to Tarang."
+			},
+			{
+				"text": "அர்ஜுன் அலுவலகத்திலிருந்து செய்தி அனுப்பியுள்ளார். நாளை வாடிக்கையாளர் அழைப்பு நேரம் காலை 11 மணியாக இருந்தது, இப்போது மதியம் 2 மணிக்கு மாற்றப்பட்டுள்ளது. அதற்கு முன்னதாக ஸ்லைடுகளை அனுப்பி வைக்குமாறு அவர் கேட்டுக்கொண்டிருக்கிறார்.",
+				"sourceIds": ["s3"],
+				"seconds": 15,
+				"english": "Arjun wrote from the office that tomorrow's client call has moved from 11 AM to 2 PM. They would like the slides before that."
+			},
+			{
+				"text": "பாபா ஒரு செய்தி அனுப்பியுள்ளார். நாளை காலை 9 மணிக்கு அவர் மருத்துவரைச் சந்திக்க வேண்டும். அவருடைய மருத்துவ அறிக்கையை நீங்கள் உடன் எடுத்து வருமாறு கூறுகிறார்.",
+				"sourceIds": ["s2"],
+				"seconds": 10.8,
+				"english": "Baba has to go to the doctor tomorrow at 9 AM and asked you to take the report along."
+			},
+			{
+				"text": "பள்ளி குழுவிலிருந்து தகவல் வந்துள்ளது. வெள்ளிக்கிழமை சுற்றுலா செல்வதால், குழந்தைகளைத் தொப்பிகள் மற்றும் தண்ணீர் பாட்டில்களுடன் அனுப்புமாறு கேட்டுக்கொண்டிருக்கிறார்கள்.",
+				"sourceIds": ["s5"],
+				"seconds": 9.8,
+				"english": "The School Group says there is a picnic on Friday. Please send the children with caps and water bottles."
+			},
+			{
+				"text": "சிம்ரன் 31 ஆம் தேதி இரவு 8 மணிக்குக் கொண்டாட்டம் இருப்பதாகவும், நீங்கள் ஸ்பீக்கரை எடுத்து வர வேண்டும் என்றும் கூறுகிறார். டிஃபின்பாக்ஸ் உணவை இரவு 8 மணி முதல் 8:30 மணிக்குள் வழங்குவார்கள். கபீர் மற்றும் 22 பேர் உங்கள் ரீலை விரும்பியுள்ளனர். கேஜெட் காளியில் இயர்போன்களுக்கு 40 சதவீதத் தள்ளுபடி உள்ளது.",
+				"sourceIds": ["s1", "s4", "s6", "s7"],
+				"seconds": 23.4,
+				"english": "Simran has a party on the 31st at 8 PM and asked you to bring the speaker. Your TiffinBox dinner will arrive between 8 and 8:30 PM. Kabir and 22 others liked your reel. GadgetGali has 40% off earphones."
+			},
+			{
+				"text": "இன்றைய செய்திகள் இவ்வளவுதான். மீண்டும் சந்திப்போம், மகிழ்ச்சியுடன் இருங்கள்.",
+				"sourceIds": [],
+				"seconds": 5.3,
+				"english": "That is all the news for today. We will meet again, stay happy."
+			}
+		],
+		"tasks": [
+			{
+				"storyId": "s2",
+				"text": "பாபாவின் ரிப்போர்ட்டை மருத்துவரிடம் கொண்டு செல்லுங்கள்",
+				"when": "நாளை காலை 9 மணிக்கு"
+			},
+			{
+				"storyId": "s3",
+				"text": "அர்ஜுனின் கிளைன்ட் காலுக்கு முன் ஸ்லைடுகளை அனுப்புங்கள்",
+				"when": "நாளை மதியம் 2 மணிக்கு முன்"
+			},
+			{
+				"storyId": "s1",
+				"text": "சிமிரனின் பார்ட்டிக்கு ஸ்பீக்கரை எடுத்துச் செல்லுங்கள்",
+				"when": "31ஆம் தேதி இரவு 8 மணிக்கு"
+			},
+			{
+				"storyId": "s5",
+				"text": "பள்ளி குழுவின் வெள்ளிக்கிழமை பிக்னிக்கு குழந்தைகளை தொப்பியும் தண்ணீர் பாட்டில்களும் எடுத்துச் செல்லுங்கள்",
+				"when": "வெள்ளிக்கிழமை"
+			}
+		]
+	},
+	"telugu": {
+		"tasks": [
+			{
+				"storyId": "s2",
+				"text": "డాక్టర్ దగ్గరకు బాబా రిపోర్ట్ తీసుకెళ్లండి",
+				"when": "రేపు ఉదయం 9 గంటలకు"
+			},
+			{
+				"storyId": "s3",
+				"text": "క్లయింట్ కాల్ ముందు స్లైడ్లు పంపండి",
+				"when": "రేపు మధ్యాహ్నం 2 గంటలకు ముందు"
+			},
+			{
+				"storyId": "s1",
+				"text": "పార్టీకి స్పీకర్ తీసుకురండి",
+				"when": "31వ తేదీ రాత్రి 8 గంటలకు"
+			},
+			{
+				"storyId": "s5",
+				"text": "స్కూల్ పిక్నిక్ కు పిల్లలను క్యాప్స్ మరియు వాటర్ బాటిల్స్ తో పంపండి",
+				"when": "శుక్రవారం"
+			}
+		],
+		"lines": [
+			{
+				"text": "నమస్కారం, నేను తారాను. మీరు వింటున్నారు తరంగ్. మీ నోటిఫికేషన్ల సమాచారంతో మీ ముందుకు వచ్చాను.",
+				"sourceIds": [],
+				"seconds": 7.5,
+				"english": "Hello, I am Tara. You are listening to Tarang. I am here with the news from your notifications."
+			},
+			{
+				"text": "ఆఫీసు నుండి అర్జున్ మెసేజ్ పంపారు. రేపు క్లయింట్ కాల్ సమయం ఉదయం 11 గంటల నుండి మధ్యాహ్నం 2 గంటలకు మారింది. దానికంటే ముందే మీరు స్లైడ్స్ పంపాలని ఆయన కోరారు.",
+				"sourceIds": ["s3"],
+				"seconds": 11.5,
+				"english": "Arjun wrote from the office that tomorrow's client call has moved from 11 AM to 2 PM. They would like the slides before that."
+			},
+			{
+				"text": "మీ బాబ గారు రేపు ఉదయం 9 గంటలకు డాక్టరు దగ్గరకు వెళ్లాలని, వెళ్లేటప్పుడు ఆయన రిపోర్ట్‌ను మీతో తీసుకురావాలని చెప్పారు.",
+				"sourceIds": ["s2"],
+				"seconds": 9.4,
+				"english": "Baba has to go to the doctor tomorrow at 9 AM and asked you to take the report along."
+			},
+			{
+				"text": "స్కూల్ గ్రూప్ నుండి సమాచారం వచ్చింది. ఈ శుక్రవారం పిక్నిక్ ఉంది, పిల్లల వెంట క్యాప్‌లు మరియు వాటర్ బాటిల్స్ పంపాలని వారు కోరారు.",
+				"sourceIds": ["s5"],
+				"seconds": 8.6,
+				"english": "The School Group says there is a picnic on Friday. Please send the children with caps and water bottles."
+			},
+			{
+				"text": "సిమ్రన్ 31వ తేదీ రాత్రి 8 గంటలకు పార్టీ ఉందని, మీరు స్పీకర్ తీసుకురావాలని చెప్పారు. టిఫిన్ బాక్స్ నుండి మీ డిన్నర్ రాత్రి 8 నుండి 8:30 గంటల మధ్యకు వస్తుందని సమాచారం. రీల్ గల్లీలో కబీర్ మరియు మరో 22 మంది మీ రీల్‌ను లైక్ చేశారు. గ్యాడ్జెట్ గల్లీలో కొత్త సంవత్సరం సేల్‌లో ఇయర్‌ఫోన్స్‌పై 40 శాతం తగ్గింపు ఉంది.",
+				"sourceIds": ["s1", "s4", "s6", "s7"],
+				"seconds": 23.6,
+				"english": "Simran has a party on the 31st at 8 PM and asked you to bring the speaker. Your TiffinBox dinner will arrive between 8 and 8:30 PM. On ReelGali, Kabir and 22 others liked your reel. GadgetGali has 40% off earphones in its New Year sale."
+			},
+			{
+				"text": "చాలా మెసేజ్‌లు వచ్చాయి, కానీ మీ సమయాన్ని వృధా చేయను. సెలవు, మళ్ళీ కలుద్దాం!",
+				"sourceIds": [],
+				"seconds": 6.1,
+				"english": "There were many messages, but I will not waste your time. Goodbye, see you again!"
+			}
+		]
+	},
+	"malayalam": {
+		"lines": [
+			{
+				"text": "നമസ്കാരം, ഞാൻ താര. നിങ്ങൾ കേൾക്കുന്നത് തരംഗ് ആണ്.",
+				"sourceIds": [],
+				"seconds": 4.2,
+				"english": "Hello, I am Tara. You are listening to Tarang."
+			},
+			{
+				"text": "ഓഫീസിൽ നിന്ന് അർജുൻ ഒരു സന്ദേശം അയച്ചിട്ടുണ്ട്. നാളത്തെ ക്ലയന്റ് കോൾ സമയം 11 മണി ആയിരുന്നു, ഇപ്പോൾ അത് ഉച്ചയ്ക്ക് 2 മണിയിലേക്ക് മാറ്റിയിരിക്കുന്നു. അതിനു മുൻപായി സ്ലൈഡുകൾ അയച്ചു കൊടുക്കണമെന്ന് അദ്ദേഹം ഓർമ്മിപ്പിക്കുന്നു.",
+				"sourceIds": ["s3"],
+				"seconds": 13,
+				"english": "Arjun wrote from the office that tomorrow's client call has moved from 11 AM to 2 PM. They would like the slides before that."
+			},
+			{
+				"text": "ബാബയ്ക്ക് നാളെ രാവിലെ 9 മണിക്ക് ഡോക്ടറെ കാണേണ്ടതുണ്ട്. പോകുമ്പോൾ റിപ്പോർട്ട് കൂടെ കരുതണമെന്ന് അദ്ദേഹം പറയുന്നു.",
+				"sourceIds": ["s2"],
+				"seconds": 7.4,
+				"english": "Baba has to go to the doctor tomorrow at 9 AM and asked you to take the report along."
+			},
+			{
+				"text": "സ്കൂൾ ഗ്രൂപ്പിൽ നിന്നുള്ള അറിയിപ്പാണ്. വെള്ളിയാഴ്ച വിനോദയാത്രയുണ്ട്. കുട്ടികൾക്ക് തൊപ്പിയും വെള്ളക്കുപ്പിയും നൽകി അയക്കണമെന്ന് അറിയിച്ചു.",
+				"sourceIds": ["s5"],
+				"seconds": 8.8,
+				"english": "The School Group says there is a picnic on Friday. Please send the children with caps and water bottles."
+			},
+			{
+				"text": "സിമ്രാൻ അറിയിക്കുന്നു, മുപ്പത്തിയൊന്നിന് രാത്രി എട്ട് മണിയാണ് പാർട്ടി, സ്പീക്കർ നിങ്ങൾ കൊണ്ടുവരണം. ടിഫിൻ ബോക്സിൽ നിന്ന് നിങ്ങളുടെ ഡിന്നർ രാത്രി എട്ടു മണിക്കും എട്ടര മണിക്കും ഇടയിൽ എത്തും. റീൽ ഗാലിയിൽ കബീറും മറ്റ് ഇരുപത്തിരണ്ട് പേരും നിങ്ങളുടെ റീൽ ഇഷ്ടപ്പെട്ടു. ഗാഡ്‌ജെറ്റ് ഗാലിയിൽ പുതിയ വർഷത്തെ ഓഫറിൽ ഇയർഫോണുകൾക്ക് നാല്പത് ശതമാനം ഡിസ്കൗണ്ട് ഉണ്ട്.",
+				"sourceIds": ["s1", "s4", "s6", "s7"],
+				"seconds": 23.1,
+				"english": "Simran has a party on the 31st at 8 PM and asked you to bring the speaker. Your TiffinBox dinner will arrive between 8 and 8:30 PM. On ReelGali, Kabir and 22 others liked your reel. GadgetGali has 40% off earphones in its New Year sale."
+			},
+			{
+				"text": "കുറച്ചു തിരക്കുള്ള ഒരു ദിവസമാണല്ലോ ഇത്. ശരി എന്നാൽ ഞാൻ പോകുന്നു, വീണ്ടും കാണാം.",
+				"sourceIds": [],
+				"seconds": 5.9,
+				"english": "It is a rather busy day, isn't it? All right, I am off. See you again."
+			}
+		],
+		"tasks": [
+			{
+				"storyId": "s2",
+				"text": "ബാബയുടെ റിപ്പോർട്ട് ഡോക്ടറുടെ അടുത്തേക്ക് കൊണ്ടുപോകുക",
+				"when": "നാളെ രാവിലെ 9 മണിക്ക്"
+			},
+			{
+				"storyId": "s3",
+				"text": "അർജുന് സ്ലൈഡുകൾ അയക്കുക",
+				"when": "നാളെ 2 മണിക്ക് മുമ്പ്"
+			},
+			{
+				"storyId": "s1",
+				"text": "പാർട്ടിക്ക് സ്പീക്കർ കൊണ്ടുവരിക",
+				"when": "31-ാം തീയതി രാത്രി 8 മണിക്ക്"
+			},
+			{
+				"storyId": "s5",
+				"text": "കുട്ടികളെ തൊപ്പിയും വാട്ടർ ബോട്ടിലും സഹിതം അയക്കുക",
+				"when": "വെള്ളിയാഴ്ച"
+			}
+		]
+	},
+	"punjabi": {
+		"lines": [
+			{
+				"text": "ਨਮਸਤੇ ਜੀ! ਮੈਂ ਹਾਂ ਤਾਰਾ ਅਤੇ ਤੁਸੀਂ ਸੁਣ ਰਹੇ ਹੋ ਤਰੰਗ।",
+				"sourceIds": [],
+				"seconds": 4.6,
+				"english": "Namaste! I am Tara and you are listening to Tarang."
+			},
+			{
+				"text": "ਅਰਜੁਨ ਨੇ ਦਫ਼ਤਰ ਤੋਂ ਦੱਸਿਆ ਹੈ ਕਿ ਕੱਲ੍ਹ ਕਲਾਇੰਟ ਨਾਲ ਗੱਲਬਾਤ ਦਾ ਸਮਾਂ ਬਦਲ ਗਿਆ ਹੈ। ਇਹ ਪਹਿਲਾਂ 11 ਵਜੇ ਸੀ, ਹੁਣ ਇਹ ਦੁਪਹਿਰ 2 ਵਜੇ ਹੋ ਗਿਆ ਹੈ। ਉਹ ਚਾਹੁੰਦੇ ਹਨ ਕਿ ਤੁਸੀਂ ਉਸ ਤੋਂ ਪਹਿਲਾਂ ਸਲਾਈਡਾਂ ਭੇਜ ਦਿਓ।",
+				"sourceIds": ["s3"],
+				"seconds": 11.5,
+				"english": "Arjun wrote from the office that tomorrow's client call has moved from 11 AM to 2 PM. They would like the slides before that."
+			},
+			{
+				"text": "ਬਾਬਾ ਜੀ ਦਾ ਸੁਨੇਹਾ ਹੈ ਕਿ ਉਨ੍ਹਾਂ ਨੂੰ ਕੱਲ੍ਹ ਸਵੇਰੇ 9 ਵਜੇ ਡਾਕਟਰ ਕੋਲ ਜਾਣਾ ਹੈ ਅਤੇ ਤੁਸੀਂ ਉਨ੍ਹਾਂ ਦੀ ਰਿਪੋਰਟ ਆਪਣੇ ਨਾਲ ਲੈ ਕੇ ਜਾਣਾ।",
+				"sourceIds": ["s2"],
+				"seconds": 7.4,
+				"english": "Baba has to go to the doctor tomorrow at 9 AM and asked you to take the report along."
+			},
+			{
+				"text": "ਸਕੂਲ ਗਰੁੱਪ ਵੱਲੋਂ ਸੂਚਨਾ ਦਿੱਤੀ ਗਈ ਹੈ ਕਿ ਸ਼ੁੱਕਰਵਾਰ ਨੂੰ ਪਿਕਨਿਕ ਹੈ। ਬੱਚਿਆਂ ਨੂੰ ਟੋਪੀਆਂ ਅਤੇ ਪਾਣੀ ਦੀਆਂ ਬੋਤਲਾਂ ਨਾਲ ਭੇਜਿਆ ਜਾਵੇ।",
+				"sourceIds": ["s5"],
+				"seconds": 8.1,
+				"english": "The School Group says there is a picnic on Friday. Please send the children with caps and water bottles."
+			},
+			{
+				"text": "ਬਾਕੀ ਖ਼ਬਰਾਂ ਵਿੱਚ ਸਿਮਰਨ ਨੇ 31 ਤਾਰੀਖ ਨੂੰ ਰਾਤ 8 ਵਜੇ ਪਾਰਟੀ ਰੱਖੀ ਹੈ ਅਤੇ ਸਪੀਕਰ ਲਿਆਉਣ ਲਈ ਕਿਹਾ ਹੈ। ਟਿਫਿਨਬਾਕਸ ਤੋਂ ਰਾਤ ਦਾ ਖਾਣਾ 8 ਤੋਂ 8:30 ਵਜੇ ਦੇ ਵਿਚਕਾਰ ਆ ਜਾਵੇਗਾ। ਰੀਲਗਲੀ 'ਤੇ ਕਬੀਰ ਅਤੇ 22 ਹੋਰਾਂ ਨੇ ਤੁਹਾਡੀ ਰੀਲ ਪਸੰਦ ਕੀਤੀ ਹੈ ਅਤੇ ਗੈਜੇਟਗਲੀ 'ਤੇ ਨਵੇਂ ਸਾਲ ਦੀ ਸੇਲ ਵਿੱਚ ਈਅਰਫੋਨ 40 ਫੀਸਦੀ ਸਸਤੇ ਹਨ।",
+				"sourceIds": ["s1", "s4", "s6", "s7"],
+				"seconds": 21.2,
+				"english": "Simran has a party on the 31st at 8 PM and asked you to bring the speaker. Your TiffinBox dinner will arrive between 8 and 8:30 PM. On ReelGali, Kabir and 22 others liked your reel. GadgetGali has 40% off earphones in its New Year sale."
+			},
+			{
+				"text": "ਬਹੁਤ ਸਾਰੇ ਸੁਨੇਹੇ ਸਨ ਪਰ ਤੁਹਾਡਾ ਸਮਾਂ ਕੀਮਤੀ ਹੈ। ਫਿਰ ਮਿਲਾਂਗੇ, ਅਲਵਿਦਾ!",
+				"sourceIds": [],
+				"seconds": 5.4,
+				"english": "There were many messages, but your time is valuable. See you later, goodbye!"
+			}
+		],
+		"tasks": [
+			{
+				"storyId": "s2",
+				"text": "ਕੱਲ੍ਹ ਸਵੇਰੇ 9 ਵਜੇ ਡਾਕਟਰ ਕੋਲ ਬਾਬਾ ਦੀ ਰਿਪੋਰਟ ਲੈ ਕੇ ਜਾਓ",
+				"when": "ਕੱਲ੍ਹ ਸਵੇਰੇ 9 ਵਜੇ"
+			},
+			{
+				"storyId": "s3",
+				"text": "ਅਰਜੁਨ ਦੀ ਕਲਾਇੰਟ ਕਾਲ ਲਈ ਸਲਾਈਡਸ ਭੇਜੋ",
+				"when": "ਕੱਲ੍ਹ ਦੁਪਹਿਰ 2 ਵਜੇ ਤੋਂ ਪਹਿਲਾਂ"
+			},
+			{
+				"storyId": "s1",
+				"text": "ਸਿਮਰਨ ਦੀ ਪਾਰਟੀ ਲਈ ਸਪੀਕਰ ਲੈ ਕੇ ਆਓ",
+				"when": "31 ਨੂੰ ਰਾਤ 8 ਵਜੇ"
+			},
+			{
+				"storyId": "s5",
+				"text": "ਸ਼ੁੱਕਰਵਾਰ ਦੇ ਪਿਕਨਿਕ ਲਈ ਬੱਚਿਆਂ ਨੂੰ ਟੋਪੀਆਂ ਅਤੇ ਪਾਣੀ ਦੀਆਂ ਬੋਤਲਾਂ ਦੇ ਕੇ ਭੇਜੋ",
+				"when": "ਸ਼ੁੱਕਰਵਾਰ"
+			}
+		]
+	},
+	"odia": {
+		"lines": [
+			{
+				"text": "ନମସ୍କାର, ମୁଁ ତାରା। ଆପଣ ଶୁଣୁଛନ୍ତି ତରଙ୍ଗ।",
+				"sourceIds": [],
+				"seconds": 3.8,
+				"english": "Hello, I am Tara. You are listening to Tarang."
+			},
+			{
+				"text": "ଅର୍ଜୁନ ଅଫିସରୁ ଜଣାଇଛନ୍ତି ଯେ ଆସନ୍ତାକାଲିର କ୍ଲାଏଣ୍ଟ କଲ୍ ସମୟ ବଦଳିଛି। ଏହା ପୂର୍ବରୁ ସକାଳ ୧୧ଟାରେ ଥିଲା, ଏବେ ଅପରାହ୍ନ ୨ଟାକୁ ହୋଇଛି। ସେ ଚାହୁଁଛନ୍ତି ଆପଣ ସେତେବେଳକୁ ସ୍ଲାଇଡ୍ସ ପଠାଇ ଦିଅନ୍ତୁ।",
+				"sourceIds": ["s3"],
+				"seconds": 13.4,
+				"english": "Arjun wrote from the office that tomorrow's client call has moved from 11 AM to 2 PM. They would like the slides before that."
+			},
+			{
+				"text": "ବାବା ଜଣାଇଛନ୍ତି ଯେ ସେ ଆସନ୍ତାକାଲି ସକାଳ ୯ଟାରେ ଡାକ୍ତରଙ୍କ ପାଖକୁ ଯିବେ। ଆପଣଙ୍କୁ ତାଙ୍କର ରିପୋର୍ଟ ସାଥିରେ ନେଇଯିବାକୁ ସେ କହିଛନ୍ତି।",
+				"sourceIds": ["s2"],
+				"seconds": 8.9,
+				"english": "Baba has to go to the doctor tomorrow at 9 AM and asked you to take the report along."
+			},
+			{
+				"text": "ସ୍କୁଲ୍ ଗ୍ରୁପ୍‌ରୁ ଖବର ଆସିଛି ଯେ ଶୁକ୍ରବାର ଦିନ ପିକ୍ନିକ୍ ଅଛି। ପିଲାମାନଙ୍କୁ ଟୋପି ଏବଂ ପାଣି ବୋତଲ ସାଥିରେ ପଠାଇବାକୁ ଅନୁରୋଧ କରାଯାଇଛି।",
+				"sourceIds": ["s5"],
+				"seconds": 9,
+				"english": "The School Group says there is a picnic on Friday. Please send the children with caps and water bottles."
+			},
+			{
+				"text": "ସିମରାନ ୩୧ ତାରିଖ ରାତି ୮ଟାର ପାର୍ଟି ପାଇଁ ଆପଣଙ୍କୁ ସ୍ପିକର ନେଇ ଆସିବାକୁ କହିଛନ୍ତି। ଟିଫିନ୍‌ବକ୍ସରୁ ଆପଣଙ୍କ ରାତିର ଖାଦ୍ୟ ୮ଟାରୁ ୮:୩୦ ମିନିଟ୍ ମଧ୍ୟରେ ପହଞ୍ଚିବ। ଏହାଛଡ଼ା କବୀର ଏବଂ ଅନ୍ୟ ୨୨ ଜଣ ଆପଣଙ୍କ ରିଲ୍ ପସନ୍ଦ କରିଛନ୍ତି ଏବଂ ଗ୍ୟାଜେଟ୍‌ଗାଲିରେ ଇୟରଫୋନ୍ ଉପରେ ୪୦ ପ୍ରତିଶତ ରିହାତି ଚାଲିଛି।",
+				"sourceIds": ["s1", "s4", "s6", "s7"],
+				"seconds": 21.4,
+				"english": "Simran has a party on the 31st at 8 PM and asked you to bring the speaker. Your TiffinBox dinner will arrive between 8 and 8:30 PM. Kabir and 22 others liked your reel. GadgetGali has 40% off earphones."
+			},
+			{
+				"text": "ଆଜି ପାଇଁ ଏତିକି, ବହୁତ ସାରା ମେସେଜ୍ ଥିଲା କିନ୍ତୁ ସମୟ ଥିଲା କମ୍। ନମସ୍କାର।",
+				"sourceIds": [],
+				"seconds": 6.2,
+				"english": "That is all for today. There were many messages, but little time. Goodbye."
+			}
+		],
+		"tasks": [
+			{
+				"storyId": "s2",
+				"text": "ବାବାଙ୍କ ରିପୋର୍ଟ ଡାକ୍ତରଙ୍କ ପାଖକୁ ନେଇଯାଆନ୍ତୁ",
+				"when": "ଆସନ୍ତାକାଲି ସକାଳ 9 ଟା"
+			},
+			{
+				"storyId": "s3",
+				"text": "ଅରଜୁନଙ୍କ ଅଫିସ୍ କ୍ଲାଏଣ୍ଟ କଲ୍ ପୂର୍ବରୁ ସ୍ଲାଇଡ୍ ପଠାଇ ଦିଅନ୍ତୁ",
+				"when": "ଆସନ୍ତାକାଲି ଅପରାହ୍ନ 2 ଟା ପୂର୍ବରୁ"
+			},
+			{
+				"storyId": "s1",
+				"text": "ସିମରନଙ୍କ ପାର୍ଟି ପାଇଁ ସ୍ପିକର ନେଇଯାଆନ୍ତୁ",
+				"when": "31 ତାରିଖ ରାତି 8 ଟା"
+			},
+			{
+				"storyId": "s5",
+				"text": "ସ୍କୁଲ ଗ୍ରୁପର ପିକନିକ୍ ପାଇଁ ପିଲାଙ୍କୁ ଟୋପି ଓ ପାଣି ବୋତଲ ଦେଇ ପଠାନ୍ତୁ",
+				"when": "ଶୁକ୍ରବାର"
+			}
+		]
+	},
+	"kannada": {
+		"lines": [
+			{
+				"text": "ನಮಸ್ಕಾರ, ನಾನು ತಾರಾ. ನೀವು ಕೇಳುತ್ತಿರುವುದು ತರಂಗ್.",
+				"sourceIds": [],
+				"seconds": 4.1,
+				"english": "Hello, I am Tara. You are listening to Tarang."
+			},
+			{
+				"text": "ಅರ್ಜುನ್ ಅವರು ಕಚೇರಿಯಿಂದ ಸಂದೇಶ ಕಳುಹಿಸಿದ್ದಾರೆ. ನಾಳೆಯ ಕ್ಲೈಂಟ್ ಕರೆ ಸಮಯವು ಬೆಳಿಗ್ಗೆ 11 ಗಂಟೆಯಿತ್ತು, ಈಗ ಅದು ಮಧ್ಯಾಹ್ನ 2 ಗಂಟೆಯಾಗಿದೆ. ಅದಕ್ಕೂ ಮೊದಲು ಸ್ಲೈಡ್‌ಗಳನ್ನು ಕಳುಹಿಸಬೇಕೆಂದು ಅವರು ಕೇಳಿದ್ದಾರೆ.",
+				"sourceIds": ["s3"],
+				"seconds": 13,
+				"english": "Arjun wrote from the office that tomorrow's client call has moved from 11 AM to 2 PM. They would like the slides before that."
+			},
+			{
+				"text": "ನಿಮ್ಮ ಬಾಬಾ ಅವರು ನಾಳೆ ಬೆಳಿಗ್ಗೆ 9 ಗಂಟೆಗೆ ವೈದ್ಯರ ಬಳಿ ಹೋಗಬೇಕಿದೆ ಎಂದು ತಿಳಿಸಿದ್ದಾರೆ. ಅವರ ರಿಪೋರ್ಟ್ ಅನ್ನು ನೀವು ಜೊತೆಯಲ್ಲಿ ತರಬೇಕು.",
+				"sourceIds": ["s2"],
+				"seconds": 9,
+				"english": "Baba has to go to the doctor tomorrow at 9 AM and asked you to take the report along."
+			},
+			{
+				"text": "ಶಾಲೆಯ ಗ್ರೂಪ್‌ನಿಂದ ಮಾಹಿತಿ ಬಂದಿದೆ. ಶುಕ್ರವಾರ ಪಿಕ್ನಿಕ್ ಇರುವುದರಿಂದ, ಮಕ್ಕಳ ಜೊತೆಗೆ ಟೋಪಿ ಮತ್ತು ನೀರಿನ ಬಾಟಲಿಗಳನ್ನು ಕಳುಹಿಸಬೇಕೆಂದು ತಿಳಿಸಿದ್ದಾರೆ.",
+				"sourceIds": ["s5"],
+				"seconds": 10.5,
+				"english": "The School Group says there is a picnic on Friday. Please send the children with caps and water bottles."
+			},
+			{
+				"text": "ಸಿಮ್ರನ್ ಅವರು 31ರಂದು ರಾತ್ರಿ 8 ಗಂಟೆಗೆ ಪಾರ್ಟಿ ಇರುವುದಾಗಿ ಮತ್ತು ನೀವು ಸ್ಪೀಕರ್ ತರಬೇಕೆಂದು ಹೇಳಿದ್ದಾರೆ. ನಿಮ್ಮ ಡಿನ್ನರ್ ರಾತ್ರಿ 8 ರಿಂದ 8:30ರ ನಡುವೆ ತಲುಪಲಿದೆ. ಕಬೀರ್ ಮತ್ತು ಇತರ 22 ಜನರು ನಿಮ್ಮ ರೀಲ್ ಇಷ್ಟಪಟ್ಟಿದ್ದಾರೆ ಹಾಗೂ ಗ್ಯಾಜೆಟ್ ಗಲಿ ಹೊಸ ವರ್ಷದ ಮಾರಾಟದಲ್ಲಿ ಇಯರ್‌ಫೋನ್‌ಗಳ ಮೇಲೆ ಶೇಕಡಾ 40 ರಿಯಾಯಿತಿ ನೀಡುತ್ತಿದೆ.",
+				"sourceIds": ["s1", "s4", "s6", "s7"],
+				"seconds": 24.2,
+				"english": "Simran has a party on the 31st at 8 PM and asked you to bring the speaker. Your TiffinBox dinner will arrive between 8 and 8:30 PM. Kabir and 22 others liked your reel. GadgetGali has 40% off earphones in its New Year sale."
+			},
+			{
+				"text": "ಇಂದಿನ ಅಪ್‌ಡೇಟ್‌ಗಳು ಇಷ್ಟೇ. ನಿಮ್ಮ ಸಮಯ ಚೆನ್ನಾಗಿರಲಿ, ನಮಸ್ಕಾರ.",
+				"sourceIds": [],
+				"seconds": 4.5,
+				"english": "These were the updates for today. Have a great day, and take care of yourself."
+			}
+		],
+		"tasks": [
+			{
+				"storyId": "s2",
+				"text": "Baba ಅವರ ವರದಿಯನ್ನು ತೆಗೆದುಕೊಂಡು ವೈದ್ಯರ ಬಳಿ ಹೋಗಿ",
+				"when": "ನಾಳೆ ಬೆಳಿಗ್ಗೆ 9 ಗಂಟೆಗೆ"
+			},
+			{
+				"storyId": "s3",
+				"text": "Arjun ಅವರಿಗೆ ಸ್ಲೈಡ್‌ಗಳನ್ನು ಕಳುಹಿಸಿ",
+				"when": "ನಾಳೆ ಮಧ್ಯಾಹ್ನ 2 ಗಂಟೆಗಿಂತ ಮೊದಲು"
+			},
+			{
+				"storyId": "s1",
+				"text": "Simran ಅವರ ಪಾರ್ಟಿಗೆ ಸ್ಪೀಕರ್ ಅನ್ನು ತರಿಸಿ",
+				"when": "31 ರಂದು ರಾತ್ರಿ 8 ಗಂಟೆಗೆ"
+			},
+			{
+				"storyId": "s5",
+				"text": "School Group ಅವರ ಪಿಕ್ನಿಕ್‌ಗೆ ಮಕ್ಕಳನ್ನು ಟೋಪಿ ಮತ್ತು ನೀರಿನ ಬಾಟಲಿಗಳೊಂದಿಗೆ ಕಳುಹಿಸಿ",
+				"when": "ಶುಕ್ರವಾರ"
+			}
+		]
+	}
+}
