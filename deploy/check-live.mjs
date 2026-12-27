@@ -24,7 +24,7 @@ const checks = {
 		return clip.ok && clip.headers.get("content-type")?.startsWith("audio/") === true;
 	},
 	"Every page opens": async () => {
-		const pages = ["studio", "how-it-works", "radio-days", "get-the-app", "about", "faq"];
+		const pages = ["studio", "how-it-works", "radio-days", "get-the-app", "about", "faq", "judges"];
 		const answers = await Promise.all([...pages, "privacy", "terms"].map((page) => get(`/${page}`)));
 		return answers.every(({ ok }) => ok);
 	},

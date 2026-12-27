@@ -32,7 +32,7 @@ Those are real answers from Sarvam 105B. She replies in the language of the mess
 
 ## Judges: the 3-minute path
 
-There is no sign-in and no key to paste. Every message is made up, so you can press anything.
+There is no sign-in and no key to paste. Every sample message is made up, so you can press anything. The website has [the same path, with everything Tara does](https://tarang.kunalshetty567.workers.dev/judges).
 
 | | Do this | What to look for |
 |---|---|---|

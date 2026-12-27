@@ -1661,6 +1661,30 @@ input[type="checkbox"] {
 	text-decoration-thickness: 3px;
 	text-underline-offset: 4px;
 }
+/* What Tara does, for the judges: a name and a plain sentence */
+.does div {
+	display: grid;
+	grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+	gap: 4px 32px;
+	padding: 14px 0;
+	border-bottom: 1px solid var(--ink);
+}
+.does dt {
+	font: 600 1.35rem/1.2 var(--label);
+}
+.does dd {
+	margin: 0;
+}
+.does a {
+	white-space: nowrap;
+}
+.does + h3,
+.cta + h3 {
+	margin-top: 44px;
+}
+.programme + p {
+	margin-top: 20px;
+}
 .small li::before {
 	font-size: 3.4rem;
 }
@@ -1908,6 +1932,16 @@ dialog output {
 	color: var(--ink);
 }
 
+@media (min-width: 681px) and (max-width: 1000px) {
+	/* Seven links have to fit beside the name. */
+	.masthead nav {
+		gap: 0 12px;
+	}
+	.masthead nav a {
+		font-size: 1rem;
+		white-space: nowrap;
+	}
+}
 @media (max-width: 1000px) {
 	.hero,
 	.bench,
@@ -2114,6 +2148,9 @@ dialog output {
 	}
 	.programme li {
 		grid-template-columns: 56px minmax(0, 1fr);
+	}
+	.does div {
+		grid-template-columns: minmax(0, 1fr);
 	}
 	.programme li::before {
 		grid-row: span 2;
