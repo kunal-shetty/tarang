@@ -4,7 +4,7 @@ It needs Android 8 or newer. [Download the APK](https://github.com/kunal-shetty/
 
 ## Do it for me
 
-From version 1.2, every message in the **News** tab has a **Do it for me** button. Only that message is sent to be read, and Tara gets these ready:
+From version 2.0, every message in the **News** tab has a **Do it for me** button. Only that message is sent to be read, and Tara gets these ready:
 
 - **Reply** opens the app the message came from with the words filled in. You pick the chat and press send.
 - **Set an alarm** rings an hour before, or at 8 the evening before if the message gives only a day. The phone's clock app takes alarms in the next 24 hours. Tara keeps later ones herself, and they need her notifications turned on.

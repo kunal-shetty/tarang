@@ -40,7 +40,7 @@ Open [the demo](https://tarang.kunalshetty567.workers.dev) and press **Play the 
 
 ## Your real messages and mail
 
-- **On your phone:** the [Android app](docs/app.md) reads notifications from the apps you choose, mail included, and keeps a to-do list on the home screen. From version 1.2, **Do it for me** on any message also writes the reply, sets a real alarm, fills in the calendar and opens directions.
+- **On your phone:** the [Android app](docs/app.md) reads notifications from the apps you choose, mail included, and keeps a to-do list on the home screen. From version 2.0, **Do it for me** on any message also writes the reply, sets a real alarm, fills in the calendar and opens directions.
 - **In Sarvam Cowork:** connect Gmail or a calendar there, add [Tarang's connector](docs/cowork.md), and an agent can bring you a bulletin, a to-do list and drafted replies every morning.
 
 ## The proof
