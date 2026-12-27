@@ -184,8 +184,12 @@ async function moveTo(perch) {
 	}
 }
 
-/** The perch nearest the middle of the screen. */
+/** The perch the guide is showing, or else the one nearest the middle of the screen. */
 function nearest() {
+	const shown = document.querySelector("[data-guided] .perch");
+	if (shown) {
+		return shown;
+	}
 	const middle = scrollY + innerHeight * 0.52;
 	const away = (perch) => {
 		const { top, height } = place(perch);

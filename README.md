@@ -27,9 +27,13 @@
 
 Open the [demo](https://tarang.kunalshetty567.workers.dev) and press **Play the demo**, or tap a language. There is no sign-in and nothing to install.
 
+The demo then guides itself, scrolling to each part with a caption. Scroll or press **Stop** to take over.
+
 1. Seven made-up messages go in, and within seconds **the things you need to do** come out.
-2. Tara reads you the top stories meanwhile. Press **Hear the full bulletin** for the rest.
-3. Compare **What Tara said** with **What she was given**, line by line.
+2. Tara reads you the top stories, with each line beside the message it came from.
+3. You see your **to-do list**, how she makes a bulletin, and the proof that you can trust it.
+
+Press **Hear the full bulletin** under the languages for the rest of the news.
 
 The demo is a saved bulletin that Tara really made with Sarvam, one for each of the 12 languages, so it always plays. To try her live, open the [studio](https://tarang.kunalshetty567.workers.dev/studio), press **Ask Tara** and say “sirf family ki khabar sunao”. Live turns have a daily limit.
 

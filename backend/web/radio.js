@@ -2,6 +2,7 @@
 import sample from "../../shared/sample-stories.json";
 /** A finished bulletin in every language, made by `npm run demo:record`. Playing one is free. */
 import saved from "./demo.json";
+import { beginGuide, endGuide, guideOn, guideTo } from "./guide.js";
 
 export const stories = [...sample];
 /** The backend accepts this many at once. */
@@ -32,6 +33,10 @@ const player = new Audio();
 /** Only the front page has this: its Play is a quick cut, and this plays the rest. */
 const full = byId("full");
 full?.addEventListener("click", () => void start());
+byId("guide-stop")?.addEventListener("click", () => {
+	endGuide();
+	state.run?.abort();
+});
 
 export const state = {
 	/** The bulletin on air, so an old one can never talk over a new one. */
@@ -106,12 +111,20 @@ export function clearRequest() {
 
 function addToInbox(story) {
 	const item = document.createElement("li");
+	item.dataset.story = story.id;
 	const sender = document.createElement("strong");
 	sender.textContent = story.sender;
 	const text = document.createElement("span");
 	text.textContent = `: ${story.text}`;
 	item.append(sender, text);
 	byId("inbox").append(item);
+}
+
+/** Lights up the messages that the line on air came from. */
+function markSources(ids) {
+	for (const item of byId("inbox").children) {
+		item.classList.toggle("now", ids.includes(item.dataset.story));
+	}
 }
 
 /** The same things in a random order. */
@@ -347,9 +360,17 @@ function showGist(tasks) {
 		gist.append(item);
 	}
 	gist.hidden = false;
-	const { top, bottom } = byId("show-box").getBoundingClientRect();
+}
+
+/** Without the guide, the page moves only if what came out is off the screen. */
+function revealGist() {
+	const box = byId("show-box");
+	if (!box) {
+		return;
+	}
+	const { top, bottom } = box.getBoundingClientRect();
 	if (top < 0 || bottom > innerHeight + 80) {
-		byId("show-box").scrollIntoView({ block: "center" });
+		box.scrollIntoView({ block: "center" });
 	}
 }
 
@@ -379,6 +400,10 @@ export async function start(request = "", only = null, quick = false) {
 	const current = new AbortController();
 	state.run = current;
 	const { signal } = current;
+	endGuide();
+	if (quick) {
+		beginGuide();
+	}
 	show("tuning", "Tuning in", "Cancel");
 	script.replaceChildren();
 	setInputs(false);
@@ -392,6 +417,11 @@ export async function start(request = "", only = null, quick = false) {
 		// The quick cut is the two top stories, each a line of its own, without the rest.
 		const lines = quick ? all.filter(({ sourceIds }) => sourceIds.length === 1).slice(0, 2) : all;
 		showGist(tasks);
+		if (quick) {
+			guideTo("gist");
+		} else {
+			revealGist();
+		}
 		byId("source").textContent = lines[0].clip
 			? "Made with Sarvam earlier and saved, so it always plays."
 			: "Made live with Sarvam, just now.";
@@ -405,7 +435,11 @@ export async function start(request = "", only = null, quick = false) {
 			}
 			const item = addLine(line);
 			item.classList.add("now");
+			markSources(line.sourceIds);
 			say(line.text);
+			if (index > 0 && guideTo("script")) {
+				say(""); // Her bubble would cover the script.
+			}
 			await playClip(url, signal, () => show("air", "On air", "Pause"));
 			item.classList.remove("now");
 		}
@@ -420,10 +454,12 @@ export async function start(request = "", only = null, quick = false) {
 		if (full) {
 			full.hidden = !quick;
 		}
+		guideOn();
 	} catch (error) {
 		if (state.run !== current) {
 			return; // Another bulletin has taken over.
 		}
+		endGuide();
 		if (signal.aborted) {
 			show("waiting", `${stories.length} messages waiting`, "Play");
 		} else {
@@ -439,6 +475,7 @@ export async function start(request = "", only = null, quick = false) {
 		current.abort();
 		if (state.run === current) {
 			script.querySelector(".now")?.classList.remove("now");
+			markSources([]);
 			setInputs(true);
 			state.run = null;
 		}
