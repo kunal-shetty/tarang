@@ -11,11 +11,11 @@ const STOPS = {
 	tasks: ["Here is your to-do list. Tick things off as you go.", "#needs"],
 	how: ["Three drafts are written, and the most faithful one wins.", ".press", ".chain"],
 	proof: ["250 checks passed, and nothing is stored.", ".proof"],
-	home: ["That’s the demo. Take her home, or tap Tara to hear it again.", ".coupon"],
+	yours: ["Your turn. Tap a message, or write your own, and she reads it live.", "#yours"],
 };
 const NAMES = Object.keys(STOPS);
 /** The stops after Tara has finished speaking, each long enough to read. */
-const SILENT = ["tasks", "how", "proof", "home"];
+const SILENT = ["tasks", "how", "proof", "yours"];
 const STAY_MS = 6000;
 
 let guiding = false;

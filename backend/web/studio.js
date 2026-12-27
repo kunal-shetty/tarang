@@ -1,4 +1,6 @@
 /* The studio: everything else Tara can do. */
+import "./clip.js";
+import { micTrouble, record } from "./mic.js";
 import {
 	addStory,
 	addTask,
@@ -17,7 +19,6 @@ import {
 	stories,
 } from "./radio.js";
 
-const MAX_RECORDING_MS = 10_000;
 /** Sarvam copies a voice from 5 to 15 seconds of speech, at 16,000 samples a second. */
 const MAX_VOICE_MS = 14_000;
 const MIN_VOICE_MS = 5000;
@@ -83,35 +84,6 @@ todo.addEventListener("click", () => {
 	}
 });
 
-/** Records until `button` is pressed again, or for `limit` milliseconds. */
-async function record(button, limit = MAX_RECORDING_MS) {
-	const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-	const recorder = new MediaRecorder(stream, { audioBitsPerSecond: 48_000 });
-	const chunks = [];
-	recorder.addEventListener("dataavailable", (event) => chunks.push(event.data));
-	const stopped = new Promise((resolve) => {
-		recorder.addEventListener("stop", resolve, { once: true });
-	});
-	const stop = () => {
-		if (recorder.state !== "inactive") {
-			recorder.stop();
-		}
-	};
-	const label = button.textContent;
-	button.textContent = "Done";
-	button.addEventListener("click", stop, { once: true });
-	const timer = setTimeout(stop, limit);
-	recorder.start();
-	await stopped;
-	clearTimeout(timer);
-	button.removeEventListener("click", stop);
-	button.textContent = label;
-	for (const track of stream.getTracks()) {
-		track.stop();
-	}
-	return new Blob(chunks, { type: recorder.mimeType });
-}
-
 /** Sends what the listener says to `path` and hands the answer to `onAnswer`. */
 async function listen(button, path, onAnswer) {
 	if (state.recording || state.run) {
@@ -130,8 +102,7 @@ async function listen(button, path, onAnswer) {
 		state.recording = false;
 		await onAnswer(answer);
 	} catch (error) {
-		const blocked = error.name === "NotAllowedError" || error.name === "NotFoundError";
-		show("problem", blocked ? "Tara needs the microphone for this" : error.message, "Play");
+		show("problem", micTrouble(error), "Play");
 	} finally {
 		state.recording = false;
 		setInputs(true);
@@ -146,7 +117,7 @@ ask.addEventListener("click", () => {
 		}
 		play.disabled = false;
 		byId("asked").textContent = `You asked: ${heard}`;
-		await start(heard);
+		await start({ request: heard });
 	});
 });
 
@@ -181,7 +152,7 @@ async function readPhoto(file) {
 		});
 		const { text } = await (await call("/read", image)).json();
 		play.disabled = false;
-		await start("", addStory("photo", "Photo", text));
+		await start({ only: addStory("photo", "Photo", text) });
 	} catch (error) {
 		show("problem", error.message, "Play");
 	} finally {

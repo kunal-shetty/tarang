@@ -17,7 +17,8 @@
 		"@fontsource/khand": "5.3.1",
 		"@fontsource/rozha-one": "5.3.1",
 		"@fontsource/tiro-devanagari-hindi": "5.3.1",
-		"@sarvam/voice-agents-sdk": "^0.0.42"
+		"@sarvam/voice-agents-sdk": "^0.0.42",
+		"mediabunny": "1.66.8"
 	},
 	"devDependencies": {
 		"@cloudflare/oxlint-config": "0.3.0",

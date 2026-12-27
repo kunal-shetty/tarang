@@ -69,6 +69,7 @@ describe("choosing a draft", () => {
 	it("drops a line that Prism says is wrong", () => {
 		const chosen = pickDraft([draft("a")], [[1, 0.05, 0.9]]);
 		expect(chosen.map((item) => item.kind)).toEqual(["opening", "roundup"]);
+		expect(chosen.map((item) => item.faithful)).toEqual([undefined, 0.9]);
 	});
 	it("refuses a script with no true news in it", () => {
 		expect(() => pickDraft([draft("a")], [[1, 0.1, 0.1]])).toThrow();

@@ -28,6 +28,8 @@ function tone() {
 	return wav;
 }
 
+const numbers = (text) => (text.match(/\d+/g) ?? []).join();
+
 function answer(id, question, state) {
 	if (question.type === "score") {
 		return { type: "score", score: 2 };
@@ -37,6 +39,11 @@ function answer(id, question, state) {
 			return { type: "choice", choice: "news" };
 		}
 		return { type: "choice", choice: question.criteria.right ? "right" : "none" };
+	}
+	if (id === "line") {
+		// Catches a changed number, which is enough to try the page.
+		const said = /said: (".*?[^\\]")\. Is that/.exec(question.instructions)?.[1] ?? "";
+		return { type: "noul", noul: numbers(said) === numbers(state.messages[0].text) ? 0.95 : 0.04 };
 	}
 	const story = state.stories?.find((item) => `keep_${item.id}` === id);
 	return { type: "noul", noul: story && story.category !== "chat" ? 0.1 : 0.9 };
@@ -53,8 +60,8 @@ const replies = {
 		const line = (key) => {
 			const news = key === "roundup" ? input.others : [input[key]];
 			return news[0]
-				? news.map((story) => `नकली खबर ${story.sender} से: ${story.text}`).join(" ")
-				: "नमस्ते, यह नकली बुलेटिन है।";
+				? news.map((story) => `नमूना खबर ${story.sender} से: ${story.text}`).join(" ")
+				: "नमस्ते, यह नमूना बुलेटिन है।";
 		};
 		const keys = format.json_schema.schema.required;
 		const script = Object.fromEntries(keys.map((key) => [key, line(key)]));
@@ -88,7 +95,7 @@ const replies = {
 			// The website calls its stories s1, s2 and the app n0, n1. The backend drops the others.
 			tasks: ["s1", "s2", "n0", "n1"].map((id, index) => ({
 				story_id: id,
-				task: index % 2 ? "नकली काम: दूध और धनिया लाइए" : "नकली काम: Rahul को ball के बारे में बताइए",
+				task: index % 2 ? "नमूना काम: दूध और धनिया लाइए" : "नमूना काम: Rahul को ball के बारे में बताइए",
 				when: index % 2 ? null : "शाम 6 बजे",
 			})),
 		},

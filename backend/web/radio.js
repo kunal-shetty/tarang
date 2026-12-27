@@ -32,7 +32,7 @@ export const language = byId("language");
 const player = new Audio();
 /** Only the front page has this: its Play is a quick cut, and this plays the rest. */
 const full = byId("full");
-full?.addEventListener("click", () => void start());
+full?.addEventListener("click", () => void start({ again: written }));
 byId("guide-stop")?.addEventListener("click", () => {
 	endGuide();
 	state.run?.abort();
@@ -46,7 +46,14 @@ export const state = {
 	talking: false,
 	/** The listener's voice as a WAV. It lives in this tab only and is gone on reload. */
 	myVoice: null,
+	/** The lines heard last, with their audio, so a clip can be made of them. */
+	aired: [],
 };
+/** The live bulletin that holds the visitor's own message, for hearing the rest of it. */
+let written = null;
+/** That message. It is kept apart, so the saved demo still fits the other seven. */
+let mine = null;
+const everyStory = () => (mine ? [...stories, mine] : stories);
 
 /** Buttons that must wait while Tara is busy. The studio adds its own. */
 export const inputs = [];
@@ -84,7 +91,7 @@ for (const [value, label] of Object.entries(LANGUAGES)) {
 	chip.addEventListener("click", () => {
 		chooseLanguage(value);
 		memory.write(value);
-		void start("", null, true);
+		void start({ quick: true });
 	});
 	byId("languages")?.append(chip);
 }
@@ -218,13 +225,14 @@ const signed = ({ text, language: spoken, expires, signature }) => ({
 	signature,
 });
 
+const sendersOf = ({ sourceIds }) =>
+	everyStory().flatMap(({ id, sender }) => (sourceIds.includes(id) ? [sender] : []));
+
 function addLine(line) {
 	const item = document.createElement("li");
 	const text = document.createElement("div");
 	text.textContent = line.text;
-	const from = stories.flatMap((story) =>
-		line.sourceIds.includes(story.id) ? [story.sender] : [],
-	);
+	const from = sendersOf(line);
 	const source = document.createElement("small");
 	source.textContent = from.length ? `From: ${from.join(", ")}` : "";
 	item.append(text);
@@ -278,22 +286,18 @@ async function voiceLine(line, signal) {
 /** Plays one line to its end. */
 function playClip(url, signal, onSound) {
 	return new Promise((resolve, reject) => {
-		const done = (settle, value) => {
-			URL.revokeObjectURL(url);
-			settle(value);
-		};
-		player.onended = () => done(resolve);
-		player.onerror = () => done(reject, new Error("This audio would not play. Try again."));
+		player.onended = () => resolve();
+		player.onerror = () => reject(new Error("This audio would not play. Try again."));
 		signal.addEventListener(
 			"abort",
 			() => {
 				player.pause();
-				done(reject, signal.reason);
+				reject(signal.reason);
 			},
 			{ once: true },
 		);
 		player.src = url;
-		player.play().then(onSound, (/** @type {unknown} */ error) => done(reject, error));
+		player.play().then(onSound, reject);
 	});
 }
 
@@ -306,8 +310,19 @@ function savedBulletin() {
 	};
 }
 
+/** The visitor's message goes up against these, so it is ranked and always gets a line of its own. */
+const RIVALS = ["s2", "s3", "s7"];
+
 /** Saved for the messages everyone sees. Live only when the listener has changed something. */
-async function findBulletin(request, only, signal) {
+async function findBulletin({ request, only, again }, signal) {
+	if (again) {
+		return again;
+	}
+	if (mine) {
+		const rivals = sample.filter(({ id }) => RIVALS.includes(id));
+		const body = { language: language.value, stories: [mine, ...rivals] };
+		return (await call("/bulletin", body, signal)).json();
+	}
 	if (!request && !only && !state.myVoice && stories.length === sample.length) {
 		return savedBulletin();
 	}
@@ -350,6 +365,10 @@ function showGist(tasks) {
 		return;
 	}
 	gist.replaceChildren();
+	gist.hidden = tasks.length === 0;
+	if (gist.hidden) {
+		return;
+	}
 	for (const { storyId, text, when } of tasks.slice(0, 4)) {
 		const item = document.createElement("li");
 		const sender = document.createElement("b");
@@ -359,7 +378,6 @@ function showGist(tasks) {
 		item.append(sender, text, time);
 		gist.append(item);
 	}
-	gist.hidden = false;
 }
 
 /** Without the guide, the page moves only if what came out is off the screen. */
@@ -376,7 +394,8 @@ function revealGist() {
 
 /** What listening was worth. */
 function showResult(tasks) {
-	byId("result-stories").textContent = String(Math.min(stories.length, MAX_STORIES));
+	const count = written ? RIVALS.length + 1 : Math.min(stories.length, MAX_STORIES);
+	byId("result-stories").textContent = String(count);
 	byId("result-tasks").textContent = String(tasks.length);
 	byId("result-tasks").closest("li").hidden = tasks.length === 0;
 	byId("needs-list").replaceChildren();
@@ -394,8 +413,45 @@ export function addStory(category, sender, text) {
 	return story;
 }
 
-/** Plays all the news, a summary of `only` that one story, or a `quick` cut of the saved news. */
-export async function start(request = "", only = null, quick = false) {
+/** Puts the visitor's message in the list of what she was given, in place of the last one. */
+function keepMine(story) {
+	mine = story;
+	byId("inbox").querySelector('[data-story="yours"]')?.remove();
+	if (story) {
+		addToInbox(story);
+	}
+}
+
+/** The lines to play: all of them, the two top stories, or only the visitor's own. */
+function cut(lines, quick, own) {
+	if (own) {
+		return lines.filter(({ sourceIds }) => sourceIds.includes(own.id));
+	}
+	// Each top story is a line of its own.
+	return quick ? lines.filter(({ sourceIds }) => sourceIds.length === 1).slice(0, 2) : lines;
+}
+
+/** Forgets the last lines and frees their audio. */
+function clearAired() {
+	for (const { url } of state.aired) {
+		URL.revokeObjectURL(url);
+	}
+	state.aired = [];
+}
+
+/**
+ * Plays all the news, a summary of `only` that one story, a `quick` cut of the saved news, or just
+ * the line about a visitor's own message, `mine`. `again` is a bulletin that is already written.
+ * Returns what went wrong, if anything did.
+ */
+export async function start({
+	request = "",
+	only = null,
+	quick = false,
+	mine: own = null,
+	again = null,
+	onWritten,
+} = {}) {
 	state.run?.abort();
 	const current = new AbortController();
 	state.run = current;
@@ -406,6 +462,11 @@ export async function start(request = "", only = null, quick = false) {
 	}
 	show("tuning", "Tuning in", "Cancel");
 	script.replaceChildren();
+	clearAired();
+	if (!again) {
+		keepMine(own);
+		written = null;
+	}
 	setInputs(false);
 	byId("empty").hidden = true;
 	byId("result").hidden = true;
@@ -413,13 +474,20 @@ export async function start(request = "", only = null, quick = false) {
 		full.hidden = true;
 	}
 	try {
-		const { lines: all, tasks = [] } = await findBulletin(request, only, signal);
-		// The quick cut is the two top stories, each a line of its own, without the rest.
-		const lines = quick ? all.filter(({ sourceIds }) => sourceIds.length === 1).slice(0, 2) : all;
+		const bulletin = await findBulletin({ request, only, again }, signal);
+		const { lines: all, tasks = [] } = bulletin;
+		const lines = cut(all, quick, own);
+		if (lines.length === 0) {
+			throw new Error("No draft matched your message, so Tara left it out. Try again");
+		}
+		if (own) {
+			written = bulletin;
+			onWritten?.(bulletin, lines[0]);
+		}
 		showGist(tasks);
 		if (quick) {
 			guideTo("gist");
-		} else {
+		} else if (!own) {
 			revealGist();
 		}
 		byId("source").textContent = lines[0].clip
@@ -440,6 +508,9 @@ export async function start(request = "", only = null, quick = false) {
 			if (index > 0 && guideTo("script")) {
 				say(""); // Her bubble would cover the script.
 			}
+			if (line.sourceIds.length > 0) {
+				state.aired.push({ text: line.text, from: sendersOf(line).join(", "), url });
+			}
 			await playClip(url, signal, () => show("air", "On air", "Pause"));
 			item.classList.remove("now");
 		}
@@ -448,29 +519,28 @@ export async function start(request = "", only = null, quick = false) {
 			quick ? `7 messages in, ${tasks.length} things to do` : "That was your day",
 			"Play again",
 		);
-		if (!only) {
+		if (!only && !own) {
 			showResult(tasks);
 		}
 		if (full) {
-			full.hidden = !quick;
+			full.hidden = !quick && !own;
 		}
 		guideOn();
+		return null;
 	} catch (error) {
 		if (state.run !== current) {
-			return; // Another bulletin has taken over.
+			return null; // Another bulletin has taken over.
 		}
 		endGuide();
 		if (signal.aborted) {
 			show("waiting", `${stories.length} messages waiting`, "Play");
-		} else {
-			// Some browsers block sound that starts a while after the press.
-			const blocked = error.name === "NotAllowedError";
-			show(
-				"problem",
-				blocked ? "Your browser held the sound. Press again" : error.message,
-				"Retry",
-			);
+			return null;
 		}
+		// Some browsers block sound that starts a while after the press.
+		const blocked = error.name === "NotAllowedError";
+		const problem = blocked ? "Your browser held the sound. Press again" : error.message;
+		show("problem", problem, "Retry");
+		return problem;
 	} finally {
 		current.abort();
 		if (state.run === current) {
@@ -485,7 +555,7 @@ export async function start(request = "", only = null, quick = false) {
 play.addEventListener("click", () => {
 	if (!state.run) {
 		clearRequest();
-		return start("", null, full !== null);
+		return start({ quick: full !== null });
 	}
 	if (state.talking || radio.dataset.state === "tuning") {
 		return state.run.abort();

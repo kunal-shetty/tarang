@@ -19,6 +19,8 @@ export interface ScriptLine {
 	kind: LineKind;
 	text: string;
 	sourceIds: Array<string>;
+	/** Prism's probability that this line reports its sources faithfully. Lines without one have none. */
+	faithful?: number;
 }
 
 export const MAX_STORIES = 30;
@@ -220,7 +222,23 @@ export async function addMeanings(
 }
 
 /** Below this, Prism is confident that a line misreports its source. */
-const MIN_FAITHFUL = 0.3;
+export const MIN_FAITHFUL = 0.3;
+
+/** What Prism is asked about every news line before it may go on air. */
+const faithfulQuestion = (text: string, sourceIds: Array<string>): Question => ({
+	type: "noul",
+	instructions: `A radio host said: ${JSON.stringify(text)}. Is that a faithful report of messages ${sourceIds.join(", ")}? Answer no if it changes who does what, turns a question into a statement, changes a time or an item, leaves words untranslated, or gives none of their actual content. Leaving out minor details is fine.`,
+});
+
+/** The same check on one line that a visitor wrote, to see whether they can fool it. */
+export async function checkLine(key: string, text: string, story: Story): Promise<number> {
+	const questions = { line: faithfulQuestion(text, [story.id]) };
+	const answer = (await decide(key, { messages: [story] }, questions))["line"];
+	if (answer?.type !== "noul") {
+		throw new ApiError(502, "sarvam_error", "Sarvam could not complete the request.");
+	}
+	return answer.noul;
+}
 
 /** Prism's probability, for each line of each draft, that it reports its sources faithfully. */
 async function scoreDrafts(
@@ -234,10 +252,7 @@ async function scoreDrafts(
 			if (line.sourceIds.length === 0) {
 				continue;
 			}
-			questions[`d${d}_l${l}`] = {
-				type: "noul",
-				instructions: `A radio host said: ${JSON.stringify(line.text)}. Is that a faithful report of messages ${line.sourceIds.join(", ")}? Answer no if it changes who does what, turns a question into a statement, changes a time or an item, leaves words untranslated, or gives none of their actual content. Leaving out minor details is fine.`,
-			};
+			questions[`d${d}_l${l}`] = faithfulQuestion(line.text, line.sourceIds);
 		}
 	}
 	const answers = await decide(key, { messages: stories }, questions);
@@ -261,7 +276,13 @@ export function pickDraft(
 			best = d;
 		}
 	}
-	const lines = (drafts[best] ?? []).filter((_, l) => (scores[best]?.[l] ?? 0) >= MIN_FAITHFUL);
+	const lines = (drafts[best] ?? []).flatMap((line, l) => {
+		const faithful = scores[best]?.[l] ?? 0;
+		if (faithful < MIN_FAITHFUL) {
+			return [];
+		}
+		return [line.sourceIds.length > 0 ? { ...line, faithful } : line];
+	});
 	return lines.some((line) => line.sourceIds.length > 0) ? lines : badScript();
 }
 

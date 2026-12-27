@@ -740,6 +740,132 @@ html:has(.guide:not([hidden])) {
 	transform: scaleY(0.25);
 }
 
+/* The visitor's own message, and trying to fool her */
+.yours,
+.fool-in {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: clamp(28px, 4vw, 64px);
+	align-items: start;
+}
+.yours {
+	padding: clamp(24px, 4vw, 56px);
+	border: 3px solid var(--ink);
+	background: var(--tooth) var(--dial);
+}
+.yours form,
+.fool form {
+	display: grid;
+	gap: 6px;
+	margin-top: 22px;
+}
+.fool form {
+	margin-top: 0;
+}
+.yours label,
+.fool label {
+	font: 600 1.25rem/1.2 var(--label);
+}
+.yours input,
+textarea {
+	width: 100%;
+	min-height: 48px;
+	margin-bottom: 8px;
+	padding: 10px 14px;
+	border: 2px solid var(--ink);
+	border-radius: 4px;
+	background: var(--cream);
+	color: var(--ink);
+	font: 1.15rem/1.45 var(--text);
+	resize: vertical;
+}
+::placeholder {
+	color: var(--soft);
+	opacity: 1;
+}
+.yours .cta {
+	margin-block: 8px;
+}
+.yours output {
+	display: block;
+	min-height: 1.6em;
+	font: 600 1.25rem/1.3 var(--label);
+}
+.yours small {
+	color: var(--ink);
+}
+.yours-side .perch {
+	height: 240px;
+	margin-bottom: 20px;
+}
+.telegram {
+	padding: 22px;
+	border: 2px solid var(--ink);
+	background: var(--tooth) var(--paper);
+	animation: print 0.5s var(--out);
+}
+.telegram dl {
+	margin: 0 0 20px;
+}
+.telegram dl div {
+	display: grid;
+	grid-template-columns: 110px minmax(0, 1fr);
+	gap: 14px;
+	align-items: center;
+	padding: 6px 0;
+	border-top: 1px solid var(--rule);
+}
+.telegram dt {
+	color: var(--teal);
+	font-variant-numeric: lining-nums;
+}
+.telegram dd {
+	margin: 0;
+	line-height: 1.35;
+}
+.fool blockquote b {
+	display: block;
+	font: 600 1.2rem/1.3 var(--label);
+	color: #a83621;
+}
+.fool form button {
+	justify-self: start;
+}
+.verdict {
+	margin-top: 14px;
+}
+/* A rubber stamp */
+.verdict b {
+	display: inline-block;
+	padding: 10px 22px 6px;
+	border: 5px double currentcolor;
+	border-radius: 8px;
+	color: #a83621;
+	font: 600 2.2rem/1 var(--label);
+	rotate: -3deg;
+	animation: pop 0.35s var(--out);
+}
+.verdict[data-passed="true"] b {
+	color: var(--teal);
+}
+.verdict p {
+	margin: 14px 0 0;
+}
+.clip-box canvas,
+.clip-box video {
+	display: block;
+	height: min(56vh, 640px);
+	margin: 0 auto 12px;
+	border: 3px solid var(--ink);
+}
+.clip-box .cta {
+	justify-content: center;
+	margin-block: 12px 0;
+}
+.clip-box output {
+	text-align: center;
+}
+
 /* What the minute was worth */
 .result {
 	animation: print 0.5s var(--out);
@@ -1728,6 +1854,8 @@ dialog output {
 @media (max-width: 1000px) {
 	.hero,
 	.bench,
+	.yours,
+	.fool-in,
 	.film-in {
 		grid-template-columns: minmax(0, 1fr);
 	}

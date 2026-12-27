@@ -1,5 +1,13 @@
 import { env } from "cloudflare:workers";
-import { addMeanings, MAX_TEXT_CHARS, parseStories, rankStories, writeScript } from "./bulletin.ts";
+import {
+	addMeanings,
+	checkLine,
+	MAX_TEXT_CHARS,
+	MIN_FAITHFUL,
+	parseStories,
+	rankStories,
+	writeScript,
+} from "./bulletin.ts";
 import type { Spend } from "./budget.ts";
 import { connect } from "./connector.ts";
 import { ApiError } from "./errors.ts";
@@ -80,13 +88,30 @@ async function bulletin(request: Request, ctx: ExecutionContext): Promise<Respon
 		script.map(async (line) => ({
 			kind: line.kind,
 			sourceIds: line.sourceIds,
+			faithful: line.faithful,
 			...(await signLine(env.SARVAM_API_KEY, line.text, language)),
 		})),
 	);
 	const timing = { rankMs: rankedAt - start, writeMs: Date.now() - rankedAt };
 	// Counts and timings only: message text is never logged.
 	console.log(JSON.stringify({ event: "bulletin", language, stories: stories.length, ...timing }));
-	return Response.json({ id: crypto.randomUUID(), language, lines, timing });
+	const order = ranked.map((story) => story.id);
+	return Response.json({ id: crypto.randomUUID(), language, order, lines, timing });
+}
+
+const MAX_CLAIM_CHARS = 400;
+
+/** "Try to fool Tara": Prism compares a line the visitor wrote with the message behind it. */
+async function check(request: Request, ctx: ExecutionContext): Promise<Response> {
+	const body = await readJson(request);
+	const text = typeof body["text"] === "string" ? body["text"].trim() : "";
+	const [story] = parseStories([body["story"]]);
+	if (!story || !text || text.length > MAX_CLAIM_CHARS) {
+		throw new ApiError(400, "bad_line", "Write a line of up to 400 letters for Tara to check.");
+	}
+	await charge(ctx, "checks", 1);
+	const faithful = await checkLine(env.SARVAM_API_KEY, text, story);
+	return Response.json({ faithful, passed: faithful >= MIN_FAITHFUL });
 }
 
 /** "Make my to-do list": a Managed Agent finds what the stories ask the listener to do. */
@@ -216,6 +241,7 @@ const ROUTES: Record<string, (request: Request, ctx: ExecutionContext) => Promis
 	"/tell": tell,
 	"/read": read,
 	"/todo": todo,
+	"/check": check,
 	"/mcp": mcp,
 };
 

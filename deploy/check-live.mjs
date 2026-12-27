@@ -33,6 +33,7 @@ const checks = {
 		(await post("/speech", { text: "free speech", language: "hindi" })).status === 403,
 	"Unknown languages are refused": async () =>
 		(await post("/bulletin", { language: "klingon", stories: [] })).status === 400,
+	"Only a real line can be checked": async () => (await post("/check", {})).status === 400,
 	"The Cowork connector lists its tools": async () => (await rpc("tools/list")).tools.length === 3,
 	"The Cowork connector answers": async () => {
 		const call = { name: "get_radio_link", arguments: { language: "marathi" } };
