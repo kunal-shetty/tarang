@@ -5,6 +5,7 @@
 <p align="center"><strong>She reads your messages and mail to you, then writes the replies, fills in the calendar and sets the alarms. You press send.</strong></p>
 
 <p align="center">
+  <a href="#judges-the-3-minute-path"><strong>Judges, start here</strong></a> &nbsp;·&nbsp;
   <a href="https://tarang.kunalshetty567.workers.dev"><strong>Listen live</strong></a> &nbsp;·&nbsp;
   <a href="https://youtu.be/SloAy8u5Ww8"><strong>Watch the demo</strong></a> &nbsp;·&nbsp;
   <a href="https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk"><strong>Get the Android app</strong></a> &nbsp;·&nbsp;
@@ -29,14 +30,19 @@
 
 Those are real answers from Sarvam 105B. She replies in the language of the message, and nothing goes out until you press send.
 
-## Try it in a minute
+## Judges: the 3-minute path
 
-Open [the demo](https://tarang.kunalshetty567.workers.dev) and press **Play the demo**. There is no sign-in and nothing to install.
+There is no sign-in and no key to paste. Every message is made up, so you can press anything.
 
-1. Seven made-up messages go in. Tara reads you what matters, in any of 12 Indian languages.
-2. Each thing to do comes with its reply written and its calendar entry filled in. Buttons open it in WhatsApp, mail or Google Calendar, set an alert and show the way there.
-3. **Give her anything:** paste a message or an email, or use a photo of a notice. She does the same with it, live.
-4. **Try to fool her:** change a time in one of her lines and see whether Prism lets it on air.
+| | Do this | What to look for |
+|---|---|---|
+| **Minute 1** | Open [the demo](https://tarang.kunalshetty567.workers.dev) and press **Play the demo**, or tap one of the 12 languages | Seven messages become one short bulletin. Each thing to do has its reply written and its calendar entry filled in |
+| **Minute 2** | [Give her anything](https://tarang.kunalshetty567.workers.dev/#yours): paste a message or an email, or use a photo of a notice | This part is live, not saved. The reply is in the language of the message |
+| **Minute 3** | [Try to fool Tara](https://tarang.kunalshetty567.workers.dev/#fool): change a time in one of her lines and press **Check it** | Prism decides whether the line may go on air |
+
+**Got an Android phone?** Install [the app](https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk), go through the short welcome (choose **Do this later** when she asks about your apps), open **News** and tap **Do it for me** on Simran's message. Tara writes the reply and offers a real alarm and a calendar entry. She uses sample messages until you choose your own apps.
+
+**Short on time?** Watch [the 80-second demo](https://youtu.be/SloAy8u5Ww8), then see [the proof](#the-proof) and [where each Sarvam product is used](#sarvam-inside).
 
 ## Your real messages and mail
 
