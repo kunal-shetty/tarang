@@ -13,7 +13,7 @@
   <a href="docs/development.md"><strong>Run it</strong></a>
 </p>
 
-<p align="center"><sub>Sarvam Year-End Hackathon 2026 · Track: Stop Procrastinating</sub></p>
+<p align="center"><sub>Sarvam Year-End Hackathon 2026 · Track: Open Initiative</sub></p>
 
 <p align="center">
   <a href="https://youtu.be/SloAy8u5Ww8"><img src="docs/media/demo.webp" width="760" alt="Moments from the demo video: unanswered messages rush past, then Tara writes the replies and fills in the calendar."></a>
