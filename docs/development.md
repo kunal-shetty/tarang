@@ -41,7 +41,7 @@ The to-do agent, `tara-todo`, is kept in `backend/agent/todo.json` and shows up 
 | `npm run test:browser` | Uses the website in Chrome, on a phone and a laptop screen. Needs no key. Add `-- --screenshots` to retake [the pictures](screenshots) |
 | `npm run eval:live` | Makes real bulletins and counts the facts that survive. Uses credits |
 | `npm run checks:record` | Scores the ready-made lines in “Try to fool Tara”. Uses a few credits |
-| `npm run actions:record` | Writes the replies and calendar entries of the demo. Uses a few credits |
+| `npm run actions:record` | Writes the replies and calendar entries of the sample messages. Uses a few credits |
 | `npm run demo:record` | Records the bulletins the website plays. Uses credits, and needs ffmpeg |
 | `npm run check:live` | Checks the live site, without using credits |
 | `npm run deploy` | Runs all the checks, deploys, then checks the live site |

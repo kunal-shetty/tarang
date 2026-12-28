@@ -2,18 +2,18 @@
 
 ## 28 December 2026
 
-- A longer demo video
+- A longer film
 - Choose "aaunga" or "aaungi" on the website, and Tara writes your live replies that way
 - A practice call on the front page: a written example of Tara ringing Mummy, which costs nothing
 - "Call for me" on a message, with Tara's exact words shown first. It is not on the live site yet, because it has not been tested on a real phone
-- Browser tests: every page on a phone and a laptop screen, the demo, a reply and the fact check
+- Browser tests: every page on a phone and a laptop screen, the bulletin, a reply and the fact check
 - New guides: architecture, known limits, design, language review, user testing and notes for coding agents
 - Screenshots of the website
 - Forms for reporting a wrong line or a problem, a pull request checklist, a code of conduct and an index of the guides
 - A licence, third-party notices, a short privacy page, help, and a guide to running the live site
 - GitHub now scans the code for security problems, checks the live site every three hours and suggests updates once a month
 - Fixed the questions page, which still said that Tara cannot write replies
-- The README says which parts of the demo are live and which are saved
+- The README says which parts of the website are live and which are saved
 
 ## 27 December 2026
 
@@ -21,12 +21,12 @@
 - Tara gets things done: a reply in the sender's language and a calendar entry for every message that needs one, each a button away from WhatsApp, mail or Google Calendar
 - Give her anything: a pasted email or a photo of a notice, as well as a message
 - Set an alert an hour before, and get directions if the message names a place
-- A new demo video
+- A new film
 - App 2.0: "Do it for me" on every message, with real alarms
 - The box for your own message grows to show all of it
 - The Cowork connector's to-do list now comes with drafted replies and calendar entries
 - A shorter README, with guides for the app and for developers
-- Play a saved demo in all 12 languages with one click, and a guide that shows you round the page
+- Play a saved bulletin in all 12 languages with one click, and a guide that shows you round the page
 - Put your own message on air: type it, say it or tap a sample, and Tara reads it live
 - Try to fool Tara: change one of her lines and see whether Prism lets it on air
 - Make a clip to share: a tall MP4 of Tara reading your news, made in the browser
@@ -46,7 +46,7 @@
 - Tara left her box: she travels down the page with the scroll wheel, strolls about and can be picked up
 - A curtain opens the website, the background is real paper, and the front page is longer
 - On phones the menu slides in from the side
-- Added a new demo video
+- Added a new film
 - Added a connector, skill and setup guide for Sarvam Cowork
 - Added evals, a report card, deploy checks and automatic checks on GitHub
 - Added the missing `backend/.env.example`

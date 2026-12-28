@@ -108,7 +108,7 @@ async function ring(panel) {
 }
 
 const checks = {
-	"The demo plays and shows what needs you": async () => {
+	"The bulletin plays and shows what needs you": async () => {
 		const { page, errors, close } = await open("/");
 		await page.click("#play");
 		await page.locator("#gist li").first().waitFor();

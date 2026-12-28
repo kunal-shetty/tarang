@@ -13,7 +13,7 @@ What Tara can get wrong, and what we have not tested. See the [report card](repo
 ## Language
 
 - **No fluent speaker has signed off every language.** The test shows that facts survive, not that sentences sound natural. The [language review](language-review.md) keeps track.
-- **Replies can use the wrong gender.** Hindi and Marathi verbs change with the speaker, as in "aaunga" and "aaungi". On the website you can choose yours for live replies, but we have not measured how often she gets it right. The saved demo, the app and the Cowork connector do not use that choice yet, so read a reply before you send it.
+- **Replies can use the wrong gender.** Hindi and Marathi verbs change with the speaker, as in "aaunga" and "aaungi". On the website you can choose yours for live replies, but we have not measured how often she gets it right. The saved replies, the app and the Cowork connector do not use that choice yet, so read a reply before you send it.
 - **Language detection can be wrong.** If it rejects every draft, Tara uses the best one anyway.
 
 ## Privacy
@@ -31,7 +31,7 @@ What Tara can get wrong, and what we have not tested. See the [report card](repo
 
 ## Using it
 
-- **Live turns run out.** Everyone shares one [daily limit](../backend/src/budget.ts), which starts again at midnight in India. The saved demo always plays.
+- **Live turns run out.** Everyone shares one [daily limit](../backend/src/budget.ts), which starts again at midnight in India. The saved bulletin always plays.
 - **It needs the internet**, except for the wake word and the filter.
 - **There is no iPhone app.** The website works there, but it cannot read notifications.
 - **The website cannot choose the chat.** The WhatsApp button opens with the reply filled in, and you pick who gets it.

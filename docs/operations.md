@@ -12,7 +12,7 @@ Errors are in the Cloudflare dashboard, under the Worker's logs. They hold codes
 
 | Code in the logs | Meaning | What to do |
 |---|---|---|
-| `credits_exhausted`, or status 402 | Sarvam credits have run out | Add credits. The saved demo keeps working |
+| `credits_exhausted`, or status 402 | Sarvam credits have run out | Add credits. The saved bulletin keeps playing |
 | Status 401 or 403 | The Sarvam key is wrong or was cancelled | Replace the key, as below |
 | Status 429 | Sarvam is busy | Wait. Visitors are told to try again |
 | `session_not_deleted` | A to-do session is still at Sarvam | Delete it in Cowork |
