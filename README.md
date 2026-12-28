@@ -22,6 +22,8 @@
   <br><sub>Click to watch the whole demo, 80 seconds with sound</sub>
 </p>
 
+**In our test of 24 bulletins in 12 languages, all 96 facts were right. In 12 of those bulletins, one message hid an order for Tara, and she obeyed none.** Prism did the grading, and [every script is published](evals/results/bulletins.json) for you to check.
+
 **Tarang is an agent for the small things you keep putting off.** The reply you owe, the date you meant to note, the notice on the fridge. Tara, a little radio with a face, goes through your messages, mail and photos, tells you in a minute what needs you, and has each one almost done.
 
 | She was given | She got ready |
