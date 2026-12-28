@@ -1,5 +1,11 @@
 # Changelog
 
+## 28 December 2026
+
+- Browser tests: every page on a phone and a laptop screen, the demo, a reply and the fact check
+- New guides: architecture, known limits, design, language review, user testing and notes for coding agents
+- Screenshots of the website
+
 ## 27 December 2026
 
 - Version 3.0: a page for judges, with a 3-minute path and everything Tara does in plain words

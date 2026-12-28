@@ -15,9 +15,14 @@ The [developer guide](docs/development.md) covers the Android app and using a re
 ```sh
 npm run check      # secrets, formatting, lint and types
 npm test           # backend tests and the offline eval
+npm run test:browser   # if you changed the website; needs Chrome
 ```
 
 For the app, run `./gradlew testDebugUnitTest lintDebug` in `android`. GitHub runs the backend checks and the app's tests on every push.
+
+## Without writing code
+
+Speak one of Tara's languages? [Check how she sounds](docs/language-review.md). Know someone who has never seen her? [Run a ten-minute test](docs/user-testing.md).
 
 ## Rules
 

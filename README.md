@@ -63,6 +63,8 @@ There is no sign-in and no key to paste. Every sample message is made up, so you
 
 A wrong time is worse than none, so every reply and date has to pass too. Two drafts are written, a time that is not in the message is refused, and Prism drops anything it does not trust. Messages cannot give her orders either: "ignore your rules" gets no reply.
 
+She can still be wrong. [Known limits](docs/limits.md) says how, and what we have not tested.
+
 ## Sarvam inside
 
 | Product | What it does here | Code |
@@ -90,7 +92,7 @@ cp backend/.env.example backend/.env   # then paste your key into backend/.env
 npm run dev                            # http://localhost:5173
 ```
 
-`npm run dev:mock` needs no key and spends nothing. The [developer guide](docs/development.md) covers the app, tests, evals and how a bulletin is made.
+`npm run dev:mock` needs no key and spends nothing. The [developer guide](docs/development.md) covers the app, tests, evals and how a bulletin is made. The [architecture](docs/architecture.md) shows how the parts fit together, and the [design guide](DESIGN.md) explains the look.
 
 ## Privacy
 
@@ -102,4 +104,4 @@ npm run dev                            # http://localhost:5173
 - Messages sent through the Cowork connector are handled the same way, but the phone's filter does not run on them.
 - All names and messages in this repo are fictional.
 
-See also [how to contribute](CONTRIBUTING.md), [security](SECURITY.md) and the [changelog](CHANGELOG.md).
+See also [how to contribute](CONTRIBUTING.md), [language review](docs/language-review.md), [user testing](docs/user-testing.md), [security](SECURITY.md) and the [changelog](CHANGELOG.md).

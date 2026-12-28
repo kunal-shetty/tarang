@@ -38,6 +38,7 @@ The to-do agent, `tara-todo`, is kept in `backend/agent/todo.json` and shows up 
 |---|---|
 | `npm run check` | Looks for secrets, then checks formatting, lint and types |
 | `npm test` | Runs the backend tests and 250 offline checks |
+| `npm run test:browser` | Uses the website in Chrome, on a phone and a laptop screen. Needs no key. Add `-- --screenshots` to retake [the pictures](screenshots) |
 | `npm run eval:live` | Makes real bulletins and counts the facts that survive. Uses credits |
 | `npm run checks:record` | Scores the ready-made lines in “Try to fool Tara”. Uses a few credits |
 | `npm run actions:record` | Writes the replies and calendar entries of the demo. Uses a few credits |
@@ -70,4 +71,4 @@ App checks: `./gradlew testDebugUnitTest lintDebug` in `android`. The [deploymen
 | [`scripts`](../scripts) | Reports and the search for secrets |
 | [`shared`](../shared) | The made-up messages used by the app and website |
 
-See also [how to contribute](../CONTRIBUTING.md), [security](../SECURITY.md) and the [changelog](../CHANGELOG.md).
+See also the [architecture](architecture.md), [known limits](limits.md), [how to contribute](../CONTRIBUTING.md), [security](../SECURITY.md) and the [changelog](../CHANGELOG.md).
