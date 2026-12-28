@@ -5,6 +5,8 @@
 - Browser tests: every page on a phone and a laptop screen, the demo, a reply and the fact check
 - New guides: architecture, known limits, design, language review, user testing and notes for coding agents
 - Screenshots of the website
+- Forms for reporting a wrong line or a problem, a pull request checklist, a code of conduct and an index of the guides
+- The README says which parts of the demo are live and which are saved
 
 ## 27 December 2026
 

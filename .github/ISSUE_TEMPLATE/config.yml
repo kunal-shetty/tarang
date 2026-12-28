@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A security problem
+    url: https://github.com/kunal-shetty/tarang/blob/main/SECURITY.md
+    about: Read this first, and do not post the details in public.

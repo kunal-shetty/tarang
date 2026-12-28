@@ -15,6 +15,8 @@
 
 <p align="center"><sub>Sarvam Year-End Hackathon 2026 · Track: Open Initiative</sub></p>
 
+<p align="center"><a href="https://github.com/kunal-shetty/tarang/actions/workflows/checks.yml"><img src="https://github.com/kunal-shetty/tarang/actions/workflows/checks.yml/badge.svg?branch=main" alt="Automatic checks on the main branch"></a></p>
+
 <p align="center">
   <a href="https://youtu.be/SloAy8u5Ww8"><img src="docs/media/demo.webp" width="760" alt="Moments from the demo video: unanswered messages rush past, then Tara writes the replies and fills in the calendar."></a>
   <br><sub>Click to watch the whole demo, 80 seconds with sound</sub>
@@ -34,11 +36,11 @@ Those are real answers from Sarvam 105B. She replies in the language of the mess
 
 There is no sign-in and no key to paste. Every sample message is made up, so you can press anything. The website has [the same path, with everything Tara does](https://tarang.kunalshetty567.workers.dev/judges).
 
-| | Do this | What to look for |
-|---|---|---|
-| **Minute 1** | Open [the demo](https://tarang.kunalshetty567.workers.dev) and press **Play the demo**, or tap one of the 12 languages | Seven messages become one short bulletin. Each thing to do has its reply written and its calendar entry filled in |
-| **Minute 2** | [Give her anything](https://tarang.kunalshetty567.workers.dev/#yours): paste a message or an email, or use a photo of a notice | This part is live, not saved. The reply is in the language of the message |
-| **Minute 3** | [Try to fool Tara](https://tarang.kunalshetty567.workers.dev/#fool): change a time in one of her lines and press **Check it** | Prism decides whether the line may go on air |
+| | Do this | What to look for | Live or saved? |
+|---|---|---|---|
+| **Minute 1** | Open [the demo](https://tarang.kunalshetty567.workers.dev) and press **Play the demo**, or tap one of the 12 languages | Seven messages become one short bulletin. Each thing to do has its reply written and its calendar entry filled in | **Saved.** Sarvam wrote and voiced it earlier, so it always plays |
+| **Minute 2** | [Give her anything](https://tarang.kunalshetty567.workers.dev/#yours): paste a message or an email, or use a photo of a notice | The reply is in the language of the message | **Live.** It uses our shared credits, up to a daily limit |
+| **Minute 3** | [Try to fool Tara](https://tarang.kunalshetty567.workers.dev/#fool): change a time in one of her lines and press **Check it** | Prism decides whether the line may go on air | **Live** for a line you write. The four ready-made lines were scored earlier |
 
 **Got an Android phone?** Install [the app](https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk), go through the short welcome (choose **Do this later** when she asks about your apps), open **News** and tap **Do it for me** on Simran's message. Tara writes the reply and offers a real alarm and a calendar entry. She uses sample messages until you choose your own apps.
 
@@ -104,4 +106,4 @@ npm run dev                            # http://localhost:5173
 - Messages sent through the Cowork connector are handled the same way, but the phone's filter does not run on them.
 - All names and messages in this repo are fictional.
 
-See also [how to contribute](CONTRIBUTING.md), [language review](docs/language-review.md), [user testing](docs/user-testing.md), [security](SECURITY.md) and the [changelog](CHANGELOG.md).
+See also [all the guides](docs/README.md), [how to contribute](CONTRIBUTING.md), [language review](docs/language-review.md), [user testing](docs/user-testing.md), [security](SECURITY.md) and the [changelog](CHANGELOG.md).

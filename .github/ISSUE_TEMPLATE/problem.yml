@@ -1,0 +1,24 @@
+name: Something does not work
+description: A button, page or part of the app that fails
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Leave out real messages, names and keys.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options: [Website, Android app, Cowork connector, Running it myself]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Your device and browser, or your phone and Android version

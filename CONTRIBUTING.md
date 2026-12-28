@@ -20,6 +20,8 @@ npm run test:browser   # if you changed the website; needs Chrome
 
 For the app, run `./gradlew testDebugUnitTest lintDebug` in `android`. GitHub runs the backend checks and the app's tests on every push.
 
+Please follow the [code of conduct](CODE_OF_CONDUCT.md).
+
 ## Without writing code
 
 Speak one of Tara's languages? [Check how she sounds](docs/language-review.md). Know someone who has never seen her? [Run a ten-minute test](docs/user-testing.md).

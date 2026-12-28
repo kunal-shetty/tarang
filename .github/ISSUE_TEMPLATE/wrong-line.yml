@@ -1,0 +1,51 @@
+name: Tara got something wrong
+description: A wrong fact, a bad reply, or a line that sounds odd in your language
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: This page is public. Please change real names, numbers and private details first.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What was wrong?
+      options:
+        - A fact, such as a time or a name
+        - The reply or the calendar entry
+        - The words sound unnatural or impolite
+        - The voice said it badly
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Which language was she speaking?
+      options:
+        - Hinglish
+        - Hindi
+        - Marathi
+        - English
+        - Gujarati
+        - Bengali
+        - Tamil
+        - Telugu
+        - Kannada
+        - Malayalam
+        - Punjabi
+        - Odia
+    validations:
+      required: true
+  - type: textarea
+    id: message
+    attributes:
+      label: What did the message say?
+  - type: textarea
+    id: said
+    attributes:
+      label: What did Tara say or write?
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What should she have said?
