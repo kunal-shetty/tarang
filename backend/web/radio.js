@@ -55,7 +55,7 @@ export const state = {
 };
 /** The live bulletin that holds the visitor's own message, for hearing the rest of it. */
 let written = null;
-/** That message. It is kept apart, so the saved demo still fits the other seven. */
+/** That message. It is kept apart, so the saved bulletin still fits the other seven. */
 let mine = null;
 const everyStory = () => (mine ? [...stories, mine] : stories);
 

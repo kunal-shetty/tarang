@@ -1,4 +1,4 @@
-/* The guide: while the demo plays, the page scrolls itself to what matters next, with a caption.
+/* The guide: while the bulletin plays, the page scrolls itself to what matters next, with a caption.
    It lets go the moment the listener touches the page. */
 const byId = (id) => document.getElementById(id);
 /** Only the front page has one. */
@@ -72,7 +72,7 @@ export function guideOn([name, ...rest] = SILENT) {
 	timer = setTimeout(() => guideOn(rest), STAY_MS);
 }
 
-/** These run the demo, so using them is not taking over. */
+/** These play the bulletin, so using them is not taking over. */
 const CONTROLS = "#guide, #play, #roamer, #languages, #full";
 function takeOver({ type, target }) {
 	const moved = type === "wheel" || type === "touchmove";
