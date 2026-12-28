@@ -2,6 +2,7 @@
 	"name": "tarang",
 	"private": true,
 	"type": "module",
+	"license": "SEE LICENSE IN LICENSE",
 	"description": "Your day, on air: a radio host that reads your notifications as a one-minute bulletin.",
 	"homepage": "https://tarang.kunalshetty567.workers.dev",
 	"repository": "github:kunal-shetty/tarang",

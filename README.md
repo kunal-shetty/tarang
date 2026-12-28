@@ -107,3 +107,7 @@ npm run dev                            # http://localhost:5173
 - All names and messages in this repo are fictional.
 
 See also [all the guides](docs/README.md), [how to contribute](CONTRIBUTING.md), [language review](docs/language-review.md), [user testing](docs/user-testing.md), [security](SECURITY.md) and the [changelog](CHANGELOG.md).
+
+## Licence
+
+[MIT + NO CLAUDE 1.0](LICENSE): free to use, change and sell, except by Anthropic. It is source-available, not an OSI open-source licence. Fonts and libraries keep [their own licences](THIRD_PARTY_NOTICES.md).

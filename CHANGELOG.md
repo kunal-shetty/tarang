@@ -6,6 +6,9 @@
 - New guides: architecture, known limits, design, language review, user testing and notes for coding agents
 - Screenshots of the website
 - Forms for reporting a wrong line or a problem, a pull request checklist, a code of conduct and an index of the guides
+- A licence, third-party notices, a short privacy page, help, and a guide to running the live site
+- GitHub now scans the code for security problems, checks the live site every three hours and suggests updates once a month
+- Fixed the questions page, which still said that Tara cannot write replies
 - The README says which parts of the demo are live and which are saved
 
 ## 27 December 2026

@@ -9,6 +9,8 @@
 | Know what she gets wrong | [Known limits](limits.md) |
 | See how the parts fit together | [Architecture](architecture.md) |
 | Run or change the code | [Developer guide](development.md), then [contributing](../CONTRIBUTING.md) |
+| Keep the live site running | [Operations](operations.md) |
+| Get help | [Support](../SUPPORT.md) |
 | Host my own | [Deployment](deploy.md) and [the voice agent](voice-agent.md) |
 | Check how she sounds in my language | [Language review](language-review.md) |
 | Watch someone try her | [User testing](user-testing.md) |

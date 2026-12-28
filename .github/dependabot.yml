@@ -1,0 +1,24 @@
+# One pull request a month for each kind of package.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /backend
+    schedule: { interval: monthly }
+    commit-message: { prefix: "chore:" }
+    open-pull-requests-limit: 1
+    groups:
+      npm: { patterns: ["*"] }
+  - package-ecosystem: gradle
+    directory: /android
+    schedule: { interval: monthly }
+    commit-message: { prefix: "chore:" }
+    open-pull-requests-limit: 1
+    groups:
+      android: { patterns: ["*"] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    commit-message: { prefix: "chore:" }
+    open-pull-requests-limit: 1
+    groups:
+      actions: { patterns: ["*"] }
