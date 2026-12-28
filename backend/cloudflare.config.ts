@@ -16,7 +16,8 @@ const AGENT = {
  * is in the same workspace. None of this is secret. While anything is empty, nobody can be called.
  */
 const CALL_AGENT = {
-	app: "Tara-calls-21888bc0-833e",
+	/** Off until a call has worked on a real phone. The agent is "Tara-calls-21888bc0-833e". */
+	app: "",
 	/** The committed version to use, such as 1. Change it after you commit a new one. */
 	version: 1,
 	/** The id of the phone connection, and the number rented on it, such as "+91804XXXXXXX". */
