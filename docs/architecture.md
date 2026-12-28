@@ -49,6 +49,19 @@ flowchart TD
 
 The bar is higher than for news because these words go out in your name. The code is in [`act.ts`](../backend/src/act.ts).
 
+## A phone call
+
+```mermaid
+flowchart TD
+  M[One message and your first name] --> D[Tara's words are written and signed]
+  D --> Y[Shown to you]
+  Y -->|you add the number and the code, and press Ring them| C[Sarvam places the call]
+  C --> R[The website asks for the result every 4 seconds, for up to 5 minutes]
+  R --> A[The answer, with the person's exact words]
+```
+
+Real calls are not on the live site yet, because none has been tested on a real phone. The panel is in [`phone.js`](../backend/web/phone.js), and the server side is in [Calls](voice-agent-calls.md). The practice call in [`practice.js`](../backend/web/practice.js) is written by hand and never leaves the page.
+
 ## Why it is built this way
 
 | Choice | Reason |

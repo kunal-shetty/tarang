@@ -1,6 +1,9 @@
 import { DurableObject } from "cloudflare:workers";
 
-/** A full day at these limits costs roughly ₹150 in Sarvam credits, if talks end at three minutes. */
+/**
+ * A full day at these limits costs roughly ₹190 in Sarvam credits, if talks end at three minutes
+ * and phone calls at two.
+ */
 export const DAILY_LIMITS = {
 	bulletins: 60,
 	characters: 42_000,
@@ -16,6 +19,8 @@ export const DAILY_LIMITS = {
 	checks: 100,
 	/** Calls from Cowork. Each one also counts as a bulletin or a to-do list. */
 	connector: 8,
+	/** Real phone calls to a person. Few, because each one rings somebody. */
+	calls: 5,
 } as const;
 export type Spend = keyof typeof DAILY_LIMITS;
 

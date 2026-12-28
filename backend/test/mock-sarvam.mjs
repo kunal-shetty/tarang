@@ -49,6 +49,11 @@ function answer(id, question, state) {
 	return { type: "noul", noul: story && story.category !== "chat" ? 0.1 : 0.9 };
 }
 
+/** What the pretend person says when Tara rings. */
+const MUMMY = "Usko bolo khana kha le, aur phone khud kare.";
+/** How long the pretend phone rings and the talk goes on. */
+const CALL_MS = 5000;
+
 const replies = {
 	"/v2/systemone": ({ state, questions }) => ({
 		answers: Object.fromEntries(
@@ -68,6 +73,22 @@ const replies = {
 				event_place: "",
 			};
 			return { choices: [{ message: { content: JSON.stringify(action) } }] };
+		}
+		if (format.json_schema.name === "call") {
+			const indian = /[\u0900-\u097F]/.test(input.message);
+			const words = {
+				kind: "person",
+				wants: "Sample",
+				language: indian ? "hindi" : "hinglish",
+				ask: indian
+					? "आपका मैसेज मिल गया। आप क्या बताना चाहेंगे?"
+					: "Aapka message mil gaya. Aap kya batana chahenge?",
+			};
+			return { choices: [{ message: { content: JSON.stringify(words) } }] };
+		}
+		if (format.json_schema.name === "call_answer") {
+			const answer = "Pehle khana kha lijiye, aur agli baar phone khud kijiye.";
+			return { choices: [{ message: { content: JSON.stringify({ answer, quote: MUMMY }) } }] };
 		}
 		const line = (key) => {
 			const news = key === "roundup" ? input.others : [input[key]];
@@ -104,6 +125,27 @@ const replies = {
 		url: "ws://127.0.0.1:8799/talk",
 		reference_id: "mock",
 	}),
+	// "Call for me". The id holds the time of the call, so nothing has to be remembered.
+	"/outbounds/v1/orgs/mock/workspaces/mock/outbounds": () => ({ attempt_id: `mock-${Date.now()}` }),
+	"/analytics/v1/mock/mock/mock-calls/attempts": (_body, query) => {
+		const [{ value: id }] = JSON.parse(query.get("filter_conditions"));
+		const call = {
+			attempt_id: id,
+			interaction_id: "20260101/mock",
+			connectivity_status: "connected",
+			ended_by: "USER_ENDS",
+			end_datetime: "2026-01-01T06:30:00",
+		};
+		return { items: Date.now() - Number(id.replace("mock-", "")) > CALL_MS ? [call] : [] };
+	},
+	"/analytics/v1/mock/mock/mock-calls/transcripts/20260101%2Fmock": () => ({
+		interaction_id: "20260101/mock",
+		messages: [
+			{ turn_id: 0, role: "assistant", content: "Namaste! Main Tara hoon, ek AI." },
+			{ turn_id: 1, role: "user", content: `Arre, AI? Achha. ${MUMMY}` },
+			{ turn_id: 2, role: "assistant", content: "Main bata doongi. Namaste!" },
+		].map((turn) => ({ ...turn, language_name: "Hindi" })),
+	}),
 	"/v1/conversations": () => ({ id: "mock" }),
 	"/v1/responses": () => ({ responseId: "mock" }),
 	"/v1/conversations/mock/responses/mock/status": () => ({ status: "completed" }),
@@ -132,14 +174,15 @@ async function respond(request, response) {
 		response.end(tone());
 		return;
 	}
-	const reply = replies[request.url];
+	const { pathname, searchParams } = new URL(request.url, "http://127.0.0.1");
+	const reply = replies[request.url] ?? replies[pathname];
 	if (!reply) {
 		response.writeHead(404).end("{}");
 		return;
 	}
 	const isJson = request.headers["content-type"]?.startsWith("application/json");
 	response.setHeader("content-type", "application/json");
-	response.end(JSON.stringify(reply(isJson ? JSON.parse(body.toString()) : {})));
+	response.end(JSON.stringify(reply(isJson ? JSON.parse(body.toString()) : {}, searchParams)));
 }
 
 const serverOnly = process.argv.includes("--server-only");

@@ -23,6 +23,12 @@ What Tara can get wrong, and what we have not tested. See the [report card](repo
 - **Sarvam sees the text.** Tarang keeps no messages, but Sarvam processes them under its own terms.
 - **To-do lists open a session at Sarvam.** We ask for it to be deleted when the list is ready. If that request fails, the failure is logged and not tried again.
 
+## Phone calls
+
+- **Real calls are off.** The phone number is set up, but no real phone has been rung yet. Until that works, the live site hides the button and offers only the written practice call.
+- **No call has been tested on a real phone.** The website was tested with mock answers, so we do not know how a real talk goes.
+- **Tarang cannot check consent.** You tick a box to say that the person agreed. Setup and safeguards are in [Calls](voice-agent-calls.md).
+
 ## Using it
 
 - **Live turns run out.** Everyone shares one [daily limit](../backend/src/budget.ts), which starts again at midnight in India. The saved demo always plays.

@@ -1,0 +1,51 @@
+<template id="call-template">
+	<dialog class="call-box" aria-label="Call for me">
+		<h2 data-part="title"></h2>
+		<form data-part="name">
+			<label
+				>Your first name <input name="caller" maxlength="30" autocomplete="off" required
+			/></label>
+			<p class="hint">Tara says who she is calling for. You see her words before anything rings.</p>
+			<button class="red" type="submit">Show me her words</button>
+		</form>
+		<form data-part="words" hidden>
+			<h3 data-part="words-title" tabindex="-1">What Tara will say</h3>
+			<blockquote>
+				<p data-part="opening"></p>
+				<p data-part="ask"></p>
+			</blockquote>
+			<button data-part="back" type="button">Change my name</button>
+			<label
+				>Their phone number
+				<input name="phone" type="tel" maxlength="20" autocomplete="off" required
+			/></label>
+			<label
+				>Call code
+				<input name="code" maxlength="100" autocomplete="off" spellcheck="false" required
+			/></label>
+			<label class="tick"
+				><input name="agreed" type="checkbox" required />
+				<span>This person has agreed to get a call from Tara</span></label
+			>
+			<p class="hint">
+				Nothing rings until you press “Ring them”. Tara says that she is an AI. Tarang does not
+				store the number. Sarvam places the call and keeps its own records.
+				<a href="/privacy#calls">More about calls</a>
+			</p>
+			<button class="red" type="submit">Ring them</button>
+		</form>
+		<output data-part="status" aria-live="polite" tabindex="-1"></output>
+		<div aria-live="polite">
+			<div data-part="result" hidden>
+				<h3 data-part="heading"></h3>
+				<p data-part="answer"></p>
+				<div data-part="said" hidden>
+					<b>Their exact words</b>
+					<blockquote data-part="quote"></blockquote>
+				</div>
+				<button data-part="again" type="button">Make another call</button>
+			</div>
+		</div>
+		<p class="cta"><button data-part="close" type="button">Close</button></p>
+	</dialog>
+</template>

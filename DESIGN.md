@@ -46,4 +46,5 @@ All three have Latin and Devanagari letters, so Hindi and English look like one 
 - Nothing may be wider than a 360px phone. `npm run test:browser` checks every page.
 - Movement stops for people who ask their device for less of it.
 - Words are short and spoken: "Give it to Tara", not "Submit".
+- Before anything rings, show Tara's exact words, and ring only from a button that says so.
 - Show what was checked, and say when something is a recording or made up.

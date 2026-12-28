@@ -10,7 +10,20 @@ import {
 	writeScript,
 } from "./bulletin.ts";
 import type { Spend } from "./budget.ts";
+import { draftWords, readCaller, sumUp } from "./call.ts";
 import { connect } from "./connector.ts";
+import {
+	callSettings,
+	checkCode,
+	checkHours,
+	checkSetup,
+	findCall,
+	openToken,
+	placeCall,
+	readPhone,
+	readTurns,
+	sealToken,
+} from "./dial.ts";
 import { ApiError } from "./errors.ts";
 import { isRecord } from "./guards.ts";
 import { isLanguage, LANGUAGES } from "./languages.ts";
@@ -24,7 +37,7 @@ import {
 	transcribe,
 	translate,
 } from "./sarvam.ts";
-import { signLine, verifyLine } from "./signature.ts";
+import { signLine, signParts, verifyLine, verifyParts } from "./signature.ts";
 import { openTalk, talkSettings } from "./talk.ts";
 import { makeTodo } from "./todo.ts";
 import { readRecording, readVoiceLine, understandRequest } from "./voice.ts";
@@ -124,6 +137,67 @@ async function act(request: Request, ctx: ExecutionContext): Promise<Response> {
 	}
 	await charge(ctx, "actions", 1);
 	return Response.json(await getReady(env.SARVAM_API_KEY, story));
+}
+
+/** "Call for me", first step: the words Tara would say on the phone, for the user to approve. */
+async function callDraft(request: Request, ctx: ExecutionContext): Promise<Response> {
+	checkSetup();
+	const body = await readJson(request);
+	const [story] = parseStories([body["story"]]);
+	if (!story) {
+		throw new ApiError(400, "bad_stories", "Tara needs a message.");
+	}
+	const caller = readCaller(body["caller"]);
+	await charge(ctx, "actions", 1);
+	const { opening, ask } = await draftWords(env.SARVAM_API_KEY, story, caller);
+	const signature = await signParts(env.SARVAM_API_KEY, "words", [opening, ask, caller]);
+	return Response.json({ opening, ask, signature });
+}
+
+/** Second step: rings the number, with the approved words only. The number is passed on, never kept. */
+async function callPlace(request: Request, ctx: ExecutionContext): Promise<Response> {
+	checkSetup();
+	const { phone, caller, opening, ask, signature, code, agreed } = await readJson(request);
+	if (
+		typeof caller !== "string" ||
+		typeof opening !== "string" ||
+		typeof ask !== "string" ||
+		typeof signature !== "string" ||
+		(await verifyParts(env.SARVAM_API_KEY, "words", [opening, ask, caller], signature)) === null
+	) {
+		throw new ApiError(403, "bad_signature", "These words have expired. Ask Tara for new ones.");
+	}
+	if (agreed !== true) {
+		throw new ApiError(400, "not_agreed", "Only call someone who has agreed to be called.");
+	}
+	const number = readPhone(phone);
+	checkHours(Date.now());
+	await checkCode(code);
+	await charge(ctx, "calls", 1);
+	const attempt = await placeCall(number, { opening, ask, caller });
+	console.log(JSON.stringify({ event: "call_placed" }));
+	return Response.json({ call: await sealToken(attempt) });
+}
+
+/** Last step: how the call went and what the other person said. The website asks until it is over. */
+async function callResult(request: Request, ctx: ExecutionContext): Promise<Response> {
+	checkSetup();
+	const { call } = await readJson(request);
+	const { attempt, placedAt } = await openToken(call);
+	const { status, interaction } = await findCall(attempt, placedAt);
+	const nothing = { answer: null, quote: null };
+	if (status !== "done" || !interaction) {
+		return Response.json({ status, ...nothing });
+	}
+	const turns = await readTurns(interaction, placedAt);
+	if (!turns) {
+		return Response.json({ status: "calling", ...nothing });
+	}
+	if (!turns.some(({ role }) => role === "user")) {
+		return Response.json({ status, ...nothing });
+	}
+	await charge(ctx, "actions", 1);
+	return Response.json({ status, ...(await sumUp(env.SARVAM_API_KEY, turns)) });
 }
 
 /** "Make my to-do list": a Managed Agent finds what the stories ask the listener to do. */
@@ -255,6 +329,9 @@ const ROUTES: Record<string, (request: Request, ctx: ExecutionContext) => Promis
 	"/todo": todo,
 	"/act": act,
 	"/check": check,
+	"/call/draft": callDraft,
+	"/call/place": callPlace,
+	"/call/result": callResult,
 	"/mcp": mcp,
 };
 
@@ -269,6 +346,9 @@ export default {
 		}
 		if (pathname === "/talk") {
 			return talkSettings();
+		}
+		if (pathname === "/call") {
+			return callSettings();
 		}
 		const isTalk = TALK_PATH.test(pathname);
 		const posted = Object.hasOwn(ROUTES, pathname) ? ROUTES[pathname] : undefined;

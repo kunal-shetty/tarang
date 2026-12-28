@@ -8,6 +8,7 @@ The full version is on [the website](https://tarang.kunalshetty567.workers.dev/p
 | Codes, passwords and payments | Nowhere. The phone drops what looks like one before saving it | Never saved |
 | Photos and recordings | To Tarang's server and on to Sarvam | Not stored by Tarang |
 | To-do lists | A short agent session at Sarvam | Tarang asks for it to be deleted when the list is ready |
+| Calls, once they are set up: the phone number, your first name, Tara's words and the answer | Through Tarang's server to Sarvam, which places the call. The number goes only after you press "Ring them" | Not stored or logged by Tarang. Sarvam keeps its own records |
 | Your name and daily time in the app | Nowhere | On the phone |
 | Server logs | Cloudflare | Counts, timings and error codes. Never message text |
 

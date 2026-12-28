@@ -11,6 +11,19 @@ const AGENT = {
 	app: "Tara-Agent-c699495f-260b",
 };
 
+/**
+ * "Tara calls", the second voice agent, which rings a person (see docs/voice-agent-calls.md). It
+ * is in the same workspace. None of this is secret. While anything is empty, nobody can be called.
+ */
+const CALL_AGENT = {
+	app: "Tara-calls-21888bc0-833e",
+	/** The committed version to use, such as 1. Change it after you commit a new one. */
+	version: 1,
+	/** The id of the phone connection, and the number rented on it, such as "+91804XXXXXXX". */
+	connection: "6a09e6ca-a2-3ad7cb0e-1d0e",
+	phone: "+917965865189",
+};
+
 /** The to-do agent on Managed Agents, made from agent/todo.json by `npm run agent`. Not secret. */
 const TODO_AGENT = "01MAPVCE98ESJ6RSV2CBP7WG7F";
 
@@ -45,6 +58,18 @@ export default defineConfig(({ mode }) => ({
 			),
 			// Voice agents have a key of their own. It is only needed once there is an agent.
 			SARVAM_AGENT_KEY: AGENT.app && mode !== "mock" ? bindings.secret() : bindings.text("not-set"),
+			CALL_APP: bindings.text(mode === "mock" ? "mock-calls" : CALL_AGENT.app),
+			CALL_VERSION: bindings.text(mode === "mock" ? "1" : String(CALL_AGENT.version)),
+			CALL_CONNECTION: bindings.text(mode === "mock" ? "mock" : CALL_AGENT.connection),
+			CALL_PHONE: bindings.text(mode === "mock" ? "+918000000000" : CALL_AGENT.phone),
+			CALL_URL: bindings.text(
+				mode === "mock" ? "http://127.0.0.1:8799" : "https://apps.sarvam.ai/api",
+			),
+			// Without this code nobody can place a call. It is only needed once there is a call agent.
+			CALL_CODE:
+				CALL_AGENT.app && mode !== "mock"
+					? bindings.secret()
+					: bindings.text(mode === "mock" ? "mock-code" : ""),
 			REQUEST_LIMIT: bindings.rateLimit({
 				namespace: "7301",
 				simple: { limit: 40, period: 60 },

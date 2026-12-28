@@ -52,8 +52,8 @@ function stop() {
 
 let browser;
 /** A page with no way out to the internet, and a list of what went wrong on it. */
-async function open(path, viewport = LAPTOP) {
-	const context = await browser.newContext({ viewport, reducedMotion: "reduce" });
+async function open(path, viewport = LAPTOP, reducedMotion = "reduce") {
+	const context = await browser.newContext({ viewport, reducedMotion });
 	await context.route(
 		(url) => url.hostname !== "127.0.0.1" && url.protocol.startsWith("http"),
 		(route) => route.fulfill({ body: "" }),
@@ -64,6 +64,47 @@ async function open(path, viewport = LAPTOP) {
 	page.on("pageerror", (error) => errors.push(error.message));
 	await page.goto(base + path, { waitUntil: "load" });
 	return { page, errors, close: () => context.close() };
+}
+
+/** Answers the call routes in the browser, so nothing here can ring a phone. */
+async function mockCalls(page, results, sent) {
+	const answers = {
+		"/call": () => ({ ready: true }),
+		"/call/draft": () => ({
+			opening: "Namaste, main Tara, ek AI. <b>Asha</b> ki taraf se.",
+			ask: "Kya aap Sunday ko free hain?",
+			signature: "signed",
+		}),
+		"/call/place": () => ({ call: "call-1" }),
+		"/call/result": () => ({ answer: null, quote: null, ...results.shift() }),
+	};
+	await page.route(/\/call(\/\w+)?$/, async (route) => {
+		const { pathname } = new URL(route.request().url());
+		sent.push({ pathname, body: route.request().postDataJSON() });
+		await route.fulfill({ json: answers[pathname]() });
+	});
+}
+
+/** Goes from a message to the panel with Tara's words in it. */
+async function askForCall(page) {
+	await page.fill("#yours-from", "Papa");
+	await page.fill("#yours-text", "Call kar");
+	await page.click("#yours-send");
+	await page.locator("#yours-ready").getByRole("button", { name: "Call for me" }).click();
+	const panel = page.getByRole("dialog");
+	await panel.getByLabel("Your first name").fill("Asha");
+	await panel.getByRole("button", { name: "Show me her words" }).click();
+	await panel.getByText("Kya aap Sunday ko free hain?").waitFor();
+	return panel;
+}
+
+const PHONE_NUMBER = "+910000000000";
+async function ring(panel) {
+	await panel.getByLabel("Their phone number").fill(PHONE_NUMBER);
+	await panel.getByLabel("Call code").fill("mock-code");
+	await panel.getByLabel("This person has agreed").check();
+	await panel.getByRole("button", { name: "Ring them" }).click();
+	await panel.getByText("Ringing…").waitFor();
 }
 
 const checks = {
@@ -95,6 +136,107 @@ const checks = {
 		await page.fill("#fool-line", "Arjun says the client call is now at 9 PM.");
 		await page.click("#fool-check");
 		await stamp.filter({ hasText: "Dropped" }).waitFor();
+		assert.deepEqual(errors, []);
+		await close();
+	},
+	"The practice call plays one line at a time": async () => {
+		const { page, errors, close } = await open("/", PHONE, "no-preference");
+		const lines = page.locator("#practice-lines li");
+		const button = page.locator("#practice-play");
+		await page.keyboard.press("Escape"); // Opens the curtain.
+		await button.focus();
+		await page.keyboard.press("Enter");
+		assert.equal(await lines.count(), 1);
+		await lines.nth(1).waitFor();
+		assert.ok((await lines.count()) < 6, "the lines came all at once");
+		await page.keyboard.press("Enter"); // "Show it all"
+		assert.equal(await lines.count(), 6);
+		await lines.last().getByText("agli baar khud phone kare!").waitFor();
+		assert.equal(await button.textContent(), "Play it again");
+		assert.deepEqual(errors, []);
+		await close();
+	},
+	"The practice call needs no movement": async () => {
+		const { page, errors, close } = await open("/");
+		await page.click("#practice-play");
+		assert.equal(await page.locator("#practice-lines li").count(), 6);
+		assert.deepEqual(errors, []);
+		await close();
+	},
+	"Tara rings someone and brings back the answer": async () => {
+		const { page, errors, close } = await open("/", PHONE);
+		const sent = [];
+		const logged = [];
+		page.on("console", (message) => logged.push(message.text()));
+		const done = { status: "done", answer: "Yes, Sunday works.", quote: "<i>Haan</i>, aa jao!" };
+		await mockCalls(page, [{ status: "calling" }, done], sent);
+		const panel = await askForCall(page);
+		assert.ok(await panel.getByText("<b>Asha</b>").isVisible(), "her words are shown as text");
+		await panel.getByLabel("Their phone number").fill(PHONE_NUMBER);
+		await panel.getByLabel("Call code").fill("mock-code");
+		await panel.getByRole("button", { name: "Ring them" }).click();
+		assert.ok(!sent.some(({ pathname }) => pathname === "/call/place"), "rang without consent");
+		await ring(panel);
+		assert.equal(await panel.locator("input[name=phone]").inputValue(), "");
+		await panel.getByText("Yes, Sunday works.").waitFor();
+		assert.equal(await panel.locator('[data-part="quote"]').textContent(), done.quote);
+		const bodyOf = (path) => sent.find(({ pathname }) => pathname === path).body;
+		const { story, caller } = bodyOf("/call/draft");
+		assert.deepEqual([story.sender, story.text, caller], ["Papa", "Call kar", "Asha"]);
+		assert.deepEqual(bodyOf("/call/place"), {
+			phone: PHONE_NUMBER,
+			caller: "Asha",
+			opening: "Namaste, main Tara, ek AI. <b>Asha</b> ki taraf se.",
+			ask: "Kya aap Sunday ko free hain?",
+			signature: "signed",
+			code: "mock-code",
+			agreed: true,
+		});
+		assert.deepEqual(bodyOf("/call/result"), { call: "call-1" });
+		const kept = await page.evaluate(() =>
+			JSON.stringify([{ ...localStorage }, { ...sessionStorage }, location.href]),
+		);
+		assert.ok(!(kept + logged.join("")).includes(PHONE_NUMBER), "the number was kept");
+		assert.deepEqual(errors, []);
+		await close();
+	},
+	"A missed call and a failed call are told kindly": async () => {
+		const { page, errors, close } = await open("/");
+		await mockCalls(page, [{ status: "missed" }, { status: "failed" }], []);
+		const panel = await askForCall(page);
+		await ring(panel);
+		await panel.getByRole("heading", { name: "Nobody picked up" }).waitFor();
+		await panel.getByRole("button", { name: "Make another call" }).click();
+		await panel.getByRole("button", { name: "Show me her words" }).click();
+		await ring(panel);
+		await panel.getByRole("heading", { name: "The call did not go through" }).waitFor();
+		assert.deepEqual(errors, []);
+		await close();
+	},
+	"A call that is refused says why and can be tried again": async () => {
+		const { page, close } = await open("/");
+		await mockCalls(page, [], []);
+		await page.route("**/call/place", (route) =>
+			route.fulfill({ status: 403, json: { error: { code: "bad_code", message: "Wrong code." } } }),
+		);
+		const panel = await askForCall(page);
+		await panel.getByLabel("Their phone number").fill(PHONE_NUMBER);
+		await panel.getByLabel("Call code").fill("mock-code");
+		await panel.getByLabel("This person has agreed").check();
+		await panel.getByRole("button", { name: "Ring them" }).click();
+		await panel.getByText("Wrong code.").waitFor();
+		assert.ok(await panel.getByRole("button", { name: "Ring them" }).isEnabled());
+		await close();
+	},
+	"No call button when calls are off": async () => {
+		const { page, errors, close } = await open("/");
+		await page.route("**/call", (route) => route.fulfill({ json: { ready: false } }));
+		await page.fill("#yours-text", "Call kar");
+		const off = page.waitForResponse("**/call");
+		await page.click("#yours-send");
+		await off;
+		await page.locator("#yours-ready a").first().waitFor();
+		assert.equal(await page.getByRole("button", { name: "Call for me" }).count(), 0);
 		assert.deepEqual(errors, []);
 		await close();
 	},

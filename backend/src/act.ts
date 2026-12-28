@@ -24,7 +24,7 @@ export interface Action {
 const MAX_REPLY_CHARS = 400;
 const MAX_FIELD_CHARS = 100;
 /** Stricter than for the news, because these words go out in the listener's name. */
-const MIN_FAITHFUL = 0.5;
+export const MIN_FAITHFUL = 0.5;
 const DAY =
 	/^(today|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday|0?[1-9]|[12]\d|3[01]|(0[1-9]|[12]\d|3[01])-(0[1-9]|1[0-2]))$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -126,7 +126,7 @@ async function pickAction(key: string, story: Story, drafts: Array<Action>): Pro
 /** The first digit of every Indian script, so that "९" can be read as 9. */
 const ZEROS = [0x09_66, 0x09_e6, 0x0a_66, 0x0a_e6, 0x0b_66, 0x0b_e6, 0x0c_66, 0x0c_e6, 0x0d_66];
 
-function plainDigits(text: string): string {
+export function plainDigits(text: string): string {
 	return text.replaceAll(/\p{Nd}/gu, (digit) => {
 		const code = digit.codePointAt(0) ?? 0;
 		const zero = ZEROS.find((start) => code >= start && code < start + 10);

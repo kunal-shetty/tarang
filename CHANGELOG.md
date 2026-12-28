@@ -2,6 +2,8 @@
 
 ## 28 December 2026
 
+- A practice call on the front page: a written example of Tara ringing Mummy, which costs nothing
+- "Call for me" on a message, with Tara's exact words shown first. It is not on the live site yet, because it has not been tested on a real phone
 - Browser tests: every page on a phone and a laptop screen, the demo, a reply and the fact check
 - New guides: architecture, known limits, design, language review, user testing and notes for coding agents
 - Screenshots of the website

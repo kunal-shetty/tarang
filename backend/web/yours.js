@@ -56,6 +56,7 @@ async function getItDone(story, turn) {
 			return;
 		}
 		words = "Nothing to answer or to put in your calendar here, so she leaves it alone.";
+		ready.append(showAction(action, story)); // A phone call may still be the answer.
 	} catch (error) {
 		words = error.message;
 	}

@@ -44,6 +44,8 @@ There is no sign-in and no key to paste. Every sample message is made up, so you
 | **Minute 2** | [Give her anything](https://tarang.kunalshetty567.workers.dev/#yours): paste a message or an email, or use a photo of a notice | The reply is in the language of the message | **Live.** It uses our shared credits, up to a daily limit |
 | **Minute 3** | [Try to fool Tara](https://tarang.kunalshetty567.workers.dev/#fool): change a time in one of her lines and press **Check it** | Prism decides whether the line may go on air | **Live** for a line you write. The four ready-made lines were scored earlier |
 
+**Half a minute more?** Play [the practice call](https://tarang.kunalshetty567.workers.dev/#practice): Tara rings Mummy, who has opinions. It is a written example, not a real call.
+
 **Got an Android phone?** Install [the app](https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk), go through the short welcome (choose **Do this later** when she asks about your apps), open **News** and tap **Do it for me** on Simran's message. Tara writes the reply and offers a real alarm and a calendar entry. She uses sample messages until you choose your own apps.
 
 **Short on time?** Watch [the 80-second demo](https://youtu.be/SloAy8u5Ww8), then see [the proof](#the-proof) and [where each Sarvam product is used](#sarvam-inside).
@@ -52,6 +54,10 @@ There is no sign-in and no key to paste. Every sample message is made up, so you
 
 - **On your phone:** the [Android app](docs/app.md) reads notifications from the apps you choose, mail included, and keeps a to-do list on the home screen. From version 2.0, **Do it for me** on any message also writes the reply, sets a real alarm, fills in the calendar and opens directions.
 - **In Sarvam Cowork:** connect Gmail or a calendar there, add [Tarang's connector](docs/cowork.md), and an agent can bring you a bulletin, a to-do list and drafted replies every morning.
+
+## Next: she can ring them
+
+Some messages say "call kar". The code for **Call for me** is here: you see Tara's exact words, press **Ring them**, and she brings back the answer. **Real calls are not on the live site yet**, because they have not been tested on a real phone. [How calls work](docs/voice-agent-calls.md).
 
 ## The proof
 
@@ -105,6 +111,7 @@ npm run dev                            # http://localhost:5173
 - The Sarvam key stays on the backend and is never in the app.
 - Sarvam processes the text, photos and recordings to make the bulletin, under its own terms.
 - Speech is made only for lines the backend wrote and signed. Rate limits and a daily cap protect the credits.
+- If calls are set up, the number and Tara's words go to Sarvam to place the call. Tarang does not store or log them.
 - Messages sent through the Cowork connector are handled the same way, but the phone's filter does not run on them.
 - All names and messages in this repo are fictional.
 

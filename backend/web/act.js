@@ -1,6 +1,8 @@
 /* "Get it done": a reply and a calendar entry for one message, ready to send. Tara never sends
-   anything herself. The buttons open WhatsApp, mail or the calendar, already filled in. */
+   anything herself. The buttons open WhatsApp, mail or the calendar, already filled in. If calls
+   are set up, she can also offer to ring the sender. */
 import saved from "./actions.json";
+import { offerCall } from "./phone.js";
 
 const WEEK = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 const HOUR_MS = 3_600_000;
@@ -185,6 +187,7 @@ export function showAction({ reply, event }, story) {
 	if (event) {
 		box.append(eventRow(event, story));
 	}
+	void offerCall(box, story);
 	return box;
 }
 
