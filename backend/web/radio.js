@@ -2,7 +2,7 @@
 import sample from "../../shared/sample-stories.json";
 /** A finished bulletin in every language, made by `npm run demo:record`. Playing one is free. */
 import saved from "./demo.json";
-import { savedAction, showAction } from "./act.js";
+import { askForAction, savedAction, showAction } from "./act.js";
 import { beginGuide, endGuide, guideOn, guideTo } from "./guide.js";
 import { call } from "./post.js";
 
@@ -334,7 +334,7 @@ function addHelp(item, story) {
 		ask.disabled = true;
 		ask.textContent = "One moment";
 		try {
-			const action = await (await call("/act", { story })).json();
+			const action = await askForAction(story);
 			if (!action.reply && !action.event) {
 				ask.textContent = "Nothing to send for this one";
 				return;

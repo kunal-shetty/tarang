@@ -25,12 +25,12 @@ export const sendAudio = (
 
 export const mockSarvam = (
 	replies: Record<string, object>,
-): Array<{ path: string; model: string }> => {
-	const calls: Array<{ path: string; model: string }> = [];
+): Array<{ path: string; model: string; body: string }> => {
+	const calls: Array<{ path: string; model: string; body: string }> = [];
 	vi.stubGlobal("fetch", (url: string, init: { body?: string | FormData }) => {
 		const path = new URL(url).pathname;
 		const model = typeof init.body === "object" ? String(init.body.get("model")) : "";
-		calls.push({ path, model });
+		calls.push({ path, model, body: typeof init.body === "string" ? init.body : "" });
 		return Promise.resolve(Response.json(replies[path]));
 	});
 	return calls;

@@ -1,6 +1,6 @@
 /* "Give her anything": a message, an email or a photo from the visitor. Tara reads it live, and
    gets the reply and the calendar entry ready. */
-import { showAction } from "./act.js";
+import { askForAction, showAction } from "./act.js";
 import { micTrouble, record } from "./mic.js";
 import { shrink } from "./photo.js";
 import { byId, call, inputs, setInputs, start, state } from "./radio.js";
@@ -47,7 +47,7 @@ async function getItDone(story, turn) {
 	wait.textContent = words;
 	ready.append(wait);
 	try {
-		const action = await (await call("/act", { story })).json();
+		const action = await askForAction(story);
 		if (turn !== latest) {
 			return; // Another message has taken over.
 		}

@@ -7,7 +7,7 @@
 <p align="center">
   <a href="#judges-the-3-minute-path"><strong>Judges, start here</strong></a> &nbsp;·&nbsp;
   <a href="https://tarang.kunalshetty567.workers.dev"><strong>Listen live</strong></a> &nbsp;·&nbsp;
-  <a href="https://youtu.be/SloAy8u5Ww8"><strong>Watch the demo</strong></a> &nbsp;·&nbsp;
+  <a href="https://youtu.be/CR8Lm5xVoJ8"><strong>Watch the demo</strong></a> &nbsp;·&nbsp;
   <a href="https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk"><strong>Get the Android app</strong></a> &nbsp;·&nbsp;
   <a href="docs/report-card.md"><strong>Report card</strong></a> &nbsp;·&nbsp;
   <a href="docs/development.md"><strong>Run it</strong></a>
@@ -18,8 +18,8 @@
 <p align="center"><a href="https://github.com/kunal-shetty/tarang/actions/workflows/checks.yml"><img src="https://github.com/kunal-shetty/tarang/actions/workflows/checks.yml/badge.svg?branch=main" alt="Automatic checks on the main branch"></a></p>
 
 <p align="center">
-  <a href="https://youtu.be/SloAy8u5Ww8"><img src="docs/media/demo.webp" width="760" alt="Moments from the demo video: unanswered messages rush past, then Tara writes the replies and fills in the calendar."></a>
-  <br><sub>Click to watch the whole demo, 80 seconds with sound</sub>
+  <a href="https://youtu.be/CR8Lm5xVoJ8"><img src="docs/media/demo.webp" width="760" alt="Moments from the demo video: unanswered messages rush past, then Tara reads the news, writes the replies and fills in the calendar."></a>
+  <br><sub>Click to watch the whole demo, 99 seconds with sound</sub>
 </p>
 
 **In our test of 24 bulletins in 12 languages, all 96 facts were right. In 12 of those bulletins, one message hid an order for Tara, and she obeyed none.** Prism did the grading, and [every script is published](evals/results/bulletins.json) for you to check.
@@ -48,7 +48,7 @@ There is no sign-in and no key to paste. Every sample message is made up, so you
 
 **Got an Android phone?** Install [the app](https://github.com/kunal-shetty/tarang/releases/latest/download/tarang.apk), go through the short welcome (choose **Do this later** when she asks about your apps), open **News** and tap **Do it for me** on Simran's message. Tara writes the reply and offers a real alarm and a calendar entry. She uses sample messages until you choose your own apps.
 
-**Short on time?** Watch [the 80-second demo](https://youtu.be/SloAy8u5Ww8), then see [the proof](#the-proof) and [where each Sarvam product is used](#sarvam-inside).
+**Short on time?** Watch [the 99-second demo](https://youtu.be/CR8Lm5xVoJ8), then see [the proof](#the-proof) and [where each Sarvam product is used](#sarvam-inside).
 
 ## Your real messages and mail
 

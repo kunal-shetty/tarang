@@ -63,9 +63,10 @@ const replies = {
 	"/v2/chat/completions": ({ messages, response_format: format }) => {
 		const input = JSON.parse(messages[1].content);
 		if (format.json_schema.name === "action") {
+			const feminine = messages[0].content.includes("uses feminine forms");
 			const action = {
 				reply: /[\u0900-\u097F]/.test(input.message)
-					? "नमूना जवाब: हाँ, मैं आ जाऊँगा।"
+					? `नमूना जवाब: हाँ, मैं आ ${feminine ? "जाऊँगी" : "जाऊँगा"}।`
 					: "Sample reply: yes, sure.",
 				event_title: `Sample: ${input.from}`,
 				event_day: "tomorrow",

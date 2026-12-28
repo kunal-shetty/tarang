@@ -788,6 +788,10 @@ textarea {
 	color: var(--soft);
 	opacity: 1;
 }
+.yours select {
+	justify-self: start;
+	margin-bottom: 8px;
+}
 .yours .cta {
 	margin-block: 8px;
 }

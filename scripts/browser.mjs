@@ -127,6 +127,22 @@ const checks = {
 		assert.deepEqual(errors, []);
 		await close();
 	},
+	"A reply uses the visitor's own forms, on the next visit too": async () => {
+		const { page, errors, close } = await open("/", PHONE);
+		const replyTo = async (forms) => {
+			assert.equal(await page.locator("#yours-forms").inputValue(), forms);
+			await page.fill("#yours-text", "कल घर आ जाना");
+			await page.click("#yours-send");
+			const link = page.locator("#yours-ready a", { hasText: "Reply on WhatsApp" });
+			return decodeURIComponent(await link.getAttribute("href"));
+		};
+		assert.match(await replyTo(""), /जाऊँगा/);
+		await page.selectOption("#yours-forms", "feminine");
+		await page.reload({ waitUntil: "load" });
+		assert.match(await replyTo("feminine"), /जाऊँगी/);
+		assert.deepEqual(errors, []);
+		await close();
+	},
 	"A true line goes on air and a wrong time is dropped": async () => {
 		const { page, errors, close } = await open("/");
 		const stamp = page.locator("#fool-stamp");

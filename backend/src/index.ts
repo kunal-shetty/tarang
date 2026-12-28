@@ -1,5 +1,5 @@
 import { env } from "cloudflare:workers";
-import { getReady } from "./act.ts";
+import { getReady, readForms } from "./act.ts";
 import {
 	addMeanings,
 	checkLine,
@@ -136,7 +136,7 @@ async function act(request: Request, ctx: ExecutionContext): Promise<Response> {
 		throw new ApiError(400, "bad_stories", "Tara needs a message.");
 	}
 	await charge(ctx, "actions", 1);
-	return Response.json(await getReady(env.SARVAM_API_KEY, story));
+	return Response.json(await getReady(env.SARVAM_API_KEY, story, readForms(body["forms"])));
 }
 
 /** "Call for me", first step: the words Tara would say on the phone, for the user to approve. */

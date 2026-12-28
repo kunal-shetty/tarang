@@ -3,6 +3,7 @@
    are set up, she can also offer to ring the sender. */
 import saved from "./actions.json";
 import { offerCall } from "./phone.js";
+import { call } from "./post.js";
 
 const WEEK = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 const HOUR_MS = 3_600_000;
@@ -10,6 +11,29 @@ const HOUR_MS = 3_600_000;
 const EVENING = 20;
 /** Where the made-up messages came from. */
 const MAILS = new Set(["s3"]);
+
+/** "masculine" for "aaunga", "feminine" for "aaungi", or empty. It is kept in the browser. */
+let forms = "";
+try {
+	forms = localStorage.getItem("forms") ?? "";
+} catch {
+	// Storage can be blocked.
+}
+const formsChoice = document.getElementById("yours-forms");
+if (formsChoice) {
+	formsChoice.value = forms;
+	formsChoice.addEventListener("change", () => {
+		forms = formsChoice.value;
+		try {
+			localStorage.setItem("forms", forms);
+		} catch {
+			// The choice still holds on this page.
+		}
+	});
+}
+
+/** Asks Tara for a reply and a calendar entry, in the visitor's own forms. */
+export const askForAction = async (story) => (await call("/act", { story, forms })).json();
 
 const isMail = ({ id, category, sender }) =>
 	category === "mail" || MAILS.has(id) || sender.includes("@");

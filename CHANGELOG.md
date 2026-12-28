@@ -2,6 +2,8 @@
 
 ## 28 December 2026
 
+- A longer demo video
+- Choose "aaunga" or "aaungi" on the website, and Tara writes your live replies that way
 - A practice call on the front page: a written example of Tara ringing Mummy, which costs nothing
 - "Call for me" on a message, with Tara's exact words shown first. It is not on the live site yet, because it has not been tested on a real phone
 - Browser tests: every page on a phone and a laptop screen, the demo, a reply and the fact check
