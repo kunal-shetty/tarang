@@ -13,6 +13,7 @@
 		"check:secrets": "node scripts/check-secrets.mjs",
 		"check:live": "node deploy/check-live.mjs",
 		"test": "npm --prefix backend test && npm run eval",
+		"test:browser": "node scripts/browser.mjs",
 		"eval": "node --no-warnings --import ./evals/register.mjs evals/offline.mjs",
 		"eval:mock": "node scripts/eval-mock.mjs",
 		"eval:live": "node --no-warnings --env-file=backend/.env --import ./evals/register.mjs evals/bulletins.mjs",
