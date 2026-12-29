@@ -2,6 +2,7 @@
 
 ## 29 December 2026
 
+- Version 3.1: the hackathon release, with everything added since 3.0. The Android app is the same as in 3.0
 - "Call for me" is on. It needs the owner's call code
 
 ## 28 December 2026
@@ -47,7 +48,7 @@
 - A bigger widget with a to-do list to tick off, and one Talk button for requests and reminders
 - Redesigned the website as an old Indian radio paper, with a studio, radio days, app guide, questions, about, privacy and terms
 - A book of radio memories turns its pages, and Tara blinks, looks around and hops
-- Tara left her box: she travels down the page with the scroll wheel, strolls about and can be picked up
+- Tara came out of her box: she travels down the page with the scroll wheel, strolls about and can be picked up
 - A curtain opens the website, the background is real paper, and the front page is longer
 - On phones the menu slides in from the side
 - Added a new film
