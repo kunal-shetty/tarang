@@ -60,7 +60,7 @@ flowchart TD
   R --> A[The answer, with the person's exact words]
 ```
 
-Real calls are not on the live site yet, because none has been tested on a real phone. The panel is in [`phone.js`](../backend/web/phone.js), and the server side is in [Calls](voice-agent-calls.md). The practice call in [`practice.js`](../backend/web/practice.js) is written by hand and never leaves the page.
+Real calls are on, and need the owner's call code. The panel is in [`phone.js`](../backend/web/phone.js), and the server side is in [Calls](voice-agent-calls.md). The practice call in [`practice.js`](../backend/web/practice.js) is written by hand and never leaves the page.
 
 ## Why it is built this way
 

@@ -29,6 +29,7 @@ const checks = {
 		return answers.every(({ ok }) => ok);
 	},
 	"Talk to Tara is ready": async () => (await (await get("/talk")).json()).ready === true,
+	"Call for me is ready": async () => (await (await get("/call")).json()).ready === true,
 	"Speech needs a signed line": async () =>
 		(await post("/speech", { text: "free speech", language: "hindi" })).status === 403,
 	"Unknown languages are refused": async () =>

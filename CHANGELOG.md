@@ -1,11 +1,15 @@
 # Changelog
 
+## 29 December 2026
+
+- "Call for me" is on. It needs the owner's call code
+
 ## 28 December 2026
 
 - A longer film
 - Choose "aaunga" or "aaungi" on the website, and Tara writes your live replies that way
 - A practice call on the front page: a written example of Tara ringing Mummy, which costs nothing
-- "Call for me" on a message, with Tara's exact words shown first. It is not on the live site yet, because it has not been tested on a real phone
+- "Call for me" on a message, with Tara's exact words shown first.
 - Browser tests: every page on a phone and a laptop screen, the bulletin, a reply and the fact check
 - New guides: architecture, known limits, design, language review, user testing and notes for coding agents
 - Screenshots of the website

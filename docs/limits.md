@@ -25,8 +25,8 @@ What Tara can get wrong, and what we have not tested. See the [report card](repo
 
 ## Phone calls
 
-- **Real calls are off.** The phone number is set up, but no real phone has been rung yet. Until that works, the live site hides the button and offers only the written practice call.
-- **No call has been tested on a real phone.** The website was tested with mock answers, so we do not know how a real talk goes.
+- **Real calls need a code.** Each one rings somebody and costs credits, so only people with the owner's call code can place one. There are 5 a day, between 10 AM and 7 PM in India.
+- **Calls are barely tested.** One real call connected on 28 December 2026 and lasted 22 seconds. We do not know how longer or harder talks go.
 - **Tarang cannot check consent.** You tick a box to say that the person agreed. Setup and safeguards are in [Calls](voice-agent-calls.md).
 
 ## Using it
