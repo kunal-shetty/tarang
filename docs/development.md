@@ -2,7 +2,7 @@
 
 ## Run it
 
-You need Node.js 22.12 or newer, a [Sarvam API key](https://indus.sarvam.ai/key-management), and Android Studio for the app.
+You need Node.js 24 (22.19 or newer also works), a [Sarvam API key](https://indus.sarvam.ai/key-management), and Android Studio for the app.
 
 ```sh
 npm run setup

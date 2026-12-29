@@ -94,7 +94,7 @@ She can still be wrong. [Known limits](docs/limits.md) says how, and what we hav
 
 ## Run it
 
-You need Node.js 22.12 or newer and a [Sarvam API key](https://indus.sarvam.ai/key-management).
+You need Node.js 24 (22.19 or newer also works) and a [Sarvam API key](https://indus.sarvam.ai/key-management).
 
 ```sh
 npm run setup
