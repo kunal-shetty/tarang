@@ -14,22 +14,22 @@
 		"typecheck": "cf workers types && vp check --no-fmt --no-lint"
 	},
 	"dependencies": {
-		"@fontsource/khand": "5.3.1",
-		"@fontsource/rozha-one": "5.3.1",
-		"@fontsource/tiro-devanagari-hindi": "5.3.1",
+		"@fontsource/khand": "6.0.0",
+		"@fontsource/rozha-one": "6.0.0",
+		"@fontsource/tiro-devanagari-hindi": "6.0.1",
 		"@sarvam/voice-agents-sdk": "^0.0.42",
 		"mediabunny": "1.66.8"
 	},
 	"devDependencies": {
-		"@cloudflare/oxlint-config": "0.3.0",
+		"@cloudflare/oxlint-config": "0.4.0",
 		"@cloudflare/vite-plugin": "^2.0.0",
 		"@cloudflare/vitest-plugin": "^1.8.3",
 		"cf": "^1.4.0",
-		"node": "^24.11.0",
+		"node": "^26.15.1",
 		"playwright-core": "1.66.1",
 		"typescript": "^7.0.2",
 		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
-		"vite-plus": "1.10.0",
+		"vite-plus": "1.12.0",
 		"vitest": "5.1.2"
 	},
 	"overrides": {
