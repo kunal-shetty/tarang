@@ -81,5 +81,5 @@ dependencies {
     implementation 'com.alphacephei:vosk-android:0.3.75'
     testImplementation 'junit:junit:4.13.2'
     // Android's own copy does nothing in tests that run on a PC.
-    testImplementation 'org.json:json:20250517'
+    testImplementation 'org.json:json:20261213'
 }
